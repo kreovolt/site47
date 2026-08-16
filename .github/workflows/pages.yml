@@ -32,7 +32,12 @@ jobs:
       - name: Собрать сайт с префиксом репозитория
         run: node tools/build.mjs --base=/${{ github.event.repository.name }} --out=_site
 
+      # enablement включает Pages через API при первом запуске: в новом
+      # репозитории раздел ещё не создан, и без этого шаг падает.
       - uses: actions/configure-pages@v5
+        with:
+          enablement: true
+
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
