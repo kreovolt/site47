@@ -1,0 +1,1355 @@
+/* ==========================================================================
+   «Деловая Жизнь» — печатный слой
+   Страница как газетный лист: бумажная фактура, типографские линейки,
+   колонтитул с датой, буквица, колонки, печатная обработка фото.
+   Подключается ПОСЛЕ dj.css и только переопределяет.
+   ========================================================================== */
+
+:root {
+  --rule-heavy: 3px;
+  --ink: #1c1b19;
+  /* Ровно основной фон палитры. Раньше здесь стоял подтеплённый
+     #EFECE6 — это был уход от заявленного цвета. Тепло и фактуру
+     даёт сама бумага, а не подмена тона. */
+  /* Ровно основной фон палитры. Компенсация под multiply больше не
+     нужна: фактура ушла на поля, центр полосы остаётся чистым. */
+  --paper-warm: #f0efee;
+}
+
+/* --- сама бумага ------------------------------------------------------- */
+/* Настоящая бесшовная фактура (снимок бумаги), а не синтетический шум.
+   Живёт В ФОНЕ страницы, а не плёнкой поверх неё: раньше слой лежал
+   над всем документом и ложился на фотографии и блоки. Теперь всё,
+   что нарисовано сверху — снимки, тёмный подвал, квиз, шапка — просто
+   закрывает фактуру, и она видна только там, где виден сам лист.
+
+   Плитка сведена к нейтральной середине 128 и смешана с цветом фона
+   режимом overlay: серый 128 в overlay не меняет основу, поэтому фон
+   остаётся ровно #F0EFEE из палитры. Через multiply текстура утащила
+   бы его в серо-бежевый. */
+/* Бумага собрана слоями, сверху вниз:
+     1. затемнение к краям — лист по краям всегда темнее середины;
+     2. волокно — тончайшая направленная штриховка;
+     3–4. неровность тона — два тёплых пятна из палитры;
+     5. фактура — снимок бумаги, смешанный overlay, чтобы цвет
+        остался ровно #F0EFEE и палитра не поехала. */
+body {
+  background-color: var(--paper-warm);
+  background-image:
+    radial-gradient(140% 100% at 50% 45%, transparent 55%, rgba(91,72,54,.06) 100%),
+    radial-gradient(120% 80% at 12% 0%, rgba(199,181,169,.14) 0%, transparent 55%),
+    radial-gradient(100% 70% at 92% 24%, rgba(156,135,115,.10) 0%, transparent 60%);
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
+
+/* Поля — мягкий градиент из палитры вместо фактуры: от светло-бежевого
+   у самого края к прозрачности на подходе к полосе. Прозрачный конец
+   задан через rgba того же цвета, а не ключевым словом transparent:
+   иначе на переходе появляется сероватая муть. */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  /* #E9E3DB отличался от листа всего на 7 уровней и практически не
+     читался. Взят следующий тон палитры — #C7B5A9, разница уже 41
+     уровень, край виден отчётливо. */
+
+  /* Поле и точка схода считаются от ширины окна, а не в пикселях.
+     Прежние 110px и calc(50% - 615px) верны только на мониторе шире
+     1450px: ниже этого точка схода уезжает левее начала поля, браузер
+     подтягивает её к предыдущей отметке — и мягкая тень превращается
+     в полосу с обрезанным краем. На телефоне такие две полосы
+     занимали 220px из 390 и лежали прямо на тексте. */
+  --edge: min(110px, 7vw);
+  --edge-end: max(calc(var(--edge) + 8vw), calc(50% - 615px));
+  background-image:
+    linear-gradient(to right,
+      var(--beige) 0,
+      rgba(199, 181, 169, .72) var(--edge),
+      rgba(199, 181, 169, 0) var(--edge-end)),
+    linear-gradient(to left,
+      var(--beige) 0,
+      rgba(199, 181, 169, .72) var(--edge),
+      rgba(199, 181, 169, 0) var(--edge-end));
+}
+
+/* Рамка полосы: две сквозные вертикальные линейки по краям колонки.
+   Рисуем фоном страницы, а не рамкой на контейнере — контейнеры стоят
+   с отступами между секциями, и линейка распалась бы на штрихи. */
+@media (min-width: 1040px) {
+  body {
+    background-image:
+      linear-gradient(var(--line), var(--line)),
+      linear-gradient(var(--line), var(--line)),
+      radial-gradient(140% 100% at 50% 45%, transparent 55%, rgba(91,72,54,.06) 100%),
+      radial-gradient(120% 80% at 12% 0%, rgba(199,181,169,.14) 0%, transparent 55%),
+      radial-gradient(100% 70% at 92% 24%, rgba(156,135,115,.10) 0%, transparent 60%);
+    background-size: 1px 100%, 1px 100%, auto, auto, auto;
+    background-position:
+      calc(50% - 620px) 0, calc(50% + 620px) 0, 0 0, 0 0, 0 0;
+    background-repeat: no-repeat;
+    background-attachment: scroll, scroll, fixed, fixed, fixed;
+  }
+}
+
+/* Бумага не дрожит: анимацию зерна убрал вместе с синтетическим шумом —
+   настоящая фактура должна лежать неподвижно, иначе выдаёт эффект. */
+
+/* ============================ ЧИТАЕМОСТЬ И РАЗМЕР ====================== */
+/* Светлый текст палитры на бумаге давал 2.14:1, коричневый акцент 2.91:1
+   при норме 4.5:1 — текст физически не читался. Цвета остаются в системе,
+   но текстом работают только те, что проходят по контрасту; #A8A29C и
+   #C7B5A9 уходят на линейки и орнаменты. */
+/* Кроме надзаголовка на главной: он лежит поверх тёмного видео и уже
+   покрашен в белый в dj.css. Оба селектора весят одинаково, а бумажный
+   слой подключён вторым — без исключения он побеждал, и строка
+   «Бизнес-клуб · предпринимательская экосистема» становилась тёмно-серой
+   на тёмном кадре. */
+.eyebrow:not(.hero__eyebrow),
+.crumbs,
+.crumbs a,
+.quote__a,
+.dateline,
+.folio .wrap,
+.form-note,
+.res__more,
+.stat__n small,
+.logo__sub { color: var(--text-2); }
+
+.section-head .eyebrow,
+.phead .eyebrow,
+.res__co,
+.ev__date,
+.ev-row__d small,
+.story-col__l,
+.post__meta,
+.team__r,
+.step__n { color: var(--brown-dark); }
+
+/* Крупнее по всей странице: базовый кегль поднят, вместе с ним выросли
+   все размеры, заданные в em, и подтянуты те, что заданы в пикселях. */
+body { font-size: 17px; }
+
+.lead { font-size: clamp(17px, 1.35vw, 21px); }
+.card p,
+.res__use,
+.step p,
+.ev p,
+.post p,
+.tier li,
+.map-item span,
+.incl li,
+.story-col p,
+.ftr a,
+.ftr p { font-size: 16px; }
+.stat__c { font-size: 15px; }
+.eyebrow { font-size: 13px; }
+.crumbs { font-size: 14px; }
+.quote__a { font-size: 14px; }
+.form-note { font-size: 14px; }
+.nav a { font-size: 15px; }
+.res__co { font-size: 14px; }
+.post__meta,
+.ev__date { font-size: 13px; }
+.dateline .wrap,
+.folio .wrap { font-size: 12px; }
+.res-meta div { font-size: 16px; }
+.prose p, .prose li { font-size: 18px; }
+
+/* ============================ ЗАГОЛОВКИ ПО ЦЕНТРУ ====================== */
+/* Газетные шапки разделов всегда центральные. */
+.section-head,
+.phead {
+  text-align: center;
+}
+/* Сам блок тоже по центру: раньше текст центрировался внутри блока
+   шириной 760px, прижатого влево, — линейки над заголовком обрывались
+   на правой трети экрана и выглядели обрезанными. */
+.section-head { margin-left: auto; margin-right: auto; }
+.section-head h2,
+.section-head .lead,
+.phead h1,
+.phead .lead { margin-left: auto; margin-right: auto; }
+.phead .crumbs { justify-content: center; }
+
+/* строки заголовков делим по смыслу, а не по остатку места */
+h1, h2, h3 { text-wrap: balance; }
+.lead, .card p, .prose p { text-wrap: pretty; }
+
+/* ======================== ВИЗУАЛЬНАЯ ПЛОТНОСТЬ ПОЛОСЫ ================== */
+/* Всё из уже существующего словаря: волосяные линейки, ромб, ST Rome,
+   тон бумаги. Никаких новых примитивов. */
+
+/* Паспарту на снимках: волосяная рамка и поле бумаги вокруг фото —
+   гравюрная подача, как у клише в старой газете. */
+.card__img,
+.post__img,
+.split__img,
+.res__img {
+  border: 1px solid var(--line);
+  padding: 7px;
+  background: transparent;
+}
+.team__i img {
+  border: 1px solid var(--line);
+  padding: 7px;
+  background: transparent;
+}
+
+/* Завершение шапки раздела: короткая двойная волосяная линейка под
+   заголовком — отвечает двойной линейке над ним. */
+.section-head h2::after {
+  content: '';
+  display: block;
+  width: 64px;
+  height: 4px;
+  margin: 24px auto 0;
+  border-top: 1px solid var(--brown);
+  border-bottom: 1px solid var(--brown);
+}
+.section-head .lead { margin-top: 18px; }
+
+/* Финальный призыв — объявление в рамке: внутренняя волосяная рамка,
+   как рамочное объявление на газетной полосе. */
+/* Геометрическая рамка убрана: её заменили нарисованная от руки (::after)
+   и снимок (::before) ниже по файлу. Здесь остаётся только контекст. */
+.final { position: relative; }
+.final .wrap { position: relative; }
+
+/* Стрелка-связка внутри заголовка. Юникодный знак → берётся из
+   подстановочного шрифта и в наборе ST Rome капсом выглядит чужеродно:
+   другая толщина, другая высота, сбитая базовая линия. Поэтому рисуем
+   тем же приёмом, что и стрелки кнопок, и задаём размер в em —
+   стрелка масштабируется вместе с кеглем заголовка. */
+.h-seq {
+  display: inline-block;
+  width: .92em;
+  height: .3em;
+  /* Справа отступа нет: между фразами уже стоит пробел, он и даёт
+     зазор. С симметричными полями справа получалось вдвое шире.
+     По вертикали ровняем по центру ПРОПИСНЫХ, а не по базовой линии:
+     у капса нет выносных элементов, и стрелка уходила выше строки. */
+  margin: 0 0 0 .35em;
+  vertical-align: .13em;
+  background: var(--brown);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 10'%3E%3Cpath d='M0 5h20.5M16.8 1.2 20.8 5l-4 3.8' fill='none' stroke='%23000' stroke-width='1.3' stroke-linecap='square'/%3E%3C/svg%3E") no-repeat center / contain;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 10'%3E%3Cpath d='M0 5h20.5M16.8 1.2 20.8 5l-4 3.8' fill='none' stroke='%23000' stroke-width='1.3' stroke-linecap='square'/%3E%3C/svg%3E") no-repeat center / contain;
+}
+/* Стрелка лежит ВНУТРИ неразрывной фразы, а не между фразами: иначе она
+   могла начать строку — в исходном виде третья строка выглядела как
+   «→ ПОСЛЕ». Теперь строка всегда заканчивается стрелкой. */
+.nb { white-space: nowrap; }
+
+/* Заголовок-последовательность ломался на 1+2: «До клуба →» сверху,
+   «что произошло → после» снизу. Убираем промежуточное состояние —
+   допустимы только два: вся фраза в одну строку либо каждая часть
+   на своей. Кегль на десктопе подобран замером: при 50px строке
+   не хватало 76px, поэтому потолок 46px. */
+.story .section-head { max-width: 1100px; }
+
+@media (min-width: 1150px) {
+  .story .section-head h2 {
+    white-space: nowrap;
+    font-size: min(3.1vw, 46px);
+  }
+}
+
+@media (max-width: 1149px) {
+  /* каждая часть — отдельной строкой, ровным столбцом */
+  .story .section-head h2 .nb { display: block; }
+  .story .section-head h2 { font-size: clamp(24px, 4.4vw, 40px); }
+  /* последняя стрелка в строке не должна свисать за оптический край */
+  .story .section-head h2 .h-seq { margin-right: 0; }
+}
+
+/* Квиз: вместо плоской заливки — фото зала под тёплым шоколадным скримом.
+   Скрим из --brown-dark на 88% держит контраст белого текста и уводит
+   снимок в палитру; сам цвет блока остаётся тем же. */
+.quiz {
+  background:
+    linear-gradient(rgba(74, 58, 43, .90), rgba(74, 58, 43, .86)),
+    url('/assets/photo/img_5964.webp') center / cover no-repeat;
+}
+
+/* ============================== ЗНАЧКИ ================================= */
+/* Единый набор: сетка 32×32, штрих 1.2, скруглённые концы, без заливки.
+   Рисуем маской по currentColor — цвет наследуется и значок нигде не
+   выпадает из палитры. Юникодные символы не используем: их начертание
+   зависит от шрифта и рядом с ST Rome выглядит чужеродно. */
+.ico {
+  display: inline-block;
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  background: var(--brown);
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+  -webkit-mask-size: contain;
+  mask-size: contain;
+}
+
+/* форум-группы: три узла, связанные разговором */
+.ico--forum { -webkit-mask-image: var(--i-forum); mask-image: var(--i-forum); }
+/* бизнес-дом */
+.ico--house { -webkit-mask-image: var(--i-house); mask-image: var(--i-house); }
+/* нетворкинг: пересечение кругов */
+.ico--net { -webkit-mask-image: var(--i-net); mask-image: var(--i-net); }
+/* гостевой визит: вход внутрь */
+.ico--visit { -webkit-mask-image: var(--i-visit); mask-image: var(--i-visit); }
+/* покупай у своих: оборот внутри круга */
+.ico--trade { -webkit-mask-image: var(--i-trade); mask-image: var(--i-trade); }
+/* статус резидента: розетка */
+.ico--badge { -webkit-mask-image: var(--i-badge); mask-image: var(--i-badge); }
+/* контакты */
+.ico--phone { -webkit-mask-image: var(--i-phone); mask-image: var(--i-phone); }
+.ico--mail  { -webkit-mask-image: var(--i-mail);  mask-image: var(--i-mail); }
+.ico--pin   { -webkit-mask-image: var(--i-pin);   mask-image: var(--i-pin); }
+.ico--tg    { -webkit-mask-image: var(--i-tg);    mask-image: var(--i-tg); }
+
+:root {
+  --i-forum: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none' stroke='%23000' stroke-width='1.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='16' cy='7' r='2.6'/%3E%3Ccircle cx='7' cy='23' r='2.6'/%3E%3Ccircle cx='25' cy='23' r='2.6'/%3E%3Cpath d='M14.4 9.6 8.7 20.6M17.6 9.6l5.7 11M9.6 23h12.8'/%3E%3C/svg%3E");
+  --i-house: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none' stroke='%23000' stroke-width='1.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5.5 27V12.5L16 6.5l10.5 6V27'/%3E%3Cpath d='M3 27h26'/%3E%3Cpath d='M13 27v-6.5h6V27'/%3E%3Cpath d='M11.5 15h3M17.5 15h3'/%3E%3C/svg%3E");
+  --i-net: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none' stroke='%23000' stroke-width='1.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='16' r='7'/%3E%3Ccircle cx='20' cy='16' r='7'/%3E%3C/svg%3E");
+  --i-visit: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none' stroke='%23000' stroke-width='1.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M19 6h7.5v20H19'/%3E%3Cpath d='M5.5 16h12'/%3E%3Cpath d='m13 11.5 4.5 4.5-4.5 4.5'/%3E%3C/svg%3E");
+  --i-trade: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none' stroke='%23000' stroke-width='1.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M25.5 13.5A10 10 0 0 0 7 11'/%3E%3Cpath d='M6.5 5.5v6h6'/%3E%3Cpath d='M6.5 18.5A10 10 0 0 0 25 21'/%3E%3Cpath d='M25.5 26.5v-6h-6'/%3E%3C/svg%3E");
+  --i-badge: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none' stroke='%23000' stroke-width='1.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='16' cy='13' r='7'/%3E%3Cpath d='m11.2 18.8-2.2 9 7-3.6 7 3.6-2.2-9'/%3E%3C/svg%3E");
+  --i-phone: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none' stroke='%23000' stroke-width='1.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M11.5 5.5 8 9c-1.4 1.4-1.4 3.7 0 5.1l9.9 9.9c1.4 1.4 3.7 1.4 5.1 0l3.5-3.5-5.2-5.2-2.6 2.6-6.6-6.6 2.6-2.6z'/%3E%3C/svg%3E");
+  --i-mail: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none' stroke='%23000' stroke-width='1.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='4' y='8' width='24' height='16' rx='1.5'/%3E%3Cpath d='m4.5 9.5 11.5 8 11.5-8'/%3E%3C/svg%3E");
+  --i-pin: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none' stroke='%23000' stroke-width='1.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M16 28s8.5-8.6 8.5-14.5a8.5 8.5 0 1 0-17 0C7.5 19.4 16 28 16 28z'/%3E%3Ccircle cx='16' cy='13' r='3.2'/%3E%3C/svg%3E");
+  --i-tg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none' stroke='%23000' stroke-width='1.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m3.5 15 25-8.5-5 21-7-5.5-4 3.8-1-7.3z'/%3E%3Cpath d='m11.5 18.5 17-12'/%3E%3C/svg%3E");
+}
+
+/* значок в карточке — над заголовком, как в макете */
+.card__ico { margin-bottom: 18px; }
+/* значок в строке контактов */
+.res-meta dt .ico { width: 22px; height: 22px; vertical-align: -5px; margin-right: 10px; }
+
+/* ====================== РЕДАКТОРСКИЕ ПОМЕТКИ ============================ */
+/* Обводка, подчёркивание и скобка — как если бы читатель прошёлся по
+   полосе ручкой. Штрих намеренно неровный и с перехлёстом: один
+   замкнутый росчерк, а не геометрический эллипс.
+   Лежат ПОВЕРХ текста, как настоящие чернила по печати.
+   Цвет — коричневый акцент палитры, никакого постороннего тона. */
+
+/* z-index: 0 создаёт контекст наложения, чтобы штрих внутри мог уйти
+   на слой ниже букв (-1), но остался выше фона полосы. */
+.circled,
+.underlined,
+.bracketed { position: relative; display: inline-block; z-index: 0; }
+
+.circled::after,
+.underlined::after,
+.bracketed::after {
+  content: '';
+  position: absolute;
+  z-index: -1;              /* под буквами */
+  pointer-events: none;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 100% 100%;
+}
+
+/* Когда есть JS, фоновую картинку прячем: вместо неё подставляется
+   инлайновый SVG, который прорисовывается штрихом (см. dj.js).
+   Без JS остаётся фон — пометка просто видна сразу. */
+.js .circled::after,
+.js .underlined::after { background-image: none; }
+
+/* SVG — замещаемый элемент: при height:auto он берёт не размер из
+   отступов, а собственную пропорцию из viewBox, из-за чего слой
+   раздувался (94px вместо 45). Поэтому размер задаём явно шириной и
+   высотой, а не парой top/bottom. */
+.ink {
+  position: absolute;
+  z-index: -1;              /* штрих проходит ЗА буквами, не поверх них */
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+.ink path {
+  fill: none;
+  stroke: var(--brown);
+  /* толщина в экранных пикселях: vector-effect в разметке не даёт
+     растяжению SVG плющить линию. Тонко — иначе росчерк выглядит
+     грубым, а не пером */
+  stroke-width: 1.7px;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: var(--len);
+  stroke-dashoffset: var(--len);
+}
+.underlined .ink path { stroke-width: 2px; }
+.ink.is-drawn path {
+  transition: stroke-dashoffset var(--dur, 700ms) var(--ease-out) var(--delay, 0ms);
+  stroke-dashoffset: 0;
+}
+/* Овал вокруг широкого короткого слова обязан быть выше строки: у эллипса
+   края опускаются, и при малом запасе он срезал бы крайние буквы.
+
+   Сдвиг вверх обязателен. Строчный бокс включает место под выносные
+   элементы, которых у прописных нет, поэтому буквы стоят в его верхней
+   части. Овал, отцентрованный по боксу, оказывался ниже текста: верх
+   резал буквы, снизу зиял пустой полукруг. */
+/* Плотная посадка: овал идёт вплотную к слову. Раздутый вариант читался
+   тяжело. Небольшой сдвиг вверх компенсирует место под выносные
+   элементы в строчном боксе, которого у прописных нет. */
+/* Овал: по 8% запаса по бокам и по 26% сверху-снизу от бокса слова.
+   Считаем шириной и высотой, а не отступами, иначе SVG проигнорирует
+   их и подставит свою пропорцию. */
+.circled .ink {
+  left: -8%;
+  top: -26%;
+  width: 116%;
+  height: 152%;
+  transform: translateY(-0.05em);
+}
+.underlined .ink {
+  left: -2%;
+  top: auto;
+  bottom: -.28em;
+  width: 104%;
+  height: .34em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  /* штрих показываем сразу — движение убираем, смысл сохраняем */
+  .ink path { stroke-dashoffset: 0; transition: none; }
+}
+
+/* обводка вокруг слова — запасной вариант без JS, тот же росчерк */
+.circled::after {
+  inset: -28% -8%;
+  transform: translateY(-0.06em);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 120' preserveAspectRatio='none'%3E%3Cpath d='M152 9C96 7 34 20 17 44c-14 20-4 44 30 56 40 14 106 17 162 8 44-7 76-24 78-44 2-22-28-42-78-51-30-5-64-6-92-3' fill='none' stroke='%239C8773' stroke-width='2.4' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E");
+}
+
+/* подчёркивание в два росчерка */
+.underlined::after {
+  left: -2%;
+  right: -2%;
+  bottom: -.24em;
+  height: .26em;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 26' preserveAspectRatio='none'%3E%3Cpath d='M6 12c62-7 148-9 288-4' fill='none' stroke='%239C8773' stroke-width='3.2' stroke-linecap='round'/%3E%3Cpath d='M18 20c78-6 152-7 262-3' fill='none' stroke='%239C8773' stroke-width='2' stroke-linecap='round' opacity='.55'/%3E%3C/svg%3E");
+}
+
+/* угловая скобка слева от абзаца-акцента */
+.bracketed::after {
+  left: -.7em;
+  top: -.1em;
+  bottom: -.1em;
+  width: .5em;
+  background-size: 100% 100%;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 100' preserveAspectRatio='none'%3E%3Cpath d='M16 4C7 4 5 12 5 50s2 46 11 46' fill='none' stroke='%239C8773' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E");
+}
+
+/* на тёмных поверхностях чернила светлее, иначе тонут */
+.quiz .circled::after,
+.quiz .underlined::after,
+.ftr .circled::after {
+  filter: brightness(1.7) saturate(.6);
+}
+
+@media (max-width: 620px) {
+  .circled::after { inset: -20% -7%; }
+}
+
+/* маркерная подсветка: широкий росчерк за словом, как маркером по газете */
+.marked {
+  position: relative;
+  display: inline-block;
+  z-index: 0;
+}
+.marked::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 12% -4% 4%;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 60' preserveAspectRatio='none'%3E%3Cpath d='M4 34c48-10 104-14 292-8 2 12-4 20-14 21-92 6-180 5-268-2-8-1-12-6-10-11z' fill='%23C7B5A9' opacity='.55'/%3E%3C/svg%3E");
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+}
+
+/* Рукописная стрелка-указатель над призывом.
+   Прежняя была тонкой (штрих 2.6 на мелком поле) и с невнятным
+   наконечником — читалась как случайная закорючка. Стало: крупнее,
+   штрих 3.6, наконечник двумя чёткими усами, без прозрачности. */
+.hand-arrow {
+  display: block;
+  width: 112px;
+  height: 72px;
+  margin: 0 auto 10px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 112 72' fill='none' stroke='%239C8773' stroke-width='3.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 10c26 3 48 17 58 42'/%3E%3Cpath d='M70 52 55 47M70 52l-3-16'/%3E%3C/svg%3E") no-repeat center / contain;
+}
+
+/* Рамочное объявление с иллюстрацией.
+   Рамка нарисована от руки и не является прямоугольником, поэтому
+   совместить её край с краем прямоугольного снимка нельзя — снимок
+   всегда вылезал за линию. Решение: у снимка вообще нет жёсткого края.
+   Он растворяется маской, не доходя до рамки, — как приводка
+   иллюстрации в газетном объявлении.
+
+   ::before — снимок (рисуется первым, лежит ниже)
+   ::after  — рамка (рисуется поверх) */
+.final::before {
+  content: '';
+  position: absolute;
+  inset: 26px;
+  pointer-events: none;
+  background:
+    linear-gradient(rgba(239, 236, 230, .80), rgba(239, 236, 230, .88)),
+    url('/assets/photo/img_6075.webp') center / cover no-repeat;
+  -webkit-mask-image: radial-gradient(ellipse 88% 84% at 50% 50%, #000 42%, transparent 100%);
+  mask-image: radial-gradient(ellipse 88% 84% at 50% 50%, #000 42%, transparent 100%);
+}
+
+.final::after {
+  content: '';
+  position: absolute;
+  inset: 10px;
+  pointer-events: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 300' preserveAspectRatio='none'%3E%3Cpath d='M12 10c150-5 320-6 578 2 4 90 3 190-2 278-190 6-370 5-566-2C16 200 16 100 12 10z' fill='none' stroke='%23C7B5A9' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat center / 100% 100%;
+}
+
+/* загнутый уголок листа у карточек */
+.card__img::before {
+  content: '';
+  position: absolute;
+  z-index: 2;
+  right: 0;
+  top: 0;
+  width: 26px;
+  height: 26px;
+  background: linear-gradient(225deg, var(--paper-warm) 0 50%, transparent 50%);
+  border-left: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  /* Уголок отгибается, а не вырастает из точки: scale(0) — появление
+     из ничего, чего в физическом мире не бывает. Отгиб через clip-path. */
+  clip-path: polygon(100% 0, 100% 0, 100% 0);
+  transition: clip-path var(--t-ui) var(--ease-out);
+}
+@media (hover: hover) and (pointer: fine) {
+  .card:hover .card__img::before { clip-path: polygon(0 0, 100% 0, 100% 100%); }
+}
+
+/* наборные звёздочки по краям рубрики — нарисованы, а не взяты юникодом:
+   этого знака в ST Rome нет, браузер подставил бы чужой шрифт */
+.section-head .eyebrow::before,
+.section-head .eyebrow::after {
+  content: '';
+  display: inline-block;
+  width: .62em;
+  height: .62em;
+  vertical-align: -.02em;
+  background: var(--beige);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2v20M3.5 7l17 10M20.5 7l-17 10' stroke='%23000' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat center / contain;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2v20M3.5 7l17 10M20.5 7l-17 10' stroke='%23000' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat center / contain;
+}
+.section-head .eyebrow::before { margin-right: 1em; }
+.section-head .eyebrow::after { margin-left: 1em; }
+
+/* ====================== КАРТОЧКИ: ОЖИВЛЕНИЕ ============================= */
+/* Реакция строится на том, что у полосы уже есть: линейка утолщается
+   до основной, заголовок уходит в коричневый, растр сходит со снимка. */
+.card { transition: border-color var(--t-hover) var(--ease-out); }
+.card h3 { transition: color var(--t-hover) var(--ease-out); }
+@media (hover: hover) and (pointer: fine) {
+  .card:hover { border-top-color: var(--ink); }
+  .card:hover h3 { color: var(--brown-dark); }
+}
+
+/* номер материала на полосе — появляется при наведении */
+.cards { counter-reset: card; }
+.card { counter-increment: card; }
+.card__body { position: relative; }
+.card__body::before {
+  content: counter(card, decimal-leading-zero);
+  position: absolute;
+  top: 22px;
+  right: 0;
+  font-family: var(--sans);
+  font-size: 11px;
+  letter-spacing: .14em;
+  color: var(--text-3);
+  opacity: 0;
+  transform: translateX(-6px);
+  transition: opacity var(--t-hover) var(--ease-out), transform var(--t-hover) var(--ease-out);
+}
+
+/* то же для лент блога и мероприятий */
+.post h3, .ev h3 { transition: color var(--t-hover) var(--ease-out); }
+.res__name { transition: color var(--t-hover) var(--ease-out); }
+
+/* Движение и подсветка — только там, где есть настоящий курсор:
+   на тач-экране тап вызывает ложный ховер и карточка залипает. */
+@media (hover: hover) and (pointer: fine) {
+  .card:hover .card__body::before { opacity: 1; transform: none; }
+  .post:hover h3, .ev:hover h3 { color: var(--brown-dark); }
+  .res:hover .res__name { color: var(--brown-dark); }
+}
+
+/* Форма квиза по центру полосы: шапка раздела над ней центральная,
+   и блок, прижатый влево, выбивался из оси. */
+.quiz__box { margin-left: auto; margin-right: auto; }
+
+/* ============================ КНОПКА НАВЕРХ ============================ */
+/* Квадратная, как все кнопки полосы. Появляется, когда прокручено
+   больше экрана, — раньше она не нужна и только мешает. */
+.totop {
+  position: fixed;
+  right: 28px;
+  bottom: 28px;
+  z-index: 90;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border: 1px solid var(--brown-dark);
+  border-radius: 0;
+  background: var(--brown-dark);
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity var(--t-ui) var(--ease-out),
+              transform var(--t-ui) var(--ease-out),
+              background var(--t-hover) var(--ease-out);
+}
+.totop[hidden] { display: none; }
+.totop.is-on { opacity: 1; transform: none; }
+.totop:hover { background: var(--ink); border-color: var(--ink); }
+.totop:focus-visible { outline: 2px solid var(--brown); outline-offset: 3px; }
+
+.totop__ico {
+  width: 20px;
+  height: 20px;
+  background: #fff;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 20V5M5 12l7-7 7 7'/%3E%3C/svg%3E") no-repeat center / contain;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 20V5M5 12l7-7 7 7'/%3E%3C/svg%3E") no-repeat center / contain;
+}
+
+@media (max-width: 620px) {
+  .totop { right: 16px; bottom: 16px; width: 44px; height: 44px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .totop { transition: opacity var(--t-ui) linear; transform: none; }
+}
+
+/* --- орнаментальный разделитель ----------------------------------------- */
+/* Наборный ромб между материалами. Рисуем повёрнутым квадратом, а не
+   юникодным знаком: не зависит от шрифта и точно управляется по размеру.
+   Стоит в отступе над разделом, линейку не перекрывает — иначе пришлось
+   бы закрашивать её плашкой и на фактурной бумаге появилось бы пятно. */
+.section-head::after {
+  content: '';
+  position: absolute;
+  top: -42px;
+  left: 50%;
+  width: 7px;
+  height: 7px;
+  margin-left: -3.5px;
+  background: var(--beige);
+  transform: rotate(45deg);
+}
+/* у первого раздела страницы разделитель не нужен — над ним и так линейка */
+.hero + section .section-head::after,
+.phead + section .section-head::after { content: none; }
+
+/* --- колонтитул: линейка с выходными данными --------------------------- */
+.dateline {
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  font-size: 12px;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  color: var(--text-2);
+}
+.dateline .wrap {
+  display: flex;
+  justify-content: space-between;
+  gap: 18px;
+  padding-top: 9px;
+  padding-bottom: 9px;
+}
+.dateline span:nth-child(2) { text-align: center; }
+.dateline span:last-child { text-align: right; }
+
+/* На внутренних страницах колонтитул идёт сразу за шапкой, а шапка
+   зафиксирована и вынута из потока — полоса целиком пряталась под ней
+   и на всех 32 страницах не была видна вообще. Отводим ей ровно высоту
+   шапки.
+   Селектор через соседство не случаен: на главной этот же колонтитул
+   стоит после видео и отступ ему не нужен. */
+.hdr + .dateline { margin-top: var(--hdr-h); }
+/* Верхний отступ шапки страницы больше не обходит фиксированную шапку —
+   это делает колонтитул. Приравниваем его к нижнему: блок с заголовком
+   получает симметричные поля, как набор на полосе. */
+.hdr + .dateline + .phead { padding-top: 70px; }
+@media (max-width: 900px) {
+  .hdr + .dateline + .phead { padding-top: 54px; }
+}
+
+/* --- рубрики и двойная линейка ----------------------------------------- */
+/* Заголовок раздела получает типографскую двойную линейку: толстая сверху,
+   тонкая под ней. Рубрика садится на линейку, а не висит отдельной меткой. */
+/* Двойная линейка собрана в один слой градиентом, чтобы её можно было
+   ПРОЧЕРТИТЬ: scaleX от левого края. Раньше это были border-top плюс
+   отдельная полоска — такие не анимируются одним движением. */
+.section-head {
+  border-top: 0;
+  padding-top: 5px;
+  position: relative;
+}
+.section-head::before {
+  content: '';
+  position: absolute;
+  left: 0; right: 0; top: 0;
+  height: 5px;
+  background: linear-gradient(
+    to bottom,
+    var(--ink) 0 3px,
+    transparent 3px 4px,
+    var(--ink) 4px 5px
+  );
+  transform: scaleX(0);
+  transform-origin: left center;
+}
+.js .section-head::before {
+  transition: transform 900ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.section-head.is-in::before,
+html:not(.js) .section-head::before { transform: scaleX(1); }
+.section-head .eyebrow {
+  margin: 18px 0 14px;
+  font-size: 11px;
+  letter-spacing: .24em;
+  color: var(--brown-dark);
+}
+.section-head h2 { margin-bottom: 18px; }
+
+/* заголовок страницы — как шапка полосы */
+.phead {
+  background: transparent;
+  border-bottom: var(--rule-heavy) solid var(--ink);
+  position: relative;
+}
+.phead::after {
+  content: '';
+  position: absolute;
+  left: 0; right: 0; bottom: 4px;
+  height: 1px;
+  background: var(--ink);
+}
+.phead .eyebrow { color: var(--brown-dark); letter-spacing: .24em; }
+
+/* Заголовки страниц содержат длинные слова («конфиденциальности»),
+   и набраны они КАПИТЕЛЬЮ — в Didot прописные в полтора раза шире
+   строчных: 18 знаков капсом при 23px занимают 324px. Кегль подобран
+   под прописные: слово должно помещаться целиком на 320px. */
+.phead h1 { font-size: clamp(18px, 5.6vw, 52px); }
+
+/* --- типографика листа -------------------------------------------------- */
+h1, h2 { letter-spacing: -0.005em; }
+
+/* Высокая печать: литера вдавлена в лист. Светлый блик по нижней кромке —
+   там, где свет падает на край оттиска, плюс еле заметное растекание
+   краски по волокнам бумаги. Обычная drop-shadow «вешает» текст над
+   полосой, а нам нужно ровно обратное — он в неё впечатан. */
+h1, h2, .stat__n, .logo__mark {
+  text-shadow:
+    0 1px 0 rgba(255, 255, 255, .58),
+    0 0 1px rgba(28, 27, 25, .16);
+}
+
+/* На тёмных поверхностях блик снизу невозможен — там оттиск читается
+   наоборот: тень уходит вниз, в глубину. */
+.quiz h1, .quiz h2,
+.ftr .logo__mark {
+  text-shadow: 0 1px 2px rgba(0, 0, 0, .3);
+}
+
+/* Шапка поверх видео уже несёт свою тень для читаемости — не удваиваем. */
+.hdr--over:not(.is-stuck) .logo__mark { text-shadow: 0 1px 12px rgba(28, 27, 25, .5); }
+
+@media (prefers-reduced-motion: no-preference) {
+  /* пока краска садится в резкость, блик не нужен — иначе он «моргает» */
+  .js .section-head h2 { text-shadow: none; }
+  .js .section-head.is-in h2 {
+    text-shadow:
+      0 1px 0 rgba(255, 255, 255, .58),
+      0 0 1px rgba(28, 27, 25, .16);
+    transition:
+      filter 760ms cubic-bezier(0.16, 1, 0.3, 1) 90ms,
+      transform 760ms cubic-bezier(0.16, 1, 0.3, 1) 90ms,
+      text-shadow 400ms var(--ease-out) 620ms;
+  }
+}
+
+/* буквица в начале текстовых страниц */
+.prose > p:first-of-type::first-letter {
+  float: left;
+  font-family: var(--serif);
+  font-size: 4.4em;
+  line-height: .78;
+  padding: .06em .09em 0 0;
+  color: var(--brown-dark);
+}
+
+/* газетные колонки на широком экране */
+@media (min-width: 1040px) {
+  .prose--cols {
+    column-count: 2;
+    column-gap: 46px;
+    column-rule: 1px solid var(--line);
+    max-width: none;
+  }
+  .prose--cols > h2:first-child,
+  .prose--cols > p:first-of-type { break-after: avoid; }
+  .prose--cols h2 { break-after: avoid; }
+}
+
+/* Выключка по формату убрана вместе с переносами: без переносов
+   русский текст на узкой колонке даёт огромные пробелы между словами.
+   Флаговый набор влево — чище и читается лучше. */
+.prose p, .prose li, .lead, p { hyphens: none; }
+
+/* первые слова абзаца капителью — классический газетный зачин */
+.prose > p:first-of-type {
+  font-size: 18px;
+}
+.prose > p:first-of-type::first-line {
+  font-variant-caps: small-caps;
+  letter-spacing: .04em;
+}
+
+/* концевой знак материала */
+.prose > p:last-of-type::after {
+  content: '';
+  display: inline-block;
+  width: .52em; height: .52em;
+  margin-left: .5em;
+  background: var(--brown-dark);
+  vertical-align: baseline;
+}
+
+/* врезка-цитата в тексте */
+.prose blockquote {
+  border-left: 0;
+  border-top: 1px solid var(--ink);
+  border-bottom: 1px solid var(--ink);
+  background: transparent;
+  padding: 22px 0;
+  margin: 38px 0;
+  text-align: center;
+}
+.prose blockquote p {
+  font-size: clamp(20px, 2vw, 27px);
+  line-height: 1.3;
+}
+
+/* колонцифра внизу полосы */
+.folio {
+  border-top: 1px solid var(--line);
+  margin-top: 0;
+}
+.folio .wrap {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding-top: 14px;
+  padding-bottom: 14px;
+  font-size: 12px;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: var(--text-2);
+}
+
+/* --- линейки вместо рамок ---------------------------------------------- */
+/* Газета делит материал линейками, а не коробками. Снимаем заливку и рамки
+   с карточек, оставляем сетку из линеек. */
+.card {
+  background: transparent;
+  border: 0;
+  border-top: 1px solid var(--line);
+  padding-top: 24px;
+}
+.card:hover { transform: none; box-shadow: none; }
+.card__body { padding: 22px 0 0; }
+.card:hover .card__img img { transform: scale(1.03); }
+
+/* содержимое ячейки по центру — прижатые к левой линейке цифры
+   выглядели приклеенными к границе */
+.stat {
+  background: transparent;
+  padding: 40px 24px;
+  text-align: center;
+}
+.stat__n { justify-content: center; }
+.stat__c { margin-left: auto; margin-right: auto; }
+.stats__grid {
+  background: transparent;
+  border: 0;
+  border-top: var(--rule-heavy) solid var(--ink);
+  gap: 0;
+}
+/* Светлые полосы делаем прозрачными: сплошная заливка того же цвета,
+   но без фактуры, читается как пятно на листе. Разделение полос теперь
+   держат линейки — по газетной логике это и правильнее. */
+.stats,
+.quotes,
+.story,
+section[style*="--bg-card"] { background: transparent; }
+.stats__grid > .stat { border-bottom: 1px solid var(--line); }
+.stats__grid > .stat:not(:nth-child(3n)) { border-right: 1px solid var(--line); }
+.stat__n { color: var(--ink); }
+.stat__c { letter-spacing: .01em; }
+
+.incl { background: transparent; border: 0; border-top: 1px solid var(--line); gap: 0; }
+.incl li { background: transparent; border-bottom: 1px solid var(--line); }
+.incl li:hover { background: rgba(199,181,169,.16); }
+
+.tier, .ev, .form-card, .story-col {
+  background: transparent;
+  border: 0;
+  border-top: var(--rule-heavy) solid var(--ink);
+  padding-left: 0;
+  padding-right: 0;
+}
+.ev:hover { transform: none; }
+.form-card { padding: 30px 0 0; }
+
+.ev-list { background: transparent; border: 0; border-top: var(--rule-heavy) solid var(--ink); gap: 0; }
+.ev-row { background: transparent; border-bottom: 1px solid var(--line); padding-left: 0; padding-right: 0; }
+.ev-row:hover { background: rgba(199,181,169,.14); }
+
+.res-meta { background: transparent; border: 0; border-top: 1px solid var(--line); gap: 0; }
+.res-meta div { background: transparent; border-bottom: 1px solid var(--line); padding-left: 0; padding-right: 0; }
+
+.map-item { background: transparent; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; }
+.map-item:hover { background: rgba(199,181,169,.16); transform: none; }
+.map-grid { gap: 0 28px; }
+
+/* Блок отзывов.
+   1. Подписи стояли на разной высоте — колонки делаем флексом и
+      прижимаем подпись к низу, тогда все три встают в одну линию.
+   2. Цитаты шли капсом: ST Rome — титульный шрифт, строчных букв в нём
+      нет, он рисует их прописными. Для бегущего текста берём Didot,
+      у которого строчные есть, — цитата читается предложением.
+   3. Кегль уменьшен: в колонке 205px строки рвались по два слова. */
+.quote {
+  /* <figure> несёт браузерный отступ по 40px с боков: линейка выходила
+     312px вместо колонки в 392px и висела со сдвигом — сетка линеек
+     не сходилась ни по краям, ни между собой. */
+  margin: 0;
+  border-top: var(--rule-heavy) solid var(--ink);
+  display: flex;
+  flex-direction: column;
+}
+.quote__t {
+  /* <blockquote> тоже несёт браузерные 40px по бокам — текст стоял
+     правее линейки, которая идёт по краю колонки */
+  margin-left: 0;
+  margin-right: 0;
+  /* Заголовочный ST Rome. В нём нет строчных, поэтому цитата идёт
+     капсом — и набирать её надо как капс: с разрядкой, иначе прописные
+     слипаются, и с увеличенным интерлиньяжем, потому что у прописных
+     нет выносных элементов и строки зрительно жмутся друг к другу. */
+  font-family: var(--serif);
+  font-size: clamp(17px, 1.3vw, 21px);
+  font-weight: 400;
+  line-height: 1.5;
+  letter-spacing: .035em;
+  color: var(--text);
+  margin-bottom: 30px;
+}
+
+/* Воздух под линейкой: без него текст был вжат в неё вплотную. */
+.quote-grid > .quote { padding-top: 34px; }
+
+.quote__a {
+  margin-top: auto;
+  padding-top: 18px;
+  border-top: 1px solid var(--line-soft);
+}
+
+/* кавычка — знак, а не буква: приподнята и не отнимает строку */
+.quote__mark {
+  font-family: 'Didot', 'Times New Roman', serif;
+  font-size: 52px;
+  line-height: .4;
+  margin-bottom: 22px;
+  color: var(--beige);
+}
+
+/* --- печатная обработка фото ------------------------------------------- */
+/* Фото на газетной полосе печатаются той же краской, что и текст,
+   поэтому приглушаем цвет и добавляем контраст растра. */
+.card__img,
+.post__img,
+.split__img,
+.ev-row__img {
+  position: relative;
+  overflow: hidden;
+}
+.card__img img,
+.post__img img,
+.split__img img,
+.prose img {
+  filter: grayscale(.42) sepia(.16) contrast(1.08) brightness(1.02);
+  transition: filter .8s var(--ease), transform 1.1s var(--ease);
+}
+.card:hover .card__img img,
+.post:hover .post__img img,
+.split__img:hover img { filter: grayscale(0) sepia(0) contrast(1) brightness(1); }
+
+/* --- растр: фото на газетной полосе печатаются точками ------------------ */
+/* Точечная сетка поверх снимка + multiply — имитация автотипного растра.
+   Держим очень слабой, иначе фото превращается в кашу. */
+.card__img::after,
+.post__img::after,
+.split__img::after,
+.res__img::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  mix-blend-mode: multiply;
+  opacity: .2;
+  background-image: radial-gradient(rgba(28,27,25,.5) 30%, transparent 31%);
+  background-size: 3px 3px;
+}
+/* На портретах растр крупнее лица и съедает черты — здесь он почти намёк. */
+.res__img::after,
+.team__i img + ::after { opacity: .1; background-size: 2px 2px; }
+.res__img { position: relative; overflow: hidden; }
+
+/* при наведении растр уходит — снимок «проявляется» */
+.card:hover .card__img::after,
+.post:hover .post__img::after,
+.res:hover .res__img::after,
+.split__img:hover::after { opacity: 0; }
+.card__img::after, .post__img::after,
+.res__img::after, .split__img::after { transition: opacity .7s var(--ease); }
+
+/* --- колоночные линейки в сетках ---------------------------------------- */
+/* Материалы в газете разделены вертикальными линейками, а не воздухом. */
+@media (min-width: 901px) {
+  /* У крайних карточек отступ обнулялся ради приклейки к краю полосы —
+     и они выходили на 28px шире средней, отчего и фотографии были
+     разного размера. Теперь отступ у всех одинаковый, а сетка выходит
+     за края полосы отрицательным полем: колонки равны, крайние
+     снимки по-прежнему заподлицо с краем. */
+  .cards {
+    column-gap: 0;
+    margin-left: -28px;
+    margin-right: -28px;
+  }
+  .cards > .card { padding-left: 28px; padding-right: 28px; }
+  .cards > .card:not(:nth-child(3n)) { border-right: 1px solid var(--line); }
+
+  /* Четвёртая карточка при ровно четырёх — одна в ряду. По умолчанию
+     она падает в левую колонку и ряд выглядит оборванным, поэтому
+     ставим её в среднюю и достраиваем линейки с обеих сторон:
+     вертикали первого ряда продолжаются вниз. */
+  .cards > .card:nth-child(4):last-child {
+    grid-column: 2;
+    padding-left: 28px;
+    padding-right: 28px;
+    border-left: 1px solid var(--line);
+    border-right: 1px solid var(--line);
+  }
+
+  /* то же для лент блога и отзывов: колонки равной ширины */
+  .posts { column-gap: 0; margin-left: -26px; margin-right: -26px; }
+  .posts > .post { padding-left: 26px; padding-right: 26px; }
+  .posts > .post:not(:nth-child(3n)) { border-right: 1px solid var(--line); }
+
+  .quote-grid { column-gap: 0; margin-left: -26px; margin-right: -26px; }
+  .quote-grid > .quote { padding-left: 26px; padding-right: 26px; }
+  .quote-grid > .quote:not(:last-child) { border-right: 1px solid var(--line); }
+}
+
+/* --- шапка на бумаге ---------------------------------------------------- */
+.hdr--solid {
+  background: rgba(239,236,230,.94);
+  border-bottom: 1px solid var(--line);
+  box-shadow: none;
+}
+.hdr.is-stuck {
+  background: rgba(239,236,230,.95);
+  box-shadow: none;
+  border-bottom: 1px solid var(--line);
+}
+
+/* Открытый бургер = непрозрачная шапка. Раньше на главной шапка была
+   прозрачной поверх видео, а меню под ней — бумажным: белая плита
+   висела под «стеклянной» шапкой. Состояния синхронизированы. */
+.hdr.is-open {
+  background: var(--paper-warm);
+  border-bottom: 1px solid var(--line);
+}
+
+/* Логотип в две строки: «Деловая» сверху, «Жизнь» снизу.
+   Нижняя строка — спокойная разрядка, центрированная под верхней.
+   padding-left компенсирует хвост letter-spacing после последнего
+   знака, иначе слово стоит на полразрядки левее центра. */
+.logo__mark {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  line-height: 1;
+  letter-spacing: 0;
+}
+.logo__mark b {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: 23px;
+  letter-spacing: .02em;
+  text-transform: uppercase;
+}
+.logo__mark i {
+  font-family: var(--serif);
+  font-style: normal;
+  font-size: 13px;
+  text-transform: uppercase;
+  margin-top: 3px;
+  text-align: center;
+  letter-spacing: .28em;
+  padding-left: .28em;
+}
+.logo { align-items: center; gap: 0; flex-shrink: 0; }
+/* Кривизна была из-за сложения отступов: gap контейнера 34px + свой
+   margin 18px + padding 18px давали дыру в 70px слева от «бизнес-клуб»
+   и разный ритм между элементами. Расстояния теперь задаёт только gap. */
+.hdr__in { gap: 24px; align-items: center; }
+.logo__mark b, .logo__mark i { display: block; }
+.logo__sub {
+  font-size: 12px;
+  letter-spacing: .08em;
+  text-transform: lowercase;
+  white-space: nowrap;
+  line-height: 1;
+  padding-left: 24px;
+  margin-left: -6px;
+  border-left: 1px solid var(--line);
+  align-self: center;
+}
+.hdr--over:not(.is-stuck):not(.is-open) .logo__sub {
+  border-left-color: rgba(255,255,255,.3);
+}
+
+/* Вся шапка набрана ST Rome, а не только логотип. Антиква в мелком
+   кегле читается меньше гротеска, поэтому размеры подняты на шаг:
+   меню 15→16px, кнопки 12→13px. */
+.nav a,
+.hdr .btn,
+.menu__col h4 { font-family: var(--serif); }
+
+.nav a { font-size: 16px; letter-spacing: .01em; }
+
+/* две кнопки как в макете: сплошная и контурная */
+.hdr__cta { gap: 8px; margin-left: 8px; }
+.hdr .btn {
+  padding: 13px 20px;
+  font-size: 13px;
+  letter-spacing: .07em;
+  white-space: nowrap;
+}
+
+.menu__col h4 {
+  font-size: 13px;
+  font-weight: 400;
+  letter-spacing: .22em;
+}
+
+.nav { margin-left: auto; gap: 26px; }
+/* бургер виден всегда, как в макете: под ним полное меню на 19 страниц,
+   в строку помещается только пять */
+.burger { display: block; margin-left: 14px; flex-shrink: 0; }
+
+/* --- полное меню под бургером ------------------------------------------- */
+/* без верхней линейки: шапка и раскрытое меню читаются одной плитой */
+.menu {
+  background: var(--paper-warm);
+  animation: menuIn .35s var(--ease);
+}
+.menu[hidden] { display: none; }
+.menu__in {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 34px;
+  padding-top: 30px;
+  padding-bottom: 34px;
+}
+.menu__col h4 {
+  font-family: var(--sans);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  color: var(--brown-dark);
+  margin: 0 0 14px;
+}
+.menu__col ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 9px; }
+.menu__col a {
+  font-family: var(--serif);
+  font-size: 19px;
+  color: var(--text);
+  transition: color .3s var(--ease);
+}
+.menu__col a:hover { color: var(--brown-dark); }
+@keyframes menuIn { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+
+/* Точки перестроения подняты: ST Rome шире гротеска, и на прежних
+   значениях бургер вылезал за правый край на 13px. */
+@media (max-width: 1320px) {
+  .hdr__cta .btn:last-child { display: none; }   /* оставляем главную кнопку */
+  .nav { gap: 20px; }
+}
+@media (max-width: 1100px) {
+  .nav, .hdr__cta { display: none; }
+  .menu__in { grid-template-columns: 1fr; gap: 24px; }
+}
+@media (max-width: 620px) {
+  .logo__mark b { font-size: 19px; }
+  .logo__mark i { font-size: 11px; letter-spacing: .38em; }
+  .logo__sub { display: none; }
+}
+
+/* --- подвал: выходные данные -------------------------------------------- */
+.ftr { background: var(--ink); }
+.ftr__top { border-top: 0; }
+
+/* --- финальный блок ------------------------------------------------------ */
+.final {
+  background: transparent;
+  border-top: var(--rule-heavy) solid var(--ink);
+  border-bottom: 1px solid var(--ink);
+}
+/* Кнопка btn--light рассчитана на тёмный фон: белый текст и белая рамка.
+   Блок стал светлым, поэтому здесь она перекрашивается в основную
+   тёмно-коричневую — иначе текст был белым по бумаге. */
+.final .btn--light {
+  background: var(--brown-dark);
+  border-color: var(--brown-dark);
+  color: #fff;
+}
+.final .btn--light:hover {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: #fff;
+}
+
+/* --- нарисованная стрелка вместо юникодной ------------------------------ */
+.arr {
+  display: inline-block;
+  width: 22px;
+  height: 9px;
+  font-size: 0;
+  background: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 10'%3E%3Cpath d='M0 5h20.5M16.8 1.2 20.8 5l-4 3.8' fill='none' stroke='%23000' stroke-width='1.3' stroke-linecap='square'/%3E%3C/svg%3E") no-repeat center / contain;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 10'%3E%3Cpath d='M0 5h20.5M16.8 1.2 20.8 5l-4 3.8' fill='none' stroke='%23000' stroke-width='1.3' stroke-linecap='square'/%3E%3C/svg%3E") no-repeat center / contain;
+  vertical-align: middle;
+}
+
+/* --- кнопки: печатная строгость ----------------------------------------- */
+.btn { border-radius: 0; }
+.chip { border-radius: 0; }
+
+/* --- движение ------------------------------------------------------------ */
+/* ============ ФОКУСНЫЙ МОМЕНТ: «ПОЛОСА ПЕЧАТАЕТСЯ» ==================== */
+/* Секция не появляется, а оттискивается: краска приходит расфокусированной
+   и садится в резкость. Материал взят из мира продукта — это буквально
+   то, что происходит на печатном станке, а не универсальный fade-and-rise.
+   Тело текста остаётся тихим: авторская подача только у заголовков,
+   линеек, снимков и цифр. */
+
+.js [data-anim] { opacity: 0; transform: none; transition: opacity .7s var(--ease-out); }
+.js [data-anim].is-in { opacity: 1; }
+
+/* краска садится в резкость — только заголовки разделов */
+.js .section-head h2 {
+  filter: blur(7px);
+  transform: translateY(7px);
+  transition:
+    filter 760ms cubic-bezier(0.16, 1, 0.3, 1) 90ms,
+    transform 760ms cubic-bezier(0.16, 1, 0.3, 1) 90ms;
+}
+.js .section-head.is-in h2 { filter: blur(0); transform: none; }
+
+/* рубрика приходит следом за линейкой */
+.js .section-head .eyebrow {
+  opacity: 0;
+  transform: translateY(5px);
+  transition: opacity 520ms var(--ease-out) 260ms, transform 520ms var(--ease-out) 260ms;
+}
+.js .section-head.is-in .eyebrow { opacity: 1; transform: none; }
+
+/* растр разрешается: крупные точки сходятся в фотографию */
+.js .card__img::after,
+.js .post__img::after,
+.js .split__img::after {
+  transform: scale(2.2);
+  opacity: .5;
+  transition: transform 900ms cubic-bezier(0.16, 1, 0.3, 1),
+              opacity 900ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.js .is-in .card__img::after,
+.js .is-in .post__img::after,
+.js .is-in .split__img::after,
+.js [data-anim].is-in.card .card__img::after { transform: none; opacity: .2; }
+
+.js .card__img img,
+.js .post__img img,
+.js .split__img img {
+  transition: filter var(--t-media) cubic-bezier(0.16, 1, 0.3, 1),
+              transform var(--t-media) var(--ease-out);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .js .section-head h2,
+  .js .section-head .eyebrow { filter: none; transform: none; opacity: 1; transition: none; }
+  .js .section-head::before { transform: scaleX(1); transition: none; }
+  .js .card__img::after,
+  .js .post__img::after,
+  .js .split__img::after { transform: none; opacity: .2; transition: none; }
+}
+
+.js .hero [data-anim] {
+  transform: translateY(18px);
+  filter: blur(6px);
+  transition: opacity 1s var(--ease), transform 1.1s var(--ease), filter 1s var(--ease);
+}
+.js .hero [data-anim].is-in { transform: none; filter: none; }
+
+/* без JS содержимое видно всегда */
+[data-anim] { opacity: 1; }
+
+@media (prefers-reduced-motion: reduce) {
+  .js [data-anim], .js .hero [data-anim] {
+    opacity: 1; transform: none; filter: none; transition: none;
+  }
+}
+
+/* --- адаптив печатного слоя --------------------------------------------- */
+@media (max-width: 900px) {
+  .stats__grid > .stat:not(:nth-child(3n)) { border-right: 0; padding-right: 0; }
+  .stats__grid > .stat { padding-right: 0; }
+  .dateline .wrap { font-size: 10px; letter-spacing: .14em; }
+  .dateline span:nth-child(2) { display: none; }
+}
+@media (max-width: 620px) {
+  .prose > p:first-of-type::first-letter { font-size: 3.4em; }
+  .stat { padding: 26px 0; }
+  /* Выходные данные — это город и дата. Раньше на телефоне пряталась
+     и дата тоже, и в рамке оставалось одно слово «Пермь», висевшее
+     в пустой полосе. Убираем только описание клуба — оно дублирует
+     логотип строкой выше. */
+}

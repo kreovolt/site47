@@ -1,0 +1,19 @@
+{
+  "name": "delovaya-zhizn",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Сайт бизнес-клуба «Деловая Жизнь» на базе скопированного clubfirst.ru",
+  "scripts": {
+    "build": "node tools/build.mjs",
+    "serve": "node tools/serve.mjs dj",
+    "serve:ref": "node tools/serve.mjs ref",
+    "media": "node tools/prepare-media.mjs",
+    "verify": "node tools/verify.mjs"
+  },
+  "dependencies": {
+    "@ffmpeg-installer/ffmpeg": "^1.1.0",
+    "heic-convert": "^2.1.0",
+    "sharp": "^0.33.5"
+  }
+}

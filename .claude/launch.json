@@ -1,0 +1,17 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "delovaya-zhizn",
+      "runtimeExecutable": "node",
+      "runtimeArgs": ["tools/serve.mjs", "dj", "8080"],
+      "port": 8080
+    },
+    {
+      "name": "clubfirst-mirror",
+      "runtimeExecutable": "node",
+      "runtimeArgs": ["tools/serve.mjs", "ref", "8081"],
+      "port": 8081
+    }
+  ]
+}

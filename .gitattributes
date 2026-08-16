@@ -1,0 +1,14 @@
+# Страницы в delolife/ — вывод сборщика. Без единого конца строки
+# каждая пересборка на другой машине давала бы фальшивую разницу
+# во всех 33 файлах.
+* text=auto eol=lf
+
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.mp4 binary
+*.woff binary
+*.woff2 binary
+*.ttf binary
+*.otf binary
