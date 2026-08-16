@@ -37,8 +37,11 @@ const INDEX = path.join(SRC, 'index.html');
 function rebase(text, kind) {
   if (!BASE) return text;
   if (kind === 'html') {
-    // data-thanks тоже адрес, а не просто данные — форма по нему уходит
-    return text.replace(/(href|src|data-thanks)="\/(?!\/)/g, `$1="${BASE}/`);
+    // Полный список атрибутов с адресами, а не только href и src:
+    // poster у видео и data-thanks у формы — тоже пути, и без префикса
+    // они уходят в корень домена мимо сайта. Список сверен со сборкой:
+    // других атрибутов с абсолютным путём в ней нет.
+    return text.replace(/(href|src|poster|data-thanks)="\/(?!\/)/g, `$1="${BASE}/`);
   }
   if (kind === 'css') return text.replace(/url\((['"]?)\/(?!\/)/g, `url($1${BASE}/`);
   // в js один адрес — запасной путь страницы «спасибо»
