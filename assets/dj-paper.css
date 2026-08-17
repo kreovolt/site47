@@ -751,11 +751,16 @@ html:not(.js) .section-head::before { transform: scaleX(1); }
 }
 .phead .eyebrow { color: var(--brown-dark); letter-spacing: .24em; }
 
-/* Заголовки страниц содержат длинные слова («конфиденциальности»),
-   и набраны они КАПИТЕЛЬЮ — в Didot прописные в полтора раза шире
-   строчных: 18 знаков капсом при 23px занимают 324px. Кегль подобран
-   под прописные: слово должно помещаться целиком на 320px. */
-.phead h1 { font-size: clamp(18px, 5.6vw, 52px); }
+/* Заголовки страниц набраны КАПИТЕЛЬЮ, а прописные в полтора раза шире
+   строчных — кегль подобран так, чтобы слово помещалось целиком.
+   Нижняя граница была 18px ради одного слова «конфиденциальности», и
+   на телефоне из-за него садились ВСЕ заголовки страниц: 21px против
+   26px у подзаголовков ниже — крупнее оказывалось то, что мельче по
+   смыслу. Общий кегль поднят, а длинному слову дана своя мерка. */
+.phead h1 { font-size: clamp(30px, 5.6vw, 52px); }
+/* 24px — предел для слова «конфиденциальности»: замерено в наборе, при
+   26px оно занимает 355px против 335px доступных и лезет за экран. */
+.phead h1.h1--long { font-size: clamp(24px, 5.6vw, 52px); }
 
 /* --- типографика листа -------------------------------------------------- */
 h1, h2 { letter-spacing: -0.005em; }
@@ -764,7 +769,7 @@ h1, h2 { letter-spacing: -0.005em; }
    там, где свет падает на край оттиска, плюс еле заметное растекание
    краски по волокнам бумаги. Обычная drop-shadow «вешает» текст над
    полосой, а нам нужно ровно обратное — он в неё впечатан. */
-h1, h2, .stat__n, .logo__mark {
+h1, h2, .stat__n {
   text-shadow:
     0 1px 0 rgba(255, 255, 255, .58),
     0 0 1px rgba(28, 27, 25, .16);
@@ -773,12 +778,12 @@ h1, h2, .stat__n, .logo__mark {
 /* На тёмных поверхностях блик снизу невозможен — там оттиск читается
    наоборот: тень уходит вниз, в глубину. */
 .quiz h1, .quiz h2,
-.ftr .logo__mark {
-  text-shadow: 0 1px 2px rgba(0, 0, 0, .3);
+/* У знака тень даёт drop-shadow, а не text-shadow: это не текст,
+   а форма, вырезанная маской, и текстовая тень к ней не применяется.
+   Поверх видео тень нужна для читаемости белого по светлым кадрам. */
+.hdr--over:not(.is-stuck):not(.is-open) .logo__mark {
+  filter: drop-shadow(0 1px 10px rgba(28, 27, 25, .55));
 }
-
-/* Шапка поверх видео уже несёт свою тень для читаемости — не удваиваем. */
-.hdr--over:not(.is-stuck) .logo__mark { text-shadow: 0 1px 12px rgba(28, 27, 25, .5); }
 
 @media (prefers-reduced-motion: no-preference) {
   /* пока краска садится в резкость, блик не нужен — иначе он «моргает» */
@@ -1097,54 +1102,13 @@ section[style*="--bg-card"] { background: transparent; }
   border-bottom: 1px solid var(--line);
 }
 
-/* Логотип в две строки: «Деловая» сверху, «Жизнь» снизу.
-   Нижняя строка — спокойная разрядка, центрированная под верхней.
-   padding-left компенсирует хвост letter-spacing после последнего
-   знака, иначе слово стоит на полразрядки левее центра. */
-.logo__mark {
-  display: flex;
-  flex-direction: column;
-  align-items: stretch;
-  line-height: 1;
-  letter-spacing: 0;
-}
-.logo__mark b {
-  font-family: var(--serif);
-  font-weight: 400;
-  font-size: 23px;
-  letter-spacing: .02em;
-  text-transform: uppercase;
-}
-.logo__mark i {
-  font-family: var(--serif);
-  font-style: normal;
-  font-size: 13px;
-  text-transform: uppercase;
-  margin-top: 3px;
-  text-align: center;
-  letter-spacing: .28em;
-  padding-left: .28em;
-}
+/* Логотип клуба — готовый знак. Правила прежней текстовой версии
+   («Деловая» сверху, «Жизнь» вразрядку снизу) убраны вместе с ней. */
 .logo { align-items: center; gap: 0; flex-shrink: 0; }
 /* Кривизна была из-за сложения отступов: gap контейнера 34px + свой
    margin 18px + padding 18px давали дыру в 70px слева от «бизнес-клуб»
    и разный ритм между элементами. Расстояния теперь задаёт только gap. */
 .hdr__in { gap: 24px; align-items: center; }
-.logo__mark b, .logo__mark i { display: block; }
-.logo__sub {
-  font-size: 12px;
-  letter-spacing: .08em;
-  text-transform: lowercase;
-  white-space: nowrap;
-  line-height: 1;
-  padding-left: 24px;
-  margin-left: -6px;
-  border-left: 1px solid var(--line);
-  align-self: center;
-}
-.hdr--over:not(.is-stuck):not(.is-open) .logo__sub {
-  border-left-color: rgba(255,255,255,.3);
-}
 
 /* Вся шапка набрана ST Rome, а не только логотип. Антиква в мелком
    кегле читается меньше гротеска, поэтому размеры подняты на шаг:
@@ -1225,8 +1189,6 @@ section[style*="--bg-card"] { background: transparent; }
   .burger { margin-left: auto; }
 }
 @media (max-width: 620px) {
-  .logo__mark b { font-size: 19px; }
-  .logo__mark i { font-size: 11px; letter-spacing: .38em; }
   .logo__sub { display: none; }
 }
 
