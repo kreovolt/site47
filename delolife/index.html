@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Бизнес-клуб «Деловая Жизнь» — предпринимательская экосистема</title>
 <meta name="description" content="130+ предпринимателей, которые помогают друг другу находить клиентов, партнёров, принимать сильные решения и масштабировать бизнес.">
-<link rel="stylesheet" href="/assets/dj.css?v=5c33330a">
-<link rel="stylesheet" href="/assets/dj-paper.css?v=7c9e76d4">
+<link rel="stylesheet" href="/assets/dj.css?v=36b35b32">
+<link rel="stylesheet" href="/assets/dj-paper.css?v=494fdfa4">
 </head>
 <body>
 
@@ -77,8 +77,8 @@
     <p class="eyebrow hero__eyebrow" data-anim>Бизнес-клуб «Деловая Жизнь» · предпринимательская экосистема</p>
     <h1 data-anim data-delay="80">Сильное окружение — ваше конкурентное преимущество</h1>
     <p class="lead" data-anim data-delay="160">
- 130+ предпринимателей, которые помогают друг другу находить клиентов,
- партнёров, принимать сильные решения и масштабировать бизнес.
+ 140 предпринимателей Пермского края, которые помогают друг другу находить
+ клиентов, партнёров, принимать сильные решения и масштабировать бизнес.
  </p>
     <div class="hero__cta" data-anim data-delay="240">
       <a class="btn btn--light" href="#quiz">Стать гостем клуба <span class="arr" aria-hidden="true"></span></a>
@@ -111,20 +111,20 @@
     </div>
     <div class="stats__grid">
       <div class="stat" data-anim>
-        <div class="stat__n">130<small>+</small></div>
+        <div class="stat__n">140</div>
         <div class="stat__c">резидентов — собственники и первые лица компаний</div>
       </div>
       <div class="stat" data-anim data-delay="60">
         <div class="stat__n">500<small>млн ₽</small></div>
-        <div class="stat__c">сделок заключено внутри клуба</div>
+        <div class="stat__c">сделок прошло между бизнесами резидентов за 2026 год</div>
       </div>
       <div class="stat" data-anim data-delay="120">
         <div class="stat__n">165<small>+</small></div>
         <div class="stat__c">мероприятий для резидентов</div>
       </div>
       <div class="stat" data-anim data-delay="180">
-        <div class="stat__n">9</div>
-        <div class="stat__c">форум-групп работают постоянно</div>
+        <div class="stat__n">38</div>
+        <div class="stat__c">средний возраст резидента клуба</div>
       </div>
       <div class="stat" data-anim data-delay="240">
         <div class="stat__n">14 000<small>+</small></div>
@@ -132,7 +132,7 @@
       </div>
       <div class="stat" data-anim data-delay="300">
         <div class="stat__n">50<small>млн ₽</small></div>
-        <div class="stat__c">средний годовой оборот компании-резидента</div>
+        <div class="stat__c">средний годовой доход резидента клуба</div>
       </div>
     </div>
   </div>
@@ -228,69 +228,85 @@
       <button class="chip" data-f="med">Медицина</button>
     </div>
 
-    <!-- ДАННЫЕ-ЗАГЛУШКИ: нужен реальный список резидентов (имя, компания,
-         отрасль, чем полезен, фото). Разметка и фильтр уже готовы. -->
+    <!-- Карточки подставляет сборщик из tools/site/residents-data.mjs —
+         на главной показываем президиум, весь состав на /residents/ -->
     <div class="residents" id="residents-grid">
       <article class="res" data-cat="prod" data-anim>
-        <div class="res__img"><img src="/assets/photo/img_4627.webp" alt="" loading="lazy"></div>
-        <div class="res__name">Имя Фамилия</div>
-        <div class="res__co">Компания · Производство</div>
-        <p class="res__use">Чем может быть полезен: производственные цепочки, локализация, оборудование.</p>
-        <span class="res__more">Подробнее <span class="arr" aria-hidden="true"></span></span>
+        <a href="/residents/irina-yuzhaninova/">
+          <div class="res__img"><img src="/assets/photo/residents/irina-yuzhaninova.webp" alt="Ирина Южанинова" loading="lazy" width="640" height="854"></div>
+          <div class="res__name">Ирина Южанинова</div>
+          <div class="res__co">Производство</div>
+          <p class="res__use">Владелица ООО НП «Камская химическая компания» Председатель ПРО «ОПОРА РОССИИ»</p>
+          <span class="res__more">Подробнее <span class="arr" aria-hidden="true"></span></span>
+        </a>
       </article>
-      <article class="res" data-cat="build" data-anim data-delay="60">
-        <div class="res__img"><img src="/assets/photo/img_1165.webp" alt="" loading="lazy"></div>
-        <div class="res__name">Имя Фамилия</div>
-        <div class="res__co">Компания · Строительство</div>
-        <p class="res__use">Чем может быть полезен: девелопмент, подряд, работа с землёй и согласованиями.</p>
-        <span class="res__more">Подробнее <span class="arr" aria-hidden="true"></span></span>
+      <article class="res" data-cat="serv" data-anim data-delay="60">
+        <a href="/residents/ekaterina-volochkova/">
+          <div class="res__img"><img src="/assets/photo/residents/ekaterina-volochkova.webp" alt="Екатерина Волочкова" loading="lazy" width="640" height="854"></div>
+          <div class="res__name">Екатерина Волочкова</div>
+          <div class="res__co">Услуги</div>
+          <p class="res__use">Собственник сети турагентств «Планета»</p>
+          <span class="res__more">Подробнее <span class="arr" aria-hidden="true"></span></span>
+        </a>
       </article>
-      <article class="res" data-cat="it" data-anim data-delay="120">
-        <div class="res__img"><img src="/assets/photo/img_0892.webp" alt="" loading="lazy"></div>
-        <div class="res__name">Имя Фамилия</div>
-        <div class="res__co">Компания · IT и digital</div>
-        <p class="res__use">Чем может быть полезен: автоматизация, внедрение CRM, цифровизация процессов.</p>
-        <span class="res__more">Подробнее <span class="arr" aria-hidden="true"></span></span>
+      <article class="res" data-cat="serv" data-anim data-delay="120">
+        <a href="/residents/aleksandr-korenyakin/">
+          <div class="res__img"><img src="/assets/photo/residents/aleksandr-korenyakin.webp" alt="Александр Коренякин" loading="lazy" width="640" height="854"></div>
+          <div class="res__name">Александр Коренякин</div>
+          <div class="res__co">Услуги</div>
+          <p class="res__use">Генеральный директор «ДКИ»</p>
+          <span class="res__more">Подробнее <span class="arr" aria-hidden="true"></span></span>
+        </a>
       </article>
-      <article class="res" data-cat="retail" data-anim data-delay="180">
-        <div class="res__img"><img src="/assets/photo/img_9397.webp" alt="" loading="lazy"></div>
-        <div class="res__name">Имя Фамилия</div>
-        <div class="res__co">Компания · Торговля</div>
-        <p class="res__use">Чем может быть полезен: сети, дистрибуция, маркетплейсы, логистика.</p>
-        <span class="res__more">Подробнее <span class="arr" aria-hidden="true"></span></span>
+      <article class="res" data-cat="build" data-anim data-delay="180">
+        <a href="/residents/lejli-dolya/">
+          <div class="res__img"><img src="/assets/photo/residents/lejli-dolya.webp" alt="Лейли Доля" loading="lazy" width="640" height="854"></div>
+          <div class="res__name">Лейли Доля</div>
+          <div class="res__co">Строительство</div>
+          <p class="res__use">Собственник агентства недвижимости «RedHome»</p>
+          <span class="res__more">Подробнее <span class="arr" aria-hidden="true"></span></span>
+        </a>
       </article>
       <article class="res" data-cat="serv" data-anim>
-        <div class="res__img"><img src="/assets/photo/img_5953.webp" alt="" loading="lazy"></div>
-        <div class="res__name">Имя Фамилия</div>
-        <div class="res__co">Компания · Услуги</div>
-        <p class="res__use">Чем может быть полезен: сервисные модели, франшиза, работа с клиентским опытом.</p>
-        <span class="res__more">Подробнее <span class="arr" aria-hidden="true"></span></span>
+        <a href="/residents/marina-mosina/">
+          <div class="res__img"><img src="/assets/photo/residents/marina-mosina.webp" alt="Марина Мосина" loading="lazy" width="640" height="854"></div>
+          <div class="res__name">Марина Мосина</div>
+          <div class="res__co">Услуги</div>
+          <p class="res__use">Генеральный директор, основатель и идейный вдохновитель «Mosina Clinic» и «Mosina Academy».</p>
+          <span class="res__more">Подробнее <span class="arr" aria-hidden="true"></span></span>
+        </a>
       </article>
-      <article class="res" data-cat="med" data-anim data-delay="60">
-        <div class="res__img"><img src="/assets/photo/img_8283.webp" alt="" loading="lazy"></div>
-        <div class="res__name">Имя Фамилия</div>
-        <div class="res__co">Компания · Медицина</div>
-        <p class="res__use">Чем может быть полезен: клиники, лицензирование, медицинский маркетинг.</p>
-        <span class="res__more">Подробнее <span class="arr" aria-hidden="true"></span></span>
+      <article class="res" data-cat="serv" data-anim data-delay="60">
+        <a href="/residents/olga-shlyakova/">
+          <div class="res__img"><img src="/assets/photo/residents/olga-shlyakova.webp" alt="Ольга Шлякова" loading="lazy" width="640" height="854"></div>
+          <div class="res__name">Ольга Шлякова</div>
+          <div class="res__co">Услуги</div>
+          <p class="res__use">Директор в Инвестиционном банке «Синара»</p>
+          <span class="res__more">Подробнее <span class="arr" aria-hidden="true"></span></span>
+        </a>
       </article>
-      <article class="res" data-cat="prod" data-anim data-delay="120">
-        <div class="res__img"><img src="/assets/photo/img_7373.webp" alt="" loading="lazy"></div>
-        <div class="res__name">Имя Фамилия</div>
-        <div class="res__co">Компания · Производство</div>
-        <p class="res__use">Чем может быть полезен: экспорт, сертификация, поиск поставщиков.</p>
-        <span class="res__more">Подробнее <span class="arr" aria-hidden="true"></span></span>
+      <article class="res" data-cat="serv" data-anim data-delay="120">
+        <a href="/residents/marina-myzina/">
+          <div class="res__img"><img src="/assets/photo/residents/marina-myzina.webp" alt="Марина Мызина" loading="lazy" width="640" height="854"></div>
+          <div class="res__name">Марина Мызина</div>
+          <div class="res__co">Услуги</div>
+          <p class="res__use">Собственник HR-агентства Марины Мызиной, модельного агентства INTOUCH и сети парикмахерских «Чио Чио Пермь»</p>
+          <span class="res__more">Подробнее <span class="arr" aria-hidden="true"></span></span>
+        </a>
       </article>
-      <article class="res" data-cat="serv" data-anim data-delay="180">
-        <div class="res__img"><img src="/assets/photo/fullsizerender-12-.webp" alt="" loading="lazy"></div>
-        <div class="res__name">Имя Фамилия</div>
-        <div class="res__co">Компания · Услуги</div>
-        <p class="res__use">Чем может быть полезен: HR, подбор команды, обучение сотрудников.</p>
-        <span class="res__more">Подробнее <span class="arr" aria-hidden="true"></span></span>
+      <article class="res" data-cat="retail" data-anim data-delay="180">
+        <a href="/residents/aleksandr-sidoruk/">
+          <div class="res__img"><img src="/assets/photo/residents/aleksandr-sidoruk.webp" alt="Александр Сидорук" loading="lazy" width="640" height="854"></div>
+          <div class="res__name">Александр Сидорук</div>
+          <div class="res__co">Торговля</div>
+          <p class="res__use">Владелец сети мясных магазинов «Мясология», гриль-бар «Гриль Гараж», ресторан «Терруар»</p>
+          <span class="res__more">Подробнее <span class="arr" aria-hidden="true"></span></span>
+        </a>
       </article>
     </div>
 
     <div style="margin-top:52px" data-anim>
-      <a class="btn" href="#">Все резиденты <span class="arr" aria-hidden="true"></span></a>
+      <a class="btn" href="/residents/">Все резиденты <span class="arr" aria-hidden="true"></span></a>
     </div>
   </div>
 </section>
@@ -524,7 +540,7 @@
       </div>
     </div>
     <div style="margin-top:52px" data-anim>
-      <a class="btn" href="#">Все истории <span class="arr" aria-hidden="true"></span></a>
+      <a class="btn" href="/blog/">Все истории <span class="arr" aria-hidden="true"></span></a>
     </div>
   </div>
 </section>
@@ -592,9 +608,10 @@
  конкурентным преимуществом вашего бизнеса.
  </p>
         <p style="margin-top:18px;font-size:15px">
-          <a href="tel:+70000000000">+7 000 000-00-00</a><br>
-          <a href="mailto:info@delolife.club">info@delolife.club</a>
-        </p>
+          <a href="tel:+73422919593">+7 (342) 291-95-93</a><br>
+          <a href="mailto:club@delolife.club">club@delolife.club</a><br>
+ Пермь, ул. 25 Октября, 4
+ </p>
       </div>
       <div>
         <h4>Клуб</h4>

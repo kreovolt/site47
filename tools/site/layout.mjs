@@ -180,8 +180,9 @@ ${c.links.map(([u, t]) => `          <li><a href="${u}">${t}</a></li>`).join('\n
           конкурентным преимуществом вашего бизнеса.
         </p>
         <p style="margin-top:18px;font-size:15px">
-          <a href="tel:+70000000000">+7 000 000-00-00</a><br>
-          <a href="mailto:info@delolife.club">info@delolife.club</a>
+          <a href="tel:+73422919593">+7 (342) 291-95-93</a><br>
+          <a href="mailto:club@delolife.club">club@delolife.club</a><br>
+          Пермь, ул. 25 Октября, 4
         </p>
       </div>
 ${cols}

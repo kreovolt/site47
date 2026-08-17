@@ -18,7 +18,7 @@ import fsp from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { page, dateline } from './site/layout.mjs';
-import { buildPages } from './site/pages.mjs';
+import { buildPages, presidiumCards } from './site/pages.mjs';
 import { typo } from './site/typo.mjs';
 
 const ROOT = path.resolve(fileURLToPath(new URL('..', import.meta.url)));
@@ -65,7 +65,10 @@ if (!fs.existsSync(HOME_SRC)) {
 // колонтитул главной подставляем тем же генератором, что и на остальных
 // страницах, — дата всегда текущая и формат не расходится
 const homeBody = (await fsp.readFile(HOME_SRC, 'utf8'))
-  .replace('<!--DATELINE-->', dateline());
+  .replace('<!--DATELINE-->', dateline())
+  // карточки резидентов на главной берём из тех же данных, что и раздел
+  // /residents/ — иначе состав на двух страницах разойдётся
+  .replace('<!--PRESIDIUM-->', presidiumCards());
 
 const pages = [
   {
