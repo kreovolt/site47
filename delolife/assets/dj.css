@@ -110,10 +110,15 @@
   --t-ui: 240ms;
   --t-media: 600ms;
 
-  /* Высота фиксированной шапки. Одинакова на всех ширинах (15px отступа
-     сверху и снизу плюс 45px содержимого) и нужна в двух местах: отступ
-     колонтитула на внутренних страницах и остановка якорей. */
-  --hdr-h: 75px;
+  /* Знак клуба и высота шапки считаются друг от друга: шапка — это
+     логотип плюс поля. Высота нужна ещё в двух местах — отступ
+     колонтитула на внутренних страницах и остановка якорей, — поэтому
+     живёт переменной, а не числом в трёх файлах. */
+  --logo-h: 60px;
+  --hdr-pad: 13px;
+  /* +1px — линейка под шапкой: она в габаритах, и без неё колонтитул
+     на внутренних страницах прятался бы под неё ровно на её толщину */
+  --hdr-h: calc(var(--logo-h) + var(--hdr-pad) * 2 + 1px);
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -238,7 +243,7 @@ p:last-child { margin-bottom: 0; }
   z-index: 100;
   /* padding постоянный: раньше он анимировался при прилипании и дёргал
      раскладку на каждом кадре прокрутки */
-  padding: 15px 0;
+  padding: var(--hdr-pad) 0;
   transition: background .5s var(--ease), box-shadow .5s var(--ease),
               border-color .5s var(--ease);
 }
@@ -254,7 +259,7 @@ p:last-child { margin-bottom: 0; }
    На внутренних страницах фон шапки светлый, и белый текст на нём
    давал контраст 1.15:1, то есть был невидим. */
 .hdr--over:not(.is-stuck):not(.is-open) { color: #fff; }
-.hdr--over:not(.is-stuck):not(.is-open) .logo__mark { color: #fff; }
+.hdr--over:not(.is-stuck):not(.is-open) .logo__mark { background: #fff; }
 .hdr--over:not(.is-stuck):not(.is-open) .logo__sub { color: rgba(255,255,255,.65); }
 .hdr--over:not(.is-stuck):not(.is-open) .nav a { color: rgba(255,255,255,.82); }
 .hdr--over:not(.is-stuck):not(.is-open) .nav a:hover { color: #fff; }
@@ -268,13 +273,18 @@ p:last-child { margin-bottom: 0; }
 .hdr--over:not(.is-stuck):not(.is-open) .burger { border-color: rgba(255,255,255,.45); }
 .hdr--over:not(.is-stuck):not(.is-open) .burger span { background: #fff; }
 
-.logo { display: flex; align-items: baseline; gap: 12px; flex-shrink: 0; }
+.logo { display: flex; align-items: center; gap: 12px; flex-shrink: 0; }
+
+/* Знак клуба — файл задаёт форму, цвет приходит из CSS. Один PNG
+   работает тёмным на бумаге, белым поверх видео и в подвале; иначе
+   пришлось бы держать три версии картинки и следить за ними. */
 .logo__mark {
-  font-family: var(--serif);
-  font-size: 21px;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  line-height: 1;
+  display: block;
+  height: var(--logo-h);
+  width: calc(var(--logo-h) * 1.14);  /* отношение сторон знака */
+  background: var(--ink);
+  -webkit-mask: url('/assets/logo.png') no-repeat center / contain;
+  mask: url('/assets/logo.png') no-repeat center / contain;
 }
 .logo__sub {
   font-size: 10px;
@@ -469,6 +479,11 @@ p:last-child { margin-bottom: 0; }
 }
 .res { transition: opacity .45s var(--ease), transform .45s var(--ease); }
 .res[hidden] { display: none; }
+.res:focus-visible { outline: 2px solid var(--brown-dark); outline-offset: 6px; }
+
+/* кнопка «показать ещё» под списком резидентов */
+.more-wrap { margin-top: 48px; text-align: center; }
+.more[hidden] { display: none; }
 .res__img {
   aspect-ratio: 3 / 4; overflow: hidden;
   background: var(--beige-light);
@@ -702,7 +717,7 @@ p:last-child { margin-bottom: 0; }
 .ftr a { color: rgba(255,255,255,.72); font-size: 15px; transition: color .35s var(--ease); }
 .ftr a:hover { color: #fff; }
 .ftr ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 11px; }
-.ftr .logo__mark { color: #fff; font-size: 24px; }
+.ftr .logo__mark { background: #fff; --logo-h: 76px; }
 .ftr__bottom {
   display: flex; justify-content: space-between; gap: 24px; flex-wrap: wrap;
   padding-top: 26px; border-top: 1px solid rgba(255,255,255,.12);
@@ -908,7 +923,14 @@ p:last-child { margin-bottom: 0; }
 
 @media (max-width: 620px) {
   :root { --gutter: 20px; --section-y: 76px; }
-  .stats__grid, .incl, .steps, .residents { grid-template-columns: 1fr; }
+  .stats__grid, .incl, .steps { grid-template-columns: 1fr; }
+  /* Резиденты остаются в две колонки и на телефоне: в одну 111 карточек
+     растягивали страницу на 71 000 пикселей — семьдесят метров прокрутки
+     ради списка людей. */
+  .residents { grid-template-columns: repeat(2, 1fr); gap: 26px 16px; }
+  .res__name { font-size: 16px; }
+  .res__co { font-size: 12px; }
+  .res__use { font-size: 13px; line-height: 1.45; }
   .hero { min-height: 92svh; padding: 120px 0 56px; }
   .hero__cta { flex-direction: column; align-items: flex-start; }
   .quiz__box { padding: 28px 22px; }
@@ -918,9 +940,11 @@ p:last-child { margin-bottom: 0; }
   /* Логотип занимал 318px из 375 и не сжимался — бургер схлопывался
      до 2px, а его полоски вылезали за правый край экрана. */
   .hdr__in { gap: 14px; }
-  .logo { flex-shrink: 1; min-width: 0; align-items: center; }
-  .logo__mark { font-size: 17px; }
-  .logo__sub { display: none; }
+  .logo { flex-shrink: 0; align-items: center; }
+  /* Знак на телефоне мельче: «бизнес-клуб» верхней строкой уже не
+     читается, но узнаётся сама форма — это нормальная судьба логотипа
+     на узком экране. Вместе с ним садится и высота шапки. */
+  :root { --logo-h: 44px; --hdr-pad: 11px; }
   .burger { flex-shrink: 0; }
 
   /* на 375px h1 в 38px давал слишком длинные слова — уменьшаем нижнюю границу */

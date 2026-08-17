@@ -110,8 +110,8 @@ ${links.map(([u, t]) => `          <li><a href="${u}">${t}</a></li>`).join('\n')
 
   return `<header class="hdr ${light ? 'hdr--over' : 'hdr--solid'}" id="hdr">
   <div class="wrap hdr__in">
-    <a class="logo" href="/">
-      <span class="logo__mark"><b>Деловая</b><i>Жизнь</i></span>
+    <a class="logo" href="/" aria-label="Бизнес-клуб «Деловая Жизнь», на главную">
+      <span class="logo__mark" role="img" aria-hidden="true"></span>
     </a>
     <nav class="nav">
         ${nav(current)}
@@ -174,7 +174,7 @@ ${c.links.map(([u, t]) => `          <li><a href="${u}">${t}</a></li>`).join('\n
   <div class="wrap">
     <div class="ftr__top">
       <div>
-        <div class="logo__mark">Деловая Жизнь</div>
+        <span class="logo__mark logo__mark--ftr" role="img" aria-label="Бизнес-клуб «Деловая Жизнь»"></span>
         <p style="margin-top:14px;max-width:32ch;font-size:15px">
           Предпринимательская экосистема, где сильное окружение становится
           конкурентным преимуществом вашего бизнеса.
@@ -240,11 +240,15 @@ export function pageHead({ eyebrow, h1, lead, crumbs }) {
         .map((c) => (c[1] ? `<a href="${c[1]}">${c[0]}</a>` : `<span>${c[0]}</span>`))
         .join('<i>/</i>')}</nav>`
     : '';
+  /* Заголовок с очень длинным словом («конфиденциальности») получает
+     свою мерку кегля: иначе ради него пришлось бы мельчить заголовки
+     всех страниц, как было до этого. Порог — 15 знаков в слове. */
+  const длинное = h1.replace(/<[^>]+>/g, ' ').split(/\s+/).some((w) => w.length > 15);
   return `<section class="phead">
   <div class="wrap">
     ${bc}
     ${eyebrow ? `<p class="eyebrow" data-anim>${eyebrow}</p>` : ''}
-    <h1 data-anim data-delay="60">${h1}</h1>
+    <h1${длинное ? ' class="h1--long"' : ''} data-anim data-delay="60">${h1}</h1>
     ${lead ? `<p class="lead" data-anim data-delay="120">${lead}</p>` : ''}
   </div>
 </section>`;

@@ -437,6 +437,11 @@ ${faqItems.map(([q, a], i) => `      <div class="faq__item">
     </div>
     <div class="residents" id="residents-grid">
 ${RESIDENTS.map(resCard).join('\n')}
+    </div>
+    <div class="more-wrap" data-anim>
+      <button class="btn more" id="res-more" type="button" hidden>
+        Показать ещё <span class="arr" aria-hidden="true"></span>
+      </button>
     </div>`) +
       cta(),
   });

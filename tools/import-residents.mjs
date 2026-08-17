@@ -24,8 +24,37 @@ import sharp from 'sharp';
 const ROOT = path.resolve(fileURLToPath(new URL('..', import.meta.url)));
 const OUT_PHOTO = path.join(ROOT, 'delolife', 'assets', 'photo', 'residents');
 const OUT_DATA = path.join(ROOT, 'tools', 'site', 'residents-data.mjs');
+// оригиналы снимков — вне репозитория, только чтобы перекадрировать
+const CACHE = path.join(ROOT, '.mirror', 'residents-src');
 const SRC = 'https://delolife.club';
 const DRY = process.argv.includes('--dry');
+const RECROP = process.argv.includes('--recrop');
+
+/**
+ * Кадрирование под карточку 3:4.
+ *
+ * Раньше стояло position: 'attention' — sharp искал самый «насыщенный»
+ * кусок кадра. На деловых портретах это оказывались вывеска, витрина,
+ * букет или мясные туши в цеху, а человек уезжал к краю или лишался
+ * головы. Заказчик так и написал: фотографии кривые.
+ *
+ * Верх кадра надёжнее любой эвристики: на портрете голова почти всегда
+ * сверху, и обрезка снизу отрезает ноги, а не лицо.
+ *
+ * ИСКЛЮЧЕНИЯ — для снимков, где человек стоит сбоку и центр по
+ * горизонтали ему не подходит. Проверяются глазами по контактному листу.
+ */
+const ИСКЛЮЧЕНИЯ = {
+  'aleksandr-sidoruk': 'right top',   // человек у правого края, в кадре цех
+  'konstantin-gonza': 'right top',    // слева вывеска с наградами
+  'natalya-shvecova': 'left top',     // справа букет
+  'dmitrij-nikitin': 'right top',     // ночная улица слева
+  'artem-kuznecov': 'right top',      // в кадре двое, нужен правый
+  'konstantin-seleznev': 'center',    // человек мелко в пейзаже
+  'natalya-semyannikova': 'left top', // справа стенд с дипломами
+  'nikolaj-gilev': 'left top',        // справа кресло
+};
+const кадр = (slug) => ({ fit: 'cover', position: ИСКЛЮЧЕНИЯ[slug] || 'top' });
 
 /* Отрасли под фильтр на странице резидентов. Порядок важен: побеждает
    первое совпадение, поэтому узкие темы стоят выше широких. */
@@ -135,28 +164,35 @@ if (DRY) {
 
 /* --- фотографии -------------------------------------------------------- */
 await fsp.mkdir(OUT_PHOTO, { recursive: true });
+await fsp.mkdir(CACHE, { recursive: true });
 
-let скачано = 0, пропущено = 0, ошибок = 0;
+let скачано = 0, пропущено = 0, ошибок = 0, изКеша = 0;
 for (const p of people) {
   const file = path.join(OUT_PHOTO, `${p.slug}.webp`);
   p.photo = `residents/${p.slug}.webp`;
-  if (fs.existsSync(file)) { пропущено++; continue; }
+  if (fs.existsSync(file) && !RECROP) { пропущено++; continue; }
   try {
-    const buf = Buffer.from(await (await fetch(p.photoSrc)).arrayBuffer());
-    // 3:4 под карточку, с запасом на плотные экраны
-    await sharp(buf)
-      .resize(640, 854, { fit: 'cover', position: 'attention' })
-      .webp({ quality: 82, effort: 5 })
-      .toFile(file);
-    скачано++;
-    if (скачано % 20 === 0) console.log(`  скачано ${скачано}…`);
+    // Оригинал кладём в кеш: перекадрировать потом можно мгновенно
+    // и не дёргая сайт клуба сотней запросов.
+    const исходник = path.join(CACHE, `${p.slug}.bin`);
+    let buf;
+    if (fs.existsSync(исходник)) { buf = await fsp.readFile(исходник); изКеша++; }
+    else {
+      buf = Buffer.from(await (await fetch(p.photoSrc)).arrayBuffer());
+      await fsp.writeFile(исходник, buf);
+      скачано++;
+      if (скачано % 20 === 0) console.log(`  скачано ${скачано}…`);
+    }
+    await sharp(buf).resize(640, 854, кадр(p.slug)).webp({ quality: 82, effort: 5 }).toFile(file);
   } catch (e) {
     ошибок++;
     console.log(`  ! ${p.name}: ${e.message}`);
     p.photo = null;
   }
 }
-console.log(`\nФото: скачано ${скачано}, уже было ${пропущено}` + (ошибок ? `, ошибок ${ошибок}` : ''));
+console.log(`\nФото: скачано ${скачано}, из кеша ${изКеша}, не трогали ${пропущено}` +
+            (ошибок ? `, ошибок ${ошибок}` : ''));
+console.log(`Кадрирование: от верха кадра, исключений по списку — ${Object.keys(ИСКЛЮЧЕНИЯ).length}`);
 
 /* --- файл данных ------------------------------------------------------- */
 const ready = people.filter((p) => p.photo);

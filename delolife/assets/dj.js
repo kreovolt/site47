@@ -279,9 +279,55 @@
     closeMenu();
   }, { passive: true });
 
-  /* --- фильтр резидентов ----------------------------------------------- */
+  /* --- резиденты: фильтр и показ порциями -------------------------------- */
+  /* Все 111 карточек лежат в разметке — так работает и поиск, и страница
+     без JS. Скрипт лишь сворачивает список до первой порции: разом это
+     семьдесят метров прокрутки на телефоне. */
+  const grid = document.getElementById('residents-grid');
   const filters = document.getElementById('filters');
-  if (filters) {
+  const more = document.getElementById('res-more');
+
+  if (grid && more) {
+    const ПОРЦИЯ = 24;
+    let показано = ПОРЦИЯ;
+    let фильтр = 'all';
+
+    const подходят = () =>
+      [...grid.querySelectorAll('.res')].filter((r) => фильтр === 'all' || r.dataset.cat === фильтр);
+
+    const перерисовать = () => {
+      const список = подходят();
+      const набор = new Set(список.slice(0, показано));
+      grid.querySelectorAll('.res').forEach((r) => { r.hidden = !набор.has(r); });
+      const осталось = список.length - показано;
+      more.hidden = осталось <= 0;
+      if (осталось > 0) more.firstChild.textContent = `Показать ещё ${Math.min(осталось, ПОРЦИЯ)} `;
+    };
+
+    more.addEventListener('click', () => {
+      показано += ПОРЦИЯ;
+      перерисовать();
+      // фокус на первую из новых карточек — иначе с клавиатуры
+      // после нажатия непонятно, где ты оказался
+      const новая = подходят()[показано - ПОРЦИЯ];
+      if (новая) новая.setAttribute('tabindex', '-1'), новая.focus({ preventScroll: true });
+    });
+
+    if (filters) {
+      filters.addEventListener('click', (e) => {
+        const chip = e.target.closest('.chip');
+        if (!chip) return;
+        filters.querySelectorAll('.chip').forEach((c) => c.classList.remove('is-on'));
+        chip.classList.add('is-on');
+        фильтр = chip.dataset.f;
+        показано = ПОРЦИЯ;   // новая отрасль — снова с начала
+        перерисовать();
+      });
+    }
+
+    перерисовать();
+  } else if (filters) {
+    // главная: карточек мало, порции не нужны
     filters.addEventListener('click', (e) => {
       const chip = e.target.closest('.chip');
       if (!chip) return;
