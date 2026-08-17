@@ -1216,6 +1216,12 @@ section[style*="--bg-card"] { background: transparent; }
 @media (max-width: 1100px) {
   .nav, .hdr__cta { display: none; }
   .menu__in { grid-template-columns: 1fr; gap: 24px; }
+
+  /* Вправо бургер уезжал не сам: на широком экране его толкает вправо
+     навигация, у которой margin-left: auto. Здесь навигация скрыта,
+     толкать стало нечем — и кнопка прилипала к логотипу, оставляя
+     180px пустоты справа. Берём эту работу на себя. */
+  .burger { margin-left: auto; }
 }
 @media (max-width: 620px) {
   .logo__mark b { font-size: 19px; }
