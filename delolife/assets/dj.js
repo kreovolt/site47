@@ -9,6 +9,36 @@
      разрешаем только когда скрипт действительно выполнился. */
   document.documentElement.classList.add('js');
 
+  /* --- дата в колонтитуле ---------------------------------------------- */
+  /* Сайт статический: в разметке стоит день сборки, и без этого
+     колонтитул показывал бы одну и ту же дату месяцами. Ставим
+     сегодняшнюю — ту, что у читателя. */
+  const MONTHS = ['января', 'февраля', 'марта', 'апреля', 'мая', 'июня',
+                  'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря'];
+
+  function setToday(el) {
+    const d = new Date();
+    const p = (n) => String(n).padStart(2, '0');
+    el.textContent = `${d.getDate()} ${MONTHS[d.getMonth()]} ${d.getFullYear()}`;
+    // Собираем из локальных частей, а не через toISOString: тот переводит
+    // в UTC, и вечером в Перми (UTC+5) машинная дата отстала бы на день
+    // от написанной рядом словами.
+    el.setAttribute('datetime', `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`);
+  }
+
+  const dates = document.querySelectorAll('[data-today]');
+  dates.forEach(setToday);
+
+  /* Страницу могут оставить открытой на ночь — в полночь перевернём сами. */
+  if (dates.length) {
+    const tick = () => {
+      const n = new Date();
+      const midnight = new Date(n.getFullYear(), n.getMonth(), n.getDate() + 1);
+      setTimeout(() => { dates.forEach(setToday); tick(); }, midnight - n + 1000);
+    };
+    tick();
+  }
+
   /* --- входные анимации ------------------------------------------------ */
   const anims = document.querySelectorAll('[data-anim]');
   if ('IntersectionObserver' in window) {

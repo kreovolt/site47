@@ -678,8 +678,10 @@ h1, h2, h3 { text-wrap: balance; }
   padding-top: 9px;
   padding-bottom: 9px;
 }
-.dateline span:nth-child(2) { text-align: center; }
-.dateline span:last-child { text-align: right; }
+/* Отбираем по месту в строке, а не по тегу: дата — это <time>, и
+   selector со span её бы уже не поймал. */
+.dateline .wrap > :nth-child(2) { text-align: center; }
+.dateline .wrap > :last-child { text-align: right; }
 
 /* На внутренних страницах колонтитул идёт сразу за шапкой, а шапка
    зафиксирована и вынута из потока — полоса целиком пряталась под ней
@@ -1349,7 +1351,7 @@ section[style*="--bg-card"] { background: transparent; }
   .stats__grid > .stat:not(:nth-child(3n)) { border-right: 0; padding-right: 0; }
   .stats__grid > .stat { padding-right: 0; }
   .dateline .wrap { font-size: 10px; letter-spacing: .14em; }
-  .dateline span:nth-child(2) { display: none; }
+  .dateline .wrap > :nth-child(2) { display: none; }
 }
 @media (max-width: 620px) {
   .prose > p:first-of-type::first-letter { font-size: 3.4em; }

@@ -4,6 +4,28 @@
  * правка здесь меняет все страницы сразу.
  */
 
+import fs from 'node:fs';
+import path from 'node:path';
+import crypto from 'node:crypto';
+import { fileURLToPath } from 'node:url';
+
+/* Метка версии в адресе стилей и скрипта.
+   Без неё браузер держит старый файл и правки «не применяются»:
+   так после переноса бургера вправо и на телефоне, и в превью
+   осталась прежняя шапка — на сервере лежал новый файл, а браузер
+   рисовал по своему, из кеша.
+   Метка — короткий хеш содержимого, а не время сборки: пока файл
+   не менялся, адрес прежний и кеш продолжает работать. */
+const ASSETS = path.resolve(fileURLToPath(new URL('../../delolife/assets', import.meta.url)));
+const stamps = new Map();
+function v(file) {
+  if (!stamps.has(file)) {
+    const buf = fs.readFileSync(path.join(ASSETS, file));
+    stamps.set(file, crypto.createHash('sha1').update(buf).digest('hex').slice(0, 8));
+  }
+  return `${file}?v=${stamps.get(file)}`;
+}
+
 export const NAV = [
   { url: '/about/', title: 'О клубе' },
   { url: '/residents/', title: 'Резиденты' },
@@ -111,16 +133,23 @@ ${menu}
 }
 
 /* Выходные данные — узкая линейка под шапкой, как в газете.
-   На главной не ставим: там шапка лежит поверх видео. */
+   На главной не ставим: там шапка лежит поверх видео.
+
+   Дата здесь — день сборки. Она видна без JS и не даёт колонтитулу
+   мигать при загрузке, но на статическом сайте застывает. Настоящую
+   сегодняшнюю подставляет dj.js по метке data-today: у газеты дата
+   обязана быть свежей, иначе это подшивка. */
 export function dateline() {
   const d = new Date();
   const months = ['января','февраля','марта','апреля','мая','июня',
                   'июля','августа','сентября','октября','ноября','декабря'];
+  const p = (n) => String(n).padStart(2, '0');
+  const iso = `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`;
   return `<div class="dateline">
   <div class="wrap">
     <span>Пермь</span>
     <span>Деловая Жизнь · бизнес-клуб</span>
-    <span>${d.getDate()} ${months[d.getMonth()]} ${d.getFullYear()}</span>
+    <time datetime="${iso}" data-today>${d.getDate()} ${months[d.getMonth()]} ${d.getFullYear()}</time>
   </div>
 </div>`;
 }
@@ -181,8 +210,8 @@ export function page(p) {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${p.title}</title>
 <meta name="description" content="${p.desc || ''}">
-<link rel="stylesheet" href="/assets/dj.css">
-<link rel="stylesheet" href="/assets/dj-paper.css">
+<link rel="stylesheet" href="/assets/${v('dj.css')}">
+<link rel="stylesheet" href="/assets/${v('dj-paper.css')}">
 </head>
 <body>
 
@@ -197,7 +226,7 @@ ${footer()}
   <span class="totop__ico" aria-hidden="true"></span>
 </button>
 
-<script src="/assets/dj.js"></script>
+<script src="/assets/${v('dj.js')}"></script>
 </body>
 </html>
 `;
