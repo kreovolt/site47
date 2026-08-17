@@ -477,7 +477,18 @@ p:last-child { margin-bottom: 0; }
   grid-template-columns: repeat(4, 1fr);
   gap: 24px;
 }
-.res { transition: opacity .45s var(--ease), transform .45s var(--ease); }
+/* Карточка тянется на всю высоту строки сетки, а «Подробнее» прижато
+   к её низу. Иначе ссылка вставала сразу за текстом, а должности у
+   разных людей от одной строки до шести — в ряду ссылки расходились
+   на 96px и ряд выглядел рваным. */
+.res {
+  display: flex; flex-direction: column; height: 100%;
+  transition: opacity .45s var(--ease), transform .45s var(--ease);
+}
+.res > a {
+  display: flex; flex-direction: column; height: 100%;
+  color: inherit; text-decoration: none;
+}
 .res[hidden] { display: none; }
 .res:focus-visible { outline: 2px solid var(--brown-dark); outline-offset: 6px; }
 
@@ -500,6 +511,9 @@ p:last-child { margin-bottom: 0; }
 .res__more {
   font-size: 12px; letter-spacing: .12em; text-transform: uppercase;
   color: var(--text-3); display: inline-flex; gap: 8px; align-items: center;
+  /* auto забирает весь остаток высоты и ставит ссылку на низ карточки;
+     flex-start не даёт ей растянуться на всю ширину колонки */
+  margin-top: auto; align-self: flex-start;
   transition: color .4s var(--ease), gap .4s var(--ease);
 }
 .res:hover .res__more { color: var(--text); gap: 13px; }
