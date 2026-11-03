@@ -16,8 +16,8 @@ node tools/verify.mjs  # проверить целостность зеркал�
 
 ## Публикация
 
-Репозиторий: <https://github.com/kidw3st/site47>
-Сайт: <https://kidw3st.github.io/site47/>
+Репозиторий: <https://github.com/kreovolt/site47>
+Сайт: <https://kreovolt.github.io/site47/>
 
 Проектный сайт на GitHub Pages отдаётся не с корня домена, а с
 `/имя-репозитория/`. Вся вёрстка стоит на абсолютных путях, поэтому
