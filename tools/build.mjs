@@ -3,7 +3,7 @@
  *   node tools/build.mjs                          — в delolife/, с корня
  *   node tools/build.mjs --base=/site47 --out=_site
  *
- * Главная хранится отдельно (tools/site/home.html) — только тело страницы,
+ * Главная собирается модулем tools/site/home.mjs — только содержимое,
  * без шапки и подвала: их подставляет общий каркас из layout.mjs.
  *
  * --base нужен для GitHub Pages: проектный сайт отдаётся не с корня
@@ -17,8 +17,9 @@ import fs from 'node:fs';
 import fsp from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { page, dateline } from './site/layout.mjs';
-import { buildPages, presidiumCards } from './site/pages.mjs';
+import { page } from './site/layout.mjs';
+import { buildPages } from './site/pages.mjs';
+import { home } from './site/home.mjs';
 import { typo } from './site/typo.mjs';
 
 const ROOT = path.resolve(fileURLToPath(new URL('..', import.meta.url)));
@@ -30,8 +31,6 @@ const BASE = arg('base').replace(/\/+$/, '').replace(/^(?!\/)/, (s) => (s ? '/' 
 // файлы — /assets/. Зеркало clubfirst лежит рядом и ничем не связано.
 const SRC = path.join(ROOT, 'delolife');
 const OUT = arg('out') ? path.resolve(ROOT, arg('out')) : SRC;
-const HOME_SRC = path.join(ROOT, 'tools', 'site', 'home.html');
-const INDEX = path.join(SRC, 'index.html');
 
 /** Дописать префикс всем абсолютным путям. */
 function rebase(text, kind) {
@@ -48,34 +47,12 @@ function rebase(text, kind) {
   return text.replace(/(['"])\/(?!\/)([\w./-]*)\1/g, `$1${BASE}/$2$1`);
 }
 
-/* при первом запуске вынимаем тело главной из уже собранного index.html */
-if (!fs.existsSync(HOME_SRC)) {
-  const cur = await fsp.readFile(INDEX, 'utf8');
-  const a = cur.indexOf('</header>');
-  const b = cur.indexOf('<footer');
-  if (a === -1 || b === -1) {
-    console.error('Не нашёл границы тела в delolife/index.html — прерываю,\n' +
-                  'чтобы не затереть главную.');
-    process.exit(1);
-  }
-  await fsp.writeFile(HOME_SRC, cur.slice(a + 9, b).trim(), 'utf8');
-  console.log('Тело главной сохранено в tools/site/home.html');
-}
-
-// колонтитул главной подставляем тем же генератором, что и на остальных
-// страницах, — дата всегда текущая и формат не расходится
-const homeBody = (await fsp.readFile(HOME_SRC, 'utf8'))
-  .replace('<!--DATELINE-->', dateline())
-  // карточки резидентов на главной берём из тех же данных, что и раздел
-  // /residents/ — иначе состав на двух страницах разойдётся
-  .replace('<!--PRESIDIUM-->', presidiumCards());
-
 const pages = [
   {
     url: '/',
     title: 'Бизнес-клуб «Деловая Жизнь» — предпринимательская экосистема',
     desc: '140 предпринимателей Пермского края, которые помогают друг другу находить клиентов, партнёров, принимать сильные решения и масштабировать бизнес.',
-    body: homeBody,
+    body: home(),
     lightHeader: true,
   },
   ...buildPages(),

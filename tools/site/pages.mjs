@@ -86,8 +86,6 @@ function resCard(r, i = 0) {
       </article>`;
 }
 
-/** Карточки для главной: президент и семь вип-резидентов — ровно две строки. */
-export const presidiumCards = () => PRESIDIUM.slice(0, 8).map(resCard).join('\n');
 
 /* --- страницы ---------------------------------------------------------- */
 
@@ -369,7 +367,7 @@ ${TEAM.map(
       }) +
       section(`    <div class="faq" data-anim>
 ${faqItems.map(([q, a], i) => `      <div class="faq__item">
-        <button class="faq__q" type="button" aria-expanded="false" aria-controls="faq-a-${i + 1}">${q}</button>
+        <button class="faq__q" type="button" aria-expanded="false" aria-controls="faq-a-${i + 1}">${q}<span class="faq__plus" aria-hidden="true"></span></button>
         <div class="faq__a" id="faq-a-${i + 1}"><div>${a}</div></div>
       </div>`).join('\n')}
     </div>`) +

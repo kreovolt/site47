@@ -1,82 +1,74 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="ru" data-theme="light">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Кейсы — блог клуба «Деловая Жизнь»</title>
 <meta name="description" content="Статьи по теме «Кейсы».">
-<link rel="stylesheet" href="/assets/dj.css?v=81c5afa8">
-<link rel="stylesheet" href="/assets/dj-paper.css?v=9c1cff45">
+<script>try{var t=localStorage.getItem('dj-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="/assets/site.css?v=ae909af9">
 </head>
 <body>
 
-<header class="hdr hdr--solid" id="hdr">
-  <div class="wrap hdr__in">
-    <a class="logo" href="/" aria-label="Бизнес-клуб «Деловая Жизнь», на главную">
-      <span class="logo__mark" role="img" aria-hidden="true"></span>
-    </a>
-    <nav class="nav">
-        <a href="/about/">О клубе</a>
-        <a href="/residents/">Резиденты</a>
-        <a href="/eco/">Экосистема</a>
-        <a href="/events/">События</a>
-        <a href="/contacts/">Контакты</a>
+<header class="hdr" id="hdr">
+  <div class="hdr__bar">
+    <a class="logo" href="/" aria-label="Бизнес-клуб «Деловая Жизнь», на главную"><span class="logo__mark" aria-hidden="true"></span></a>
+    <nav class="nav" aria-label="Разделы">
+      <a href="/about/">О клубе</a>
+      <a href="/residents/">Резиденты</a>
+      <a href="/eco/">Экосистема</a>
+      <a href="/events/">События</a>
+      <a href="/contacts/">Контакты</a>
     </nav>
-    <div class="hdr__cta">
-      <a class="btn btn--solid" href="/join/">Стать гостем клуба</a>
-      <a class="btn" href="/join/">Гостевой визит</a>
-    </div>
-    <button class="burger" id="burger" aria-label="Открыть меню" aria-expanded="false">
-      <span></span><span></span><span></span>
-    </button>
-  </div>
-  <div class="menu" id="menu" hidden>
-    <div class="wrap menu__in">
-      <div class="menu__col">
-        <h4>Клуб</h4>
-        <ul>
-          <li><a href="/about/">О клубе</a></li>
-          <li><a href="/eco/">Экосистема</a></li>
-          <li><a href="/team/">Команда</a></li>
-          <li><a href="/founder/">О создательнице</a></li>
-          <li><a href="/residents/">Резиденты</a></li>
-        </ul>
-      </div>
-      <div class="menu__col">
-        <h4>Участие</h4>
-        <ul>
-          <li><a href="/join/">Гостевой визит</a></li>
-          <li><a href="/events/">Мероприятия</a></li>
-          <li><a href="/events/archive/">Архив событий</a></li>
-          <li><a href="/partnership/">Партнёрство</a></li>
-        </ul>
-      </div>
-      <div class="menu__col">
-        <h4>Ещё</h4>
-        <ul>
-          <li><a href="/blog/">Блог</a></li>
-          <li><a href="/faq/">Вопросы</a></li>
-          <li><a href="/contacts/">Контакты</a></li>
-          <li><a href="/privacy/">Политика конфиденциальности</a></li>
-        </ul>
-      </div>
+    <div class="hdr__end">
+      <button class="ico-btn" id="theme" type="button" aria-label="Сменить тему">
+        <svg class="theme-ico--moon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16.5 12.2A7 7 0 0 1 7.8 3.5a7 7 0 1 0 8.7 8.7Z"/></svg>
+        <svg class="theme-ico--sun" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="3.4"/><path d="M10 2v2M10 16v2M2 10h2M16 10h2M4.3 4.3l1.4 1.4M14.3 14.3l1.4 1.4M4.3 15.7l1.4-1.4M14.3 5.7l1.4-1.4"/></svg>
+      </button>
+      <a class="btn btn--primary btn--sm hdr__cta" href="/join/">Стать гостем клуба</a>
+      <button class="ico-btn menu-btn" id="menu-btn" type="button" aria-label="Все разделы" aria-expanded="false" aria-controls="menu">
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14"/></svg>
+      </button>
     </div>
   </div>
+  <nav class="menu" id="menu" aria-label="Все разделы">
+    <div class="menu__grid">
+      <div class="menu__col">
+        <p class="menu__h">Клуб</p>
+        <a href="/about/">О клубе</a>
+        <a href="/eco/">Экосистема</a>
+        <a href="/team/">Команда</a>
+        <a href="/founder/">О создательнице</a>
+        <a href="/residents/">Резиденты</a>
+      </div>
+      <div class="menu__col">
+        <p class="menu__h">Участие</p>
+        <a href="/join/">Гостевой визит</a>
+        <a href="/events/">Мероприятия</a>
+        <a href="/events/archive/">Архив событий</a>
+        <a href="/partnership/">Партнёрство</a>
+      </div>
+      <div class="menu__col">
+        <p class="menu__h">Ещё</p>
+        <a href="/blog/" aria-current="page">Блог</a>
+        <a href="/faq/">Вопросы</a>
+        <a href="/contacts/">Контакты</a>
+        <a href="/privacy/">Политика конфиденциальности</a>
+      </div>
+    </div>
+    <a class="btn btn--primary menu__cta" href="/join/">Стать гостем клуба</a>
+  </nav>
 </header>
-<div class="dateline">
-  <div class="wrap">
-    <span>Пермь</span>
-    <span>Деловая Жизнь · бизнес-клуб</span>
-    <time datetime="2026-08-17" data-today>17 августа 2026</time>
-  </div>
-</div>
 
+<main id="main" class="inner">
 <section class="phead">
   <div class="wrap">
-    <nav class="crumbs" data-anim><a href="/">Главная</a><i>/</i><a href="/blog/">Блог</a><i>/</i><span>Кейсы</span></nav>
-    <p class="eyebrow" data-anim>Рубрика</p>
-    <h1 data-anim data-delay="60">Кейсы</h1>
-    
+    <div class="phead__card">
+      <nav class="crumbs" aria-label="Вы здесь"><a href="/">Главная</a><i aria-hidden="true">/</i><a href="/blog/">Блог</a><i aria-hidden="true">/</i><span aria-current="page">Кейсы</span></nav>
+      <p class="tag" data-anim>Рубрика</p>
+      <h1 class="display" data-anim data-delay="60">Кейсы</h1>
+      
+    </div>
   </div>
 </section><section>
   <div class="wrap">
@@ -91,67 +83,42 @@
       </article>
     </div>
   </div>
-</section><section class="final">
+</section><section class="sec">
   <div class="wrap">
-    <h2 data-anim>Возможно, ваше следующее партнёрство начинается именно здесь</h2>
-    <p class="lead" data-anim data-delay="70">
- Деловая Жизнь — это место, где предприниматели становятся сильнее благодаря окружению.
- </p>
-    <div data-anim data-delay="140">
-      <span class="hand-arrow" aria-hidden="true"></span>
-      <a class="btn btn--light" href="/join/">Записаться на гостевой визит <span class="arr" aria-hidden="true"></span></a>
+    <div class="final" data-anim>
+      <img src="/assets/photo/img_5964.webp" alt="" loading="lazy">
+      <p class="tag">Гостевой визит</p>
+      <h2 class="display">Возможно, ваше следующее партнёрство начинается именно здесь</h2>
+      <p class="lead">Деловая Жизнь — это место, где предприниматели становятся сильнее благодаря окружению.</p>
+      <div class="hero__cta"><a class="btn btn--light" href="/join/">Записаться на гостевой визит <span class="arr" aria-hidden="true"></span></a></div>
     </div>
   </div>
 </section>
+</main>
 
-<div class="folio">
-  <div class="wrap">
-    <span>Бизнес-клуб «Деловая Жизнь»</span>
-    <span>Пермь · 2026</span>
-  </div>
-</div>
 <footer class="ftr">
-  <div class="wrap">
+  <div class="ftr__frame">
     <div class="ftr__top">
-      <div>
-        <span class="logo__mark logo__mark--ftr" role="img" aria-label="Бизнес-клуб «Деловая Жизнь»"></span>
-        <p style="margin-top:14px;max-width:32ch;font-size:15px">
- Предпринимательская экосистема, где сильное окружение становится
- конкурентным преимуществом вашего бизнеса.
- </p>
-        <p style="margin-top:18px;font-size:15px">
-          <a href="tel:+73422919593">+7 (342) 291-95-93</a><br>
-          <a href="mailto:club@delolife.club">club@delolife.club</a><br>
- Пермь, ул. 25 Октября, 4
- </p>
+      <div class="ftr__about">
+        <span class="logo__mark" role="img" aria-label="Бизнес-клуб «Деловая Жизнь»"></span>
+        <p>Предпринимательская экосистема, где сильное окружение становится конкурентным преимуществом вашего бизнеса.</p>
+        <div class="ftr__contacts">
+          <a href="tel:+73422919593">+7 (342) 291-95-93</a>
+          <a href="mailto:club@delolife.club">club@delolife.club</a>
+          <span>Пермь, ул. 25 Октября, 4</span>
+        </div>
       </div>
       <div>
         <h4>Клуб</h4>
-        <ul>
-          <li><a href="/about/">О клубе</a></li>
-          <li><a href="/eco/">Экосистема</a></li>
-          <li><a href="/team/">О команде</a></li>
-          <li><a href="/founder/">О создательнице</a></li>
-          <li><a href="/residents/">Резиденты</a></li>
-        </ul>
+        <ul><li><a href="/about/">О клубе</a></li><li><a href="/eco/">Экосистема</a></li><li><a href="/team/">О команде</a></li><li><a href="/founder/">О создательнице</a></li><li><a href="/residents/">Резиденты</a></li></ul>
       </div>
       <div>
         <h4>Участие</h4>
-        <ul>
-          <li><a href="/join/">Гостевой визит</a></li>
-          <li><a href="/events/">Мероприятия</a></li>
-          <li><a href="/partnership/">Партнёрство</a></li>
-          <li><a href="/faq/">Вопросы</a></li>
-        </ul>
+        <ul><li><a href="/join/">Гостевой визит</a></li><li><a href="/events/">Мероприятия</a></li><li><a href="/partnership/">Партнёрство</a></li><li><a href="/faq/">Вопросы</a></li></ul>
       </div>
       <div>
         <h4>Ещё</h4>
-        <ul>
-          <li><a href="/blog/">Блог</a></li>
-          <li><a href="/events/archive/">Архив событий</a></li>
-          <li><a href="/contacts/">Контакты</a></li>
-          <li><a href="/privacy/">Политика конфиденциальности</a></li>
-        </ul>
+        <ul><li><a href="/blog/">Блог</a></li><li><a href="/events/archive/">Архив событий</a></li><li><a href="/contacts/">Контакты</a></li><li><a href="/privacy/">Политика конфиденциальности</a></li></ul>
       </div>
     </div>
     <div class="ftr__bottom">
@@ -161,10 +128,8 @@
   </div>
 </footer>
 
-<button class="totop" id="totop" type="button" hidden aria-label="Наверх">
-  <span class="totop__ico" aria-hidden="true"></span>
-</button>
+<button class="totop" id="totop" type="button" aria-label="Наверх"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 13V3M4 7l4-4 4 4"/></svg></button>
 
-<script src="/assets/dj.js?v=ce41ca1d"></script>
+<script src="/assets/site.js?v=d04f0a49"></script>
 </body>
 </html>

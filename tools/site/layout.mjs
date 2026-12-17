@@ -2,6 +2,10 @@
  * Общий каркас всех страниц «Деловой Жизни»:
  * <head>, шапка с навигацией, подвал. Один источник правды —
  * правка здесь меняет все страницы сразу.
+ *
+ * Оформление — новое: мягкие карточки, плавающая шапка, тёмная тема.
+ * Прежняя, газетная версия сохранена в git: ветка old-design и метка
+ * v1-newspaper (подробности в README, раздел «Откат»).
  */
 
 import fs from 'node:fs';
@@ -10,10 +14,7 @@ import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 
 /* Метка версии в адресе стилей и скрипта.
-   Без неё браузер держит старый файл и правки «не применяются»:
-   так после переноса бургера вправо и на телефоне, и в превью
-   осталась прежняя шапка — на сервере лежал новый файл, а браузер
-   рисовал по своему, из кеша.
+   Без неё браузер держит старый файл и правки «не применяются».
    Метка — короткий хеш содержимого, а не время сборки: пока файл
    не менялся, адрес прежний и кеш продолжает работать. */
 const ASSETS = path.resolve(fileURLToPath(new URL('../../delolife/assets', import.meta.url)));
@@ -34,7 +35,7 @@ export const NAV = [
   { url: '/contacts/', title: 'Контакты' },
 ];
 
-/* Полное меню под бургером — в шапке помещается только пять пунктов,
+/* Полное меню — в шапке помещается только пять пунктов,
    а типов страниц девятнадцать. */
 const MENU = [
   ['Клуб', [
@@ -59,133 +60,68 @@ const MENU = [
 ];
 
 const FOOTER_COLS = [
-  {
-    h: 'Клуб',
-    links: [
-      ['/about/', 'О клубе'],
-      ['/eco/', 'Экосистема'],
-      ['/team/', 'О команде'],
-      ['/founder/', 'О создательнице'],
-      ['/residents/', 'Резиденты'],
-    ],
-  },
-  {
-    h: 'Участие',
-    links: [
-      ['/join/', 'Гостевой визит'],
-      ['/events/', 'Мероприятия'],
-      ['/partnership/', 'Партнёрство'],
-      ['/faq/', 'Вопросы'],
-    ],
-  },
-  {
-    h: 'Ещё',
-    links: [
-      ['/blog/', 'Блог'],
-      ['/events/archive/', 'Архив событий'],
-      ['/contacts/', 'Контакты'],
-      ['/privacy/', 'Политика конфиденциальности'],
-    ],
-  },
+  ['Клуб', [['/about/', 'О клубе'], ['/eco/', 'Экосистема'], ['/team/', 'О команде'], ['/founder/', 'О создательнице'], ['/residents/', 'Резиденты']]],
+  ['Участие', [['/join/', 'Гостевой визит'], ['/events/', 'Мероприятия'], ['/partnership/', 'Партнёрство'], ['/faq/', 'Вопросы']]],
+  ['Ещё', [['/blog/', 'Блог'], ['/events/archive/', 'Архив событий'], ['/contacts/', 'Контакты'], ['/privacy/', 'Политика конфиденциальности']]],
 ];
 
-function nav(current) {
-  return NAV.map(
-    (n) =>
-      `<a href="${n.url}"${current && current.startsWith(n.url) ? ' class="is-current"' : ''}>${n.title}</a>`
-  ).join('\n        ');
-}
+const svg = (d, vb = '0 0 20 20', sw = 1.5, cls = '') =>
+  `<svg${cls ? ` class="${cls}"` : ''} viewBox="${vb}" fill="none" stroke="currentColor" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
 
-function header(current, light) {
-  // hdr--over — шапка лежит поверх тёмного медиа (только главная),
-  // hdr--solid — обычная светлая шапка внутренних страниц
-  const menu = MENU.map(
-    ([h, links]) => `      <div class="menu__col">
-        <h4>${h}</h4>
-        <ul>
-${links.map(([u, t]) => `          <li><a href="${u}">${t}</a></li>`).join('\n')}
-        </ul>
-      </div>`
-  ).join('\n');
+function header(current, over) {
+  const isCur = (u) => current && current.startsWith(u);
+  const nav = NAV.map((n) => `<a href="${n.url}"${isCur(n.url) ? ' aria-current="page"' : ''}>${n.title}</a>`).join('\n      ');
+  const menu = MENU.map(([h, links]) => `
+      <div class="menu__col">
+        <p class="menu__h">${h}</p>
+        ${links.map(([u, t]) => `<a href="${u}"${isCur(u) ? ' aria-current="page"' : ''}>${t}</a>`).join('\n        ')}
+      </div>`).join('');
 
-  return `<header class="hdr ${light ? 'hdr--over' : 'hdr--solid'}" id="hdr">
-  <div class="wrap hdr__in">
-    <a class="logo" href="/" aria-label="Бизнес-клуб «Деловая Жизнь», на главную">
-      <span class="logo__mark" role="img" aria-hidden="true"></span>
-    </a>
-    <nav class="nav">
-        ${nav(current)}
+  // hdr--over — только на главной: шапка лежит поверх видео и, пока
+  // страницу не сдвинули, светлая и прозрачная
+  return `<header class="hdr${over ? ' hdr--over' : ''}" id="hdr">
+  <div class="hdr__bar">
+    <a class="logo" href="/" aria-label="Бизнес-клуб «Деловая Жизнь», на главную"><span class="logo__mark" aria-hidden="true"></span></a>
+    <nav class="nav" aria-label="Разделы">
+      ${nav}
     </nav>
-    <div class="hdr__cta">
-      <a class="btn btn--solid" href="/join/">Стать гостем клуба</a>
-      <a class="btn" href="/join/">Гостевой визит</a>
-    </div>
-    <button class="burger" id="burger" aria-label="Открыть меню" aria-expanded="false">
-      <span></span><span></span><span></span>
-    </button>
-  </div>
-  <div class="menu" id="menu" hidden>
-    <div class="wrap menu__in">
-${menu}
+    <div class="hdr__end">
+      <button class="ico-btn" id="theme" type="button" aria-label="Сменить тему">
+        ${svg('<path d="M16.5 12.2A7 7 0 0 1 7.8 3.5a7 7 0 1 0 8.7 8.7Z"/>', '0 0 20 20', 1.5, 'theme-ico--moon')}
+        ${svg('<circle cx="10" cy="10" r="3.4"/><path d="M10 2v2M10 16v2M2 10h2M16 10h2M4.3 4.3l1.4 1.4M14.3 14.3l1.4 1.4M4.3 15.7l1.4-1.4M14.3 5.7l1.4-1.4"/>', '0 0 20 20', 1.5, 'theme-ico--sun')}
+      </button>
+      <a class="btn btn--primary btn--sm hdr__cta" href="/join/">Стать гостем клуба</a>
+      <button class="ico-btn menu-btn" id="menu-btn" type="button" aria-label="Все разделы" aria-expanded="false" aria-controls="menu">
+        ${svg('<path d="M3 6h14M3 10h14M3 14h14"/>')}
+      </button>
     </div>
   </div>
+  <nav class="menu" id="menu" aria-label="Все разделы">
+    <div class="menu__grid">${menu}
+    </div>
+    <a class="btn btn--primary menu__cta" href="/join/">Стать гостем клуба</a>
+  </nav>
 </header>`;
 }
 
-/* Выходные данные — узкая линейка под шапкой, как в газете.
-   На главной не ставим: там шапка лежит поверх видео.
-
-   Дата здесь — день сборки. Она видна без JS и не даёт колонтитулу
-   мигать при загрузке, но на статическом сайте застывает. Настоящую
-   сегодняшнюю подставляет dj.js по метке data-today: у газеты дата
-   обязана быть свежей, иначе это подшивка. */
-export function dateline() {
-  const d = new Date();
-  const months = ['января','февраля','марта','апреля','мая','июня',
-                  'июля','августа','сентября','октября','ноября','декабря'];
-  const p = (n) => String(n).padStart(2, '0');
-  const iso = `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`;
-  return `<div class="dateline">
-  <div class="wrap">
-    <span>Пермь</span>
-    <span>Деловая Жизнь · бизнес-клуб</span>
-    <time datetime="${iso}" data-today>${d.getDate()} ${months[d.getMonth()]} ${d.getFullYear()}</time>
-  </div>
-</div>`;
-}
-
 function footer() {
-  const cols = FOOTER_COLS.map(
-    (c) => `      <div>
-        <h4>${c.h}</h4>
-        <ul>
-${c.links.map(([u, t]) => `          <li><a href="${u}">${t}</a></li>`).join('\n')}
-        </ul>
-      </div>`
-  ).join('\n');
-
-  return `<div class="folio">
-  <div class="wrap">
-    <span>Бизнес-клуб «Деловая Жизнь»</span>
-    <span>Пермь · 2026</span>
-  </div>
-</div>
-<footer class="ftr">
-  <div class="wrap">
-    <div class="ftr__top">
+  const cols = FOOTER_COLS.map(([h, links]) => `
       <div>
-        <span class="logo__mark logo__mark--ftr" role="img" aria-label="Бизнес-клуб «Деловая Жизнь»"></span>
-        <p style="margin-top:14px;max-width:32ch;font-size:15px">
-          Предпринимательская экосистема, где сильное окружение становится
-          конкурентным преимуществом вашего бизнеса.
-        </p>
-        <p style="margin-top:18px;font-size:15px">
-          <a href="tel:+73422919593">+7 (342) 291-95-93</a><br>
-          <a href="mailto:club@delolife.club">club@delolife.club</a><br>
-          Пермь, ул. 25 Октября, 4
-        </p>
-      </div>
-${cols}
+        <h4>${h}</h4>
+        <ul>${links.map(([u, t]) => `<li><a href="${u}">${t}</a></li>`).join('')}</ul>
+      </div>`).join('');
+  return `<footer class="ftr">
+  <div class="ftr__frame">
+    <div class="ftr__top">
+      <div class="ftr__about">
+        <span class="logo__mark" role="img" aria-label="Бизнес-клуб «Деловая Жизнь»"></span>
+        <p>Предпринимательская экосистема, где сильное окружение становится конкурентным преимуществом вашего бизнеса.</p>
+        <div class="ftr__contacts">
+          <a href="tel:+73422919593">+7 (342) 291-95-93</a>
+          <a href="mailto:club@delolife.club">club@delolife.club</a>
+          <span>Пермь, ул. 25 Октября, 4</span>
+        </div>
+      </div>${cols}
     </div>
     <div class="ftr__bottom">
       <span>© 2026 Бизнес-клуб «Деловая Жизнь»</span>
@@ -201,70 +137,69 @@ ${cols}
  * @param {string} p.title
  * @param {string} p.desc
  * @param {string} p.body     — разметка страницы
- * @param {boolean} p.lightHeader — шапка поверх тёмного медиа (только главная)
+ * @param {boolean} p.lightHeader — шапка поверх видео (только главная)
  */
 export function page(p) {
   return `<!DOCTYPE html>
-<html lang="ru">
+<html lang="ru" data-theme="light">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${p.title}</title>
 <meta name="description" content="${p.desc || ''}">
-<link rel="stylesheet" href="/assets/${v('dj.css')}">
-<link rel="stylesheet" href="/assets/${v('dj-paper.css')}">
+<script>try{var t=localStorage.getItem('dj-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="/assets/${v('site.css')}">
 </head>
 <body>
 
 ${header(p.url, p.lightHeader)}
-${p.lightHeader ? '' : dateline()}
 
+<main id="main"${p.lightHeader ? '' : ' class="inner"'}>
 ${p.body}
+</main>
 
 ${footer()}
 
-<button class="totop" id="totop" type="button" hidden aria-label="Наверх">
-  <span class="totop__ico" aria-hidden="true"></span>
-</button>
+<button class="totop" id="totop" type="button" aria-label="Наверх">${svg('<path d="M8 13V3M4 7l4-4 4 4"/>', '0 0 16 16', 1.6)}</button>
 
-<script src="/assets/${v('dj.js')}"></script>
+<script src="/assets/${v('site.js')}"></script>
 </body>
 </html>
 `;
 }
 
-/** Компактная шапка внутренней страницы. */
+/** Шапка внутренней страницы: крошки, метка, заголовок, подводка. */
 export function pageHead({ eyebrow, h1, lead, crumbs }) {
   const bc = crumbs
-    ? `<nav class="crumbs" data-anim>${crumbs
-        .map((c) => (c[1] ? `<a href="${c[1]}">${c[0]}</a>` : `<span>${c[0]}</span>`))
-        .join('<i>/</i>')}</nav>`
+    ? `<nav class="crumbs" aria-label="Вы здесь">${crumbs
+        .map((c) => (c[1] ? `<a href="${c[1]}">${c[0]}</a>` : `<span aria-current="page">${c[0]}</span>`))
+        .join('<i aria-hidden="true">/</i>')}</nav>`
     : '';
   /* Заголовок с очень длинным словом («конфиденциальности») получает
-     свою мерку кегля: иначе ради него пришлось бы мельчить заголовки
-     всех страниц, как было до этого. Порог — 15 знаков в слове. */
+     свою мерку кегля, чтобы ради него не мельчить остальные. */
   const длинное = h1.replace(/<[^>]+>/g, ' ').split(/\s+/).some((w) => w.length > 15);
   return `<section class="phead">
   <div class="wrap">
-    ${bc}
-    ${eyebrow ? `<p class="eyebrow" data-anim>${eyebrow}</p>` : ''}
-    <h1${длинное ? ' class="h1--long"' : ''} data-anim data-delay="60">${h1}</h1>
-    ${lead ? `<p class="lead" data-anim data-delay="120">${lead}</p>` : ''}
+    <div class="phead__card">
+      ${bc}
+      ${eyebrow ? `<p class="tag" data-anim>${eyebrow}</p>` : ''}
+      <h1 class="display${длинное ? ' h1--long' : ''}" data-anim data-delay="60">${h1}</h1>
+      ${lead ? `<p class="lead" data-anim data-delay="120">${lead}</p>` : ''}
+    </div>
   </div>
 </section>`;
 }
 
 /** Нижний призыв — повторяется на большинстве страниц. */
 export function cta(text = 'Возможно, ваше следующее партнёрство начинается именно здесь') {
-  return `<section class="final">
+  return `<section class="sec">
   <div class="wrap">
-    <h2 data-anim>${text}</h2>
-    <p class="lead" data-anim data-delay="70">
-      Деловая Жизнь — это место, где предприниматели становятся сильнее благодаря окружению.
-    </p>
-    <div data-anim data-delay="140">
-      <span class="hand-arrow" aria-hidden="true"></span>
-      <a class="btn btn--light" href="/join/">Записаться на гостевой визит <span class="arr" aria-hidden="true"></span></a>
+    <div class="final" data-anim>
+      <img src="/assets/photo/img_5964.webp" alt="" loading="lazy">
+      <p class="tag">Гостевой визит</p>
+      <h2 class="display">${text}</h2>
+      <p class="lead">Деловая Жизнь — это место, где предприниматели становятся сильнее благодаря окружению.</p>
+      <div class="hero__cta"><a class="btn btn--light" href="/join/">Записаться на гостевой визит <span class="arr" aria-hidden="true"></span></a></div>
     </div>
   </div>
 </section>`;
