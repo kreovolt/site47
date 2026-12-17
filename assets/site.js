@@ -183,7 +183,7 @@
       }
       err.textContent = '';
       console.log('Заявка:', Object.fromEntries(new FormData(form)));
-      location.href = form.dataset.thanks || 'C:/Program Files/Git/site47/thanks/';
+      location.href = form.dataset.thanks || '/site47/thanks/';
     });
   });
 

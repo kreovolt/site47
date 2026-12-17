@@ -6,11 +6,11 @@
    Прежняя газетная версия — в git: ветка old-design, метка v1-newspaper.
    ========================================================================== */
 
-@font-face { font-family: 'ST Rome'; src: url('C:/Program Files/Git/site47/assets/fonts/STRome-Light.otf') format('opentype'); font-weight: 300; font-display: swap; }
-@font-face { font-family: 'ST Rome'; src: url('C:/Program Files/Git/site47/assets/fonts/STRome-Regular.otf') format('opentype'); font-weight: 400; font-display: swap; }
-@font-face { font-family: 'Gilroy'; src: url('C:/Program Files/Git/site47/assets/fonts/gilroy-regular.ttf') format('truetype'); font-weight: 400; font-display: swap; }
-@font-face { font-family: 'Gilroy'; src: url('C:/Program Files/Git/site47/assets/fonts/gilroy-medium.ttf') format('truetype'); font-weight: 500; font-display: swap; }
-@font-face { font-family: 'Gilroy'; src: url('C:/Program Files/Git/site47/assets/fonts/gilroy-semibold.ttf') format('truetype'); font-weight: 600; font-display: swap; }
+@font-face { font-family: 'ST Rome'; src: url('/site47/assets/fonts/STRome-Light.otf') format('opentype'); font-weight: 300; font-display: swap; }
+@font-face { font-family: 'ST Rome'; src: url('/site47/assets/fonts/STRome-Regular.otf') format('opentype'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'Gilroy'; src: url('/site47/assets/fonts/gilroy-regular.ttf') format('truetype'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'Gilroy'; src: url('/site47/assets/fonts/gilroy-medium.ttf') format('truetype'); font-weight: 500; font-display: swap; }
+@font-face { font-family: 'Gilroy'; src: url('/site47/assets/fonts/gilroy-semibold.ttf') format('truetype'); font-weight: 600; font-display: swap; }
 
 /* --- палитра клуба -------------------------------------------------------
    #A8A29C и #C7B5A9 — только линии и знаки: текстом не проходят по
@@ -157,7 +157,7 @@ h1, h2, h3 { font-weight: 400; }
 .logo { display: inline-flex; align-items: center; flex-shrink: 0; min-height: 44px; }
 .logo__mark {
   display: block; height: 42px; width: calc(42px * 1.14); background: currentColor;
-  -webkit-mask: url('C:/Program Files/Git/site47/assets/logo.png') no-repeat center / contain; mask: url('C:/Program Files/Git/site47/assets/logo.png') no-repeat center / contain;
+  -webkit-mask: url('/site47/assets/logo.png') no-repeat center / contain; mask: url('/site47/assets/logo.png') no-repeat center / contain;
 }
 .nav { display: flex; gap: 26px; margin-left: auto; font-size: 15px; font-weight: 500; }
 .nav a { position: relative; padding: 6px 0; opacity: .88; transition: opacity var(--t) var(--ease); }
