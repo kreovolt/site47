@@ -396,12 +396,12 @@ ${faqItems.map(([q, a], i) => `      <div class="faq__item">
         </dl>
         <a class="btn btn--solid" href="/join/">Записаться на гостевой визит <span class="arr" aria-hidden="true"></span></a>
         <!-- карта: картинка из тайлов OpenStreetMap (tools/map/make-map.mjs), клик — Яндекс Карты -->
-        <a class="map" href="https://yandex.ru/maps/?ll=56.246032%2C58.018060&amp;z=17&amp;pt=56.246032%2C58.018060%2Cpm2rdm" target="_blank" rel="noopener" aria-label="Бизнес-дом на карте: Пермь, ул. 25 Октября, 4 — открыть в Яндекс Картах">
+        <a class="geo" href="https://yandex.ru/maps/?ll=56.246032%2C58.018060&amp;z=17&amp;pt=56.246032%2C58.018060%2Cpm2rdm" target="_blank" rel="noopener" aria-label="Бизнес-дом на карте: Пермь, ул. 25 Октября, 4 — открыть в Яндекс Картах">
           <img src="/assets/map.webp" alt="" width="1200" height="720" loading="lazy">
-          <span class="map__pin" aria-hidden="true"></span>
-          <span class="map__label" aria-hidden="true">Деловая Жизнь</span>
-          <span class="map__go">Открыть в Яндекс Картах <span class="arr" aria-hidden="true"></span></span>
-          <small class="map__osm">© участники OpenStreetMap</small>
+          <span class="geo__pin" aria-hidden="true"></span>
+          <span class="geo__label" aria-hidden="true">Деловая Жизнь</span>
+          <span class="geo__go">Открыть в Яндекс Картах <span class="arr" aria-hidden="true"></span></span>
+          <small class="geo__osm">© участники OpenStreetMap</small>
         </a>
       </div>
       <div class="split__img"><img src="${P}img_8372.webp" alt="Бизнес-дом клуба" loading="lazy"></div>
