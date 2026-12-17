@@ -71,6 +71,8 @@
 }
 
 *, *::before, *::after { box-sizing: border-box; }
+/* атрибут hidden прячет всегда — иначе его перебивает любой display у класса */
+[hidden] { display: none !important; }
 html { scroll-behavior: smooth; scroll-padding-top: 100px; -webkit-text-size-adjust: 100%; }
 body {
   margin: 0; background: var(--bg); color: var(--text);
