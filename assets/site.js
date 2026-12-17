@@ -46,7 +46,8 @@
   const hdr = document.getElementById('hdr');
   const totop = document.getElementById('totop');
   const onScroll = () => {
-    hdr.classList.toggle('is-stuck', scrollY > 40);
+    // капсула собирается, как только страницу хоть немного сдвинули
+    hdr.classList.toggle('is-stuck', scrollY > 12);
     totop.classList.toggle('is-on', scrollY > innerHeight * 1.4);
   };
   addEventListener('scroll', onScroll, { passive: true });

@@ -134,17 +134,22 @@ h1, h2, h3 { font-weight: 400; }
 :focus-visible { outline: 2px solid var(--mark); outline-offset: 3px; }
 
 /* --- шапка ---------------------------------------------------------------
-   Плавающая капсула: знак | разделы | тема, призыв, меню. Над видео
-   главной — прозрачная и светлая; стоит сдвинуть страницу — матовая
-   плашка в цветах темы, чуть уже и ниже. Под разделами ездит мягкая
-   подложка: за курсором, а в покое — под текущим разделом. */
+   В самом верху страницы шапка «разобрана»: без подложки, во всю
+   ширину, крупный знак стоит в левом углу. Стоит сдвинуть страницу —
+   она собирается в плавающую капсулу (знак | разделы | тема, призыв,
+   меню): края съезжаются к центру и тянут знак из угла за собой, знак
+   уменьшается до своего места в капсуле. Открытое меню тоже собирает
+   капсулу. Под разделами ездит мягкая подложка: за курсором, а в покое —
+   под текущим разделом. */
 .hdr {
-  --bar-w: min(var(--wrap) + 24px, 100% - var(--frame) * 2 - 24px);
-  --logo-h: 44px;
+  --bar-w: calc(100% - var(--frame) * 2 - 24px);
+  --logo-h: 38px;   /* размер в капсуле; в углу знак крупнее — через scale */
+  --logo-big: 1.75;
   position: fixed; top: calc(var(--frame) + 12px); left: 0; right: 0; z-index: 50; pointer-events: none;
-  transition: top .5s var(--ease);
+  transition: top .55s var(--ease);
 }
-.hdr.is-stuck { --bar-w: min(var(--wrap) - 160px, 100% - 24px); --logo-h: 38px; top: 10px; }
+.hdr.is-stuck, .hdr.is-open { --bar-w: min(var(--wrap) - 160px, 100% - 24px); }
+.hdr.is-stuck { top: 10px; }
 /* затемнение страницы под открытым меню */
 .hdr::after {
   content: ''; position: fixed; inset: 0; z-index: -1; background: rgba(28,27,25,.32);
@@ -155,34 +160,34 @@ h1, h2, h3 { font-weight: 400; }
 .hdr__bar {
   pointer-events: auto; position: relative;
   width: var(--bar-w); margin-inline: auto;
-  display: flex; align-items: center; gap: 20px; padding: 7px 7px 7px 20px;
-  border-radius: 999px; border: 1px solid transparent; color: #F7F5F2;
+  display: flex; align-items: center; gap: 20px; padding: 7px 0 7px 4px;
+  border-radius: 999px; border: 1px solid transparent; color: var(--text);
   transition: width .55s var(--ease), padding .55s var(--ease), background-color .35s var(--ease),
     border-color .35s var(--ease), color .35s var(--ease), box-shadow .35s var(--ease);
 }
-/* светлая прозрачная капсула — только над видео главной, пока страницу
-   не сдвинули; на внутренних страницах она сразу в цветах темы */
-.hdr:not(.hdr--over) .hdr__bar,
+/* собранная капсула: матовая плашка в цветах темы */
 .hdr.is-stuck .hdr__bar, .hdr.is-open .hdr__bar {
-  color: var(--text);
+  color: var(--text); padding: 7px 7px 7px 20px;
   background: color-mix(in srgb, var(--surface) 82%, transparent);
   border-color: var(--line);
   -webkit-backdrop-filter: blur(18px) saturate(1.3); backdrop-filter: blur(18px) saturate(1.3);
   box-shadow: 0 1px 0 rgba(255,255,255,.5) inset, 0 14px 36px -22px rgba(28,27,25,.5);
 }
 :root[data-theme="dark"] .hdr__bar { box-shadow: 0 14px 36px -22px rgba(0,0,0,.7); }
-.hdr--over:not(.is-stuck):not(.is-open) .hdr__bar {
-  background: rgba(28,27,25,.14); border-color: rgba(247,245,242,.2);
-  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
-}
+/* над видео главной, пока страницу не сдвинули, — светлая */
+.hdr--over:not(.is-stuck):not(.is-open) .hdr__bar { color: #F7F5F2; }
 
 /* знак на телефоне 34px — поле нажатия растягиваем до 44 */
 .logo { display: inline-flex; align-items: center; flex-shrink: 0; min-height: 44px; }
 .logo__mark {
   display: block; height: var(--logo-h); width: calc(var(--logo-h) * 1.14); background: currentColor;
   -webkit-mask: url('/site47/assets/logo.png') no-repeat center / contain; mask: url('/site47/assets/logo.png') no-repeat center / contain;
-  transition: height .45s var(--ease), width .45s var(--ease);
+  /* в углу — крупный, растёт вниз-вправо от верхнего левого угла и не
+     раздвигает шапку; в капсуле — обычный */
+  transform-origin: 0 0; transform: translateY(-3px) scale(var(--logo-big));
+  transition: transform .55s var(--ease), height .45s var(--ease), width .45s var(--ease);
 }
+.hdr.is-stuck .logo__mark, .hdr.is-open .logo__mark { transform: none; }
 
 /* разделы и подложка под ними. Подложку двигает site.js; без JS
    текущий раздел отмечен своей подложкой */
@@ -560,7 +565,7 @@ html:not(.js) .nav a[aria-current] { background: color-mix(in srgb, currentColor
 @media (max-width: 1000px) {
   .nav, .hdr__cta { display: none; }
   .hdr__end { margin-left: auto; }
-  .hdr.is-stuck { --bar-w: min(var(--wrap), 100% - 24px); }
+  .hdr.is-stuck, .hdr.is-open { --bar-w: min(var(--wrap), 100% - 24px); }
 }
 @media (max-width: 900px) {
   .menu__grid { grid-template-columns: 1fr 1fr; }
@@ -570,9 +575,11 @@ html:not(.js) .nav a[aria-current] { background: color-mix(in srgb, currentColor
 }
 @media (max-width: 620px) {
   :root { --gutter: 16px; --frame: 8px; --sec: 88px; }
-  .hdr { --logo-h: 36px; top: calc(var(--frame) + 8px); }
-  .hdr.is-stuck { --bar-w: calc(100% - 16px); --logo-h: 34px; top: 8px; }
-  .hdr__bar { gap: 12px; padding: 5px 5px 5px 14px; }
+  .hdr { --bar-w: calc(100% - var(--frame) * 2 - 16px); --logo-h: 34px; --logo-big: 1.5; top: calc(var(--frame) + 8px); }
+  .hdr.is-stuck, .hdr.is-open { --bar-w: calc(100% - 16px); }
+  .hdr.is-stuck { top: 8px; }
+  .hdr__bar { gap: 12px; padding: 5px 0 5px 2px; }
+  .hdr.is-stuck .hdr__bar, .hdr.is-open .hdr__bar { padding: 5px 5px 5px 14px; }
   .menu { margin-top: 6px; max-height: calc(100svh - 84px); }
   .menu__grid { grid-template-columns: 1fr; gap: 18px; }
   .menu__in { padding: 22px 20px 20px; }
@@ -647,8 +654,8 @@ html:not(.js) .nav a[aria-current] { background: color-mix(in srgb, currentColor
 .ico--tg { --i: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M21 4 3 11l6 2.2M21 4l-4 16-8-6.8M21 4 9 13.2V19l3-3.4'/%3E%3C/svg%3E"); }
 
 /* --- место под шапку и ритм секций -------------------------------------- */
-/* под шапкой: рама 12 + отступ 12 + капсула 58 + воздух */
-main.inner { padding-top: calc(var(--frame) + 96px); }
+/* под шапкой: рама 12 + отступ 12 + крупный знак в углу (66) + воздух */
+main.inner { padding-top: calc(var(--frame) + 108px); }
 main.inner > section:not(.phead):not(.center-page) { padding: 72px 0 0; }
 /* у нижнего призыва воздуха больше: он завершает страницу */
 main.inner > section.sec:not(.phead):not(.center-page) { padding-top: 96px; }
@@ -881,7 +888,7 @@ article.prose, .prose--cols { border-radius: var(--r-xl); background: var(--surf
   .prose--cols { column-count: 1; }
 }
 @media (max-width: 620px) {
-  main.inner { padding-top: calc(var(--frame) + 78px); }
+  main.inner { padding-top: calc(var(--frame) + 88px); }
   main.inner > section:not(.phead):not(.center-page) { padding-top: 56px; }
   .phead__card { padding: 28px 20px 30px; }
   .split > div:not(.split__img) { padding: 28px 22px; }
