@@ -3,7 +3,7 @@
  * <head>, шапка с навигацией, подвал. Один источник правды —
  * правка здесь меняет все страницы сразу.
  *
- * Оформление — новое: мягкие карточки, шапка со знаком по центру,
+ * Оформление — новое: мягкие карточки, плавающая шапка-капсула,
  * заставка при входе, тёмная тема.
  * Прежняя, газетная версия сохранена в git: ветка old-design и метка
  * v1-newspaper (подробности в README, раздел «Откат»).
@@ -71,45 +71,32 @@ const svg = (d, vb = '0 0 20 20', sw = 1.5, cls = '') =>
 
 function header(current, over) {
   const isCur = (u) => current && current.startsWith(u);
-  const link = (n) => `<a href="${n.url}"${isCur(n.url) ? ' aria-current="page"' : ''}>${n.title}</a>`;
-  // разделы расходятся от знака: три слева, два справа — справа ещё
-  // кнопка темы и призыв, так стороны выходят равными по весу
-  const left = NAV.slice(0, 3).map(link).join('\n        ');
-  const right = NAV.slice(3).map(link).join('\n        ');
+  const nav = NAV.map((n) => `<a href="${n.url}"${isCur(n.url) ? ' aria-current="page"' : ''}>${n.title}</a>`).join('\n      ');
   const menu = MENU.map(([h, links]) => `
       <div class="menu__col">
         <p class="menu__h">${h}</p>
         ${links.map(([u, t]) => `<a href="${u}"${isCur(u) ? ' aria-current="page"' : ''}>${t}</a>`).join('\n        ')}
       </div>`).join('');
 
-  // hdr--over — только на главной: шапка лежит в раме видео и, пока
-  // страницу не сдвинули, светлая и прозрачная
+  // плавающая капсула: знак | разделы | тема, призыв, меню.
+  // hdr--over — только на главной: пока страницу не сдвинули, капсула
+  // прозрачная и светлая поверх видео
   return `<header class="hdr${over ? ' hdr--over' : ''}" id="hdr">
-  <div class="hdr__strip">
-    <div class="hdr__strip-in">
-      <span>Бизнес-клуб · Пермь, ул. 25 Октября, 4</span>
-      <span class="hdr__strip-r"><a href="tel:+73422919593">+7 (342) 291-95-93</a><a href="mailto:club@delolife.club">club@delolife.club</a></span>
-    </div>
-  </div>
   <div class="hdr__bar">
-    <div class="hdr__side">
-      <button class="menu-btn" id="menu-btn" type="button" aria-label="Все разделы" aria-expanded="false" aria-controls="menu">
-        <span class="menu-btn__ico" aria-hidden="true"><i></i><i></i></span><span class="menu-btn__t" aria-hidden="true">Меню</span>
-      </button>
-      <nav class="nav" aria-label="Разделы">
-        ${left}
-      </nav>
-    </div>
     <a class="logo" href="/" aria-label="Бизнес-клуб «Деловая Жизнь», на главную"><span class="logo__mark" aria-hidden="true"></span></a>
-    <div class="hdr__side hdr__side--end">
-      <nav class="nav" aria-label="Разделы, продолжение">
-        ${right}
-      </nav>
+    <nav class="nav" aria-label="Разделы">
+      <span class="nav__pill" aria-hidden="true"></span>
+      ${nav}
+    </nav>
+    <div class="hdr__end">
       <button class="ico-btn" id="theme" type="button" aria-label="Сменить тему">
         ${svg('<path d="M16.5 12.2A7 7 0 0 1 7.8 3.5a7 7 0 1 0 8.7 8.7Z"/>', '0 0 20 20', 1.5, 'theme-ico--moon')}
         ${svg('<circle cx="10" cy="10" r="3.4"/><path d="M10 2v2M10 16v2M2 10h2M16 10h2M4.3 4.3l1.4 1.4M14.3 14.3l1.4 1.4M4.3 15.7l1.4-1.4M14.3 5.7l1.4-1.4"/>', '0 0 20 20', 1.5, 'theme-ico--sun')}
       </button>
-      <a class="btn btn--primary btn--sm hdr__cta" href="/join/">Стать гостем</a>
+      <a class="btn btn--primary btn--sm hdr__cta" href="/join/">Стать гостем<span class="hdr__cta-arr" aria-hidden="true">→</span></a>
+      <button class="ico-btn menu-btn" id="menu-btn" type="button" aria-label="Все разделы" aria-expanded="false" aria-controls="menu">
+        <span class="menu-btn__ico" aria-hidden="true"><i></i><i></i></span>
+      </button>
     </div>
   </div>
   <nav class="menu" id="menu" aria-label="Все разделы">
