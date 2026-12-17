@@ -33,16 +33,16 @@ const head = (h2, eyebrow, lead) => `    <div class="section-head" data-anim>
 /* --- демо-данные (заменить реальными) --------------------------------- */
 
 export const EVENTS = [
-  { slug: 'forum-gruppa',   d: '12 сентября', t: 'Форум-группа',                    x: 'Закрытый разбор задач резидентов в малой группе.', photo: 'img_3117' },
-  { slug: 'gostevoj-vizit', d: '19 сентября', t: 'Гостевой визит на производство',  x: 'Экскурсия на предприятие резидента с разбором процессов.', photo: 'img_2935' },
-  { slug: 'biznes-zavtrak', d: '26 сентября', t: 'Бизнес-завтрак',                  x: 'Неформальное знакомство с резидентами клуба.', photo: 'img_6075' },
+  { slug: 'forum-gruppa',   d: '12 сентября', t: 'Форум-группа',                    x: 'Закрытый разбор задач резидентов в малой группе.', photo: 'img_5525' },
+  { slug: 'gostevoj-vizit', d: '19 сентября', t: 'Гостевой визит на производство',  x: 'Экскурсия на предприятие резидента с разбором процессов.', photo: 'img_2646' },
+  { slug: 'biznes-zavtrak', d: '26 сентября', t: 'Бизнес-завтрак',                  x: 'Неформальное знакомство с резидентами клуба.', photo: 'img_0997' },
 ];
 
 export const PAST_EVENTS = [
-  { d: 'Июль 2026',  t: 'Летний выезд клуба',            x: 'Двухдневная программа за городом.' },
-  { d: 'Июнь 2026',  t: 'Отраслевой нетворкинг',         x: 'Встреча по отраслям с разбором запросов.' },
-  { d: 'Май 2026',   t: 'Бизнес-миссия в регион',        x: 'Визит на четыре предприятия партнёров.' },
-  { d: 'Апрель 2026',t: 'Годовое собрание резидентов',   x: 'Итоги года и планы сообщества.' },
+  { d: 'Июль 2026',  t: 'Летний выезд клуба',            x: 'Двухдневная программа за городом.', photo: 'img_1003' },
+  { d: 'Июнь 2026',  t: 'Отраслевой нетворкинг',         x: 'Встреча по отраслям с разбором запросов.', photo: 'img_6003' },
+  { d: 'Май 2026',   t: 'Бизнес-миссия в регион',        x: 'Визит на четыре предприятия партнёров.', photo: 'img_7367' },
+  { d: 'Апрель 2026',t: 'Годовое собрание резидентов',   x: 'Итоги года и планы сообщества.', photo: 'img_5953' },
 ];
 
 export const POSTS = [
@@ -494,8 +494,9 @@ ${RESIDENTS.map(resCard).join('\n')}
       section(`    <!-- ЗАГЛУШКА: подставить реальную афишу -->
     <div class="ev-list" data-anim>
 ${EVENTS.map(
-  (e) => `      <a class="ev-row" href="/events/${e.slug}/">
-        <div class="ev-row__d">${e.d}<small>Ближайшее</small></div>
+  (e, i) => `      <a class="ev-row" href="/events/${e.slug}/">
+        <div class="ev-row__img"><img src="${P}${e.photo}.webp" alt="" loading="lazy"></div>
+        <div class="ev-row__d">${e.d}${i ? '' : '<small>Ближайшее</small>'}</div>
         <div><h3>${e.t}</h3><p>${e.x}</p></div>
         <span class="btn btn--ghost">Записаться <span class="arr" aria-hidden="true"></span></span>
       </a>`
@@ -557,6 +558,7 @@ ${EVENTS.map(
       section(`    <div class="ev-list" data-anim>
 ${PAST_EVENTS.map(
   (e) => `      <div class="ev-row ev-row--past">
+        <div class="ev-row__img"><img src="${P}${e.photo}.webp" alt="" loading="lazy"></div>
         <div class="ev-row__d">${e.d}<small>Прошло</small></div>
         <div><h3>${e.t}</h3><p>${e.x}</p></div>
         <span></span>
