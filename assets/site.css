@@ -500,6 +500,10 @@ html:not(.js) .nav a[aria-current] { background: color-mix(in srgb, currentColor
 .ev h3 { font-family: var(--display); text-transform: uppercase; font-size: 24px; line-height: 1.12; margin-top: 6px; }
 .ev p { color: var(--muted); font-size: 15px; }
 .ev .btn { margin-top: auto; align-self: flex-start; }
+/* фото события — во всю ширину карточки, с полем 10px от края */
+.ev__img { margin: -16px -16px 2px; aspect-ratio: 16 / 10; border-radius: calc(var(--r-lg) - 10px); overflow: hidden; background: var(--surface-2); }
+.ev__img img, .ev-row__img img { width: 100%; height: 100%; object-fit: cover; transition: transform .7s var(--ease); }
+@media (hover: hover) and (pointer: fine) { .ev:hover .ev__img img, a.ev-row:hover .ev-row__img img { transform: scale(1.04); } }
 
 /* --- финал --------------------------------------------------------------- */
 .final { position: relative; overflow: hidden; border-radius: var(--r-xl); padding: 110px 48px; text-align: center; background: #1C1B19; color: #F7F5F2; }
@@ -833,15 +837,16 @@ article.prose, .prose--cols { border-radius: var(--r-xl); background: var(--surf
 /* --- афиша --------------------------------------------------------------- */
 .ev-list { display: grid; gap: 8px; }
 .ev-row {
-  display: grid; grid-template-columns: 190px 1fr auto; align-items: center; gap: 28px;
-  padding: 24px 28px; border-radius: var(--r-lg); background: var(--surface); border: 1px solid var(--line);
+  display: grid; grid-template-columns: 210px 190px 1fr auto; align-items: center; gap: 28px;
+  padding: 10px 28px 10px 10px; border-radius: var(--r-lg); background: var(--surface); border: 1px solid var(--line);
   transition: border-color var(--t) var(--ease);
 }
 .ev-row__d { font-family: var(--display); text-transform: uppercase; font-size: 24px; line-height: 1.1; }
 .ev-row__d small { display: block; font-family: var(--text-font); text-transform: none; font-size: 13px; color: var(--muted); margin-top: 6px; }
 .ev-row h3 { font-family: var(--display); text-transform: uppercase; font-size: 21px; line-height: 1.15; }
 .ev-row p { color: var(--muted); font-size: 15px; margin-top: 6px; }
-.ev-row--past { grid-template-columns: 190px 1fr; }
+.ev-row__img { aspect-ratio: 3 / 2; border-radius: calc(var(--r-lg) - 8px); overflow: hidden; background: var(--surface-2); }
+.ev-row--past { grid-template-columns: 210px 190px 1fr; }
 .ev-row--past > span:empty { display: none; }
 @media (hover: hover) and (pointer: fine) { a.ev-row:hover { border-color: var(--line-strong); } }
 
@@ -895,8 +900,10 @@ article.prose, .prose--cols { border-radius: var(--r-xl); background: var(--surf
   .split__img { min-height: 300px; order: -1; }
   .res-hero > img { max-height: 520px; }
   .residents, .team { grid-template-columns: 1fr 1fr; }
-  .ev-row { grid-template-columns: 1fr; gap: 12px; }
-  .ev-row .btn { justify-self: start; }
+  .ev-row, .ev-row--past { grid-template-columns: 1fr; gap: 12px; padding: 10px 10px 22px; }
+  .ev-row > :not(.ev-row__img) { padding-inline: 14px; }
+  .ev-row__img { aspect-ratio: 16 / 9; margin-bottom: 8px; }
+  .ev-row .btn { justify-self: start; margin-left: 14px; padding-inline: 18px; }
   .prose--cols { column-count: 1; }
 }
 @media (max-width: 620px) {
