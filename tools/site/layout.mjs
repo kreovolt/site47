@@ -164,6 +164,10 @@ function footer() {
     <div class="ftr__bottom">
       <span>© 2026 Бизнес-клуб «Деловая Жизнь»</span>
       <a href="/privacy/">Политика конфиденциальности</a>
+      <a class="ftr__dev" href="https://kreovolt.ru/" target="_blank" rel="noopener" aria-label="Сайт разработан студией kreovolt — открыть kreovolt.ru в новой вкладке">
+        <span class="ftr__dev-cap">Дизайн и разработка</span>
+        <span class="ftr__dev-name">kreovolt${svg('<path d="M5 11 11 5M6 5h5v5"/>', '0 0 16 16', 1.6)}</span>
+      </a>
     </div>
   </div>
 </footer>`;

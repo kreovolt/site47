@@ -5,6 +5,7 @@
  * общий каркас из layout.mjs, здесь — только содержимое.
  */
 import { RESIDENTS } from './residents-data.mjs';
+import { icon } from './icons.mjs';
 
 const P = '/assets/photo/';
 
@@ -18,15 +19,8 @@ const svg = (d, vb = '0 0 24 24', sw = 1.5) =>
 const ARR = svg('<path d="M3 8h10M9 4l4 4-4 4"/>', '0 0 16 16', 1.6);
 const CHECK = svg('<path d="m3 8.5 3.2 3.2L13 5"/>', '0 0 16 16', 2);
 
-/* тонкие значки экосистемы — в одну толщину линии */
-const ICONS = {
-  forum: svg('<circle cx="12" cy="12" r="3.5"/><circle cx="12" cy="4" r="1.6"/><circle cx="12" cy="20" r="1.6"/><circle cx="4" cy="12" r="1.6"/><circle cx="20" cy="12" r="1.6"/>'),
-  house: svg('<path d="M3.5 10.5 12 4l8.5 6.5"/><path d="M5.5 9v10.5h13V9"/><path d="M10 19.5v-5h4v5"/>'),
-  net: svg('<circle cx="6" cy="7" r="2.2"/><circle cx="18" cy="7" r="2.2"/><circle cx="12" cy="18" r="2.2"/><path d="M8 8.2 10.6 16M16 8.2 13.4 16M8.2 7h7.6"/>'),
-  visit: svg('<path d="M3 20V10l5 3V10l5 3V6h3v14"/><path d="M19 20V4h-1"/><path d="M2 20h20"/>'),
-  trade: svg('<path d="M5 8h14l-1.2 11.2a1 1 0 0 1-1 .8H7.2a1 1 0 0 1-1-.8L5 8Z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/>'),
-  badge: svg('<circle cx="12" cy="9" r="5.5"/><path d="m9 13.8-1.5 6.7L12 18l4.5 2.5-1.5-6.7"/>'),
-};
+/* значки экосистемы — Lucide, общие с масками в site.css (tools/site/icons.mjs) */
+const ICONS = Object.fromEntries(['forum', 'house', 'net', 'visit', 'trade', 'badge'].map((k) => [k, icon(k)]));
 
 /* --- данные ------------------------------------------------------------- */
 const presidium = RESIDENTS.filter((r) => r.tier !== 'res');
