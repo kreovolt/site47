@@ -58,13 +58,27 @@ const pages = [
   ...buildPages(),
 ];
 
+/* Ассеты в сборке для Pages — с версией в имени файла: site.<хеш>.css.
+   Pages разрешает браузеру держать страницу 10 минут. С адресом вида
+   site.css?v=хеш закешированная старая страница получала бы уже новый
+   site.css — старая разметка с новыми стилями выглядит сломанной. С
+   версией в имени старая страница берёт свой старый файл; прежние версии
+   при выкладке остаются в ветке gh-pages (см. README, «Публикация»). */
+const STAMPED = /\/assets\/(site)\.(css|js)\?v=([0-9a-f]{8})/g;
+
+const stampedRefs = new Map();
 let written = 0;
 for (const p of pages) {
   const file = path.join(OUT, ...p.url.split('/').filter(Boolean), 'index.html');
   await fsp.mkdir(path.dirname(file), { recursive: true });
   // русская типографика применяется к готовой странице: правит только
   // текст между тегами, разметку и атрибуты не трогает
-  await fsp.writeFile(file, rebase(typo(page(p)), 'html'), 'utf8');
+  let html = rebase(typo(page(p)), 'html');
+  if (OUT !== SRC) {
+    for (const m of html.matchAll(STAMPED)) stampedRefs.set(m[0], [m[0], m[1], m[2], m[3]]);
+    html = html.replace(STAMPED, '/assets/$1.$3.$2');
+  }
+  await fsp.writeFile(file, html, 'utf8');
   written++;
   console.log(`  ${(BASE + p.url).padEnd(34)} ${p.title.slice(0, 46)}`);
 }
@@ -80,6 +94,10 @@ if (OUT !== SRC) {
     const p = path.join(to, f);
     const t = await fsp.readFile(p, 'utf8');
     await fsp.writeFile(p, rebase(t, f.endsWith('.css') ? 'css' : 'js'), 'utf8');
+  }
+  // копии с версией в имени — на них ссылаются страницы сборки
+  for (const [, name, ext, hash] of stampedRefs.values()) {
+    await fsp.copyFile(path.join(to, `${name}.${ext}`), path.join(to, `${name}.${hash}.${ext}`));
   }
   // Pages без этого файла прогонит вывод через Jekyll
   await fsp.writeFile(path.join(OUT, '.nojekyll'), '', 'utf8');
