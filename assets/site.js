@@ -45,11 +45,17 @@
   /* --- шапка, меню, наверх ------------------------------------------------ */
   const hdr = document.getElementById('hdr');
   const totop = document.getElementById('totop');
+  // у самого низа кнопка «наверх» прячется: там подпись студии в подвале
+  let atFoot = false;
   const onScroll = () => {
     // капсула собирается, как только начали листать
     hdr.classList.toggle('is-stuck', scrollY > 8);
-    totop.classList.toggle('is-on', scrollY > innerHeight * 1.4);
+    totop.classList.toggle('is-on', scrollY > innerHeight * 1.4 && !atFoot);
   };
+  const footBottom = document.querySelector('.ftr__bottom');
+  if (footBottom && 'IntersectionObserver' in window) {
+    new IntersectionObserver(([e]) => { atFoot = e.isIntersecting; onScroll(); }).observe(footBottom);
+  }
   addEventListener('scroll', onScroll, { passive: true });
   onScroll();
   totop.addEventListener('click', () => scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' }));
