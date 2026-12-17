@@ -9,6 +9,9 @@
  *   • тире: дефис между словами → длинное тире, перед ним неразрывный пробел
  *     (тире по правилам остаётся на строке с предыдущим словом);
  *   • числа: «14 000» и «500 млн ₽» не разрываются переносом строки;
+ *   • слова через дефис («форум-группа», «бизнес-клуб») не рвутся по дефису;
+ *   • короткое последнее слово абзаца или заголовка («клуб», «нет»)
+ *     не остаётся одно на строке — приклеено к предыдущему;
  *   • кавычки-ёлочки вместо прямых;
  *   • многоточие одним знаком;
  *   • двойные пробелы.
@@ -37,6 +40,13 @@ const shortRe = new RegExp(
 );
 // число может идти со знаком: «130+ предпринимателей», «50− млн»
 const unitRe = new RegExp(`(\\d[+−–]?)\\s+(${UNITS.join('|')})(?![\\wа-яё])`, 'gi');
+
+// слово через дефис: обе части — буквы, от двух знаков
+const hyphRe = /(^|[^\w\u0400-\u04FF-])([A-Za-z\u0400-\u04FF]{2,}(?:-[A-Za-z\u0400-\u04FF]{2,})+)(?![\w\u0400-\u04FF-])/g;
+// последнее слово до 4 букв (с пунктуацией после) — к предыдущему
+const lastRe = /[ \t\n]+([^\s\u00a0<>]{1,4}[.,!?…»)]*)\s*$/;
+// теги, перед закрытием которых приклеиваем последнее слово
+const BLOCK_END = /^<\/(h[1-6]|p|li|figcaption|blockquote|dd|dt|small|label|button|a)\s*>/i;
 
 /** Типографика одного текстового куска. */
 function fixText(s) {
@@ -80,6 +90,7 @@ function fixText(s) {
 export function typo(html) {
   const parts = html.split(/(<[^>]+>)/);
   let skip = 0;
+  let inPlain = false;
 
   for (let i = 0; i < parts.length; i++) {
     const p = parts[i];
@@ -87,11 +98,21 @@ export function typo(html) {
     if (p.startsWith('<')) {
       const tag = /^<\s*(\/?)\s*(script|style|pre|code|textarea)\b/i.exec(p);
       if (tag) skip += tag[1] ? -1 : 1;
+      const plain = /^<\s*(\/?)\s*(title|option)\b/i.exec(p);
+      if (plain) inPlain = !plain[1];
       continue;
     }
     if (skip > 0) continue;
 
-    parts[i] = fixText(p);
+    let t = fixText(p);
+    // конец блока: следующий тег закрывает абзац/заголовок/ссылку
+    if (BLOCK_END.test(parts[i + 1] || '') && t.trim().split(/\s+/).length > 2) t = t.replace(lastRe, `${NB}$1`);
+    // слова через дефис: после дефиса — невидимый «склеиватель» U+2060.
+    // Неразрывного дефиса U+2011 нет ни в Gilroy, ни в Delovaya Antiqua —
+    // браузер взял бы его из чужого шрифта. А обёртка <span> внутри
+    // flex-плашек становилась отдельным элементом и ломала раскладку.
+    if (!inPlain) t = t.replace(hyphRe, (m, pre, word) => pre + word.replace(/-/g, '-\u2060'));
+    parts[i] = t;
   }
 
   return parts.join('');
