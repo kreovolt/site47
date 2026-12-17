@@ -623,12 +623,23 @@ html:not(.js) .nav a[aria-current] { background: color-mix(in srgb, currentColor
   .incl li:nth-last-child(-n+3) { border-bottom: 1px solid var(--line); }
   .incl li:last-child { border-bottom: 0; }
   .step { min-height: 0; }
+  /* шаги на телефоне: номер слева от заголовка, полоса — по низу карточки */
+  .step { display: grid; grid-template-columns: 52px 1fr; column-gap: 14px; padding: 20px 20px 18px; }
+  .step__n { grid-row: 1 / span 2; font-size: 36px; }
+  .step h3, .step p { grid-column: 2; }
+  .step h3 { margin-top: 4px; }
+  .step__bar { grid-column: 1 / -1; grid-row: 3; margin: 16px 0 0; }
+  /* отрасли: все плашки одного размера — ложатся в строку плотнее */
+  .pill, .pill--lg { font-size: 14px; padding: 11px 16px; }
   .qbox { padding: 22px 18px; min-height: 0; }
   .qopts, .qfields { grid-template-columns: 1fr; }
   .final { padding: 72px 22px; }
   .ftr { margin-top: 88px; }
   .ftr__frame { padding: 40px 22px 24px; }
   .ftr__top { grid-template-columns: 1fr 1fr; gap: 30px; }
+  .ftr__top > * { min-width: 0; }
+  /* «Ещё» — во всю ширину: «конфиденциальности» не лезет в полколонки */
+  .ftr__top > div:last-child { grid-column: 1 / -1; }
   .ftr__bottom .ftr__dev { margin-left: 0; }
 }
 
@@ -1008,6 +1019,28 @@ article.prose, .prose--cols { border-radius: var(--r-xl); background: var(--surf
   .step h3 { font-size: min(18px, 5.6vw); }
   .tier h3 { font-size: 7.4vw; }
   .btn { white-space: normal; text-align: center; }
+}
+/* цифры статистики на телефонах: кегль от ширины экрана, чтобы «14 000+»
+   и «500 млн ₽» помещались в половину экрана вместе с полями ячейки */
+@media (max-width: 480px) {
+  .bento .cell { padding: 18px 16px; }
+  .cell__n { font-size: min(40px, 8.4vw); }
+  .cell__n small { margin-left: 4px; }
+}
+/* большие мониторы: колонка шире, чтобы по бокам не было пустых полей
+   в полэкрана (шапка-капсула считает свою ширину от --wrap и тоже растёт) */
+@media (min-width: 1800px) { :root { --wrap: 1400px; } }
+
+/* самые узкие телефоны: «мероприятий» в ячейке статистики и «НАПРАВЛЕНИЕ»
+   капсом в цитате блога — длинные слова, под них ужимаем поля и кегль */
+@media (max-width: 360px) {
+  .cell__c { font-size: 13.5px; }
+  .prose blockquote { padding: 22px 20px; font-size: 18px; }
+  .quote blockquote { font-size: 17px; }
+}
+/* подвал на самых узких: «конфиденциальности» не влезает в полколонки */
+@media (max-width: 370px) {
+  .ftr__top { grid-template-columns: 1fr; gap: 28px; }
 }
 @media (max-width: 360px) {
   .residents, .team, .grid-4 { grid-template-columns: 1fr; }
