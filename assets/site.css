@@ -39,6 +39,7 @@
 
   --wrap: 1240px;
   --gutter: 40px;
+  --hero-pad: 48px;   /* поля текста на видео главной — по ним же встаёт шапка */
   --frame: 12px;
   --r-xl: 28px;
   --r-lg: 22px;
@@ -134,18 +135,21 @@ h1, h2, h3 { font-weight: 400; }
 :focus-visible { outline: 2px solid var(--mark); outline-offset: 3px; }
 
 /* --- шапка ---------------------------------------------------------------
-   В самом верху страницы шапка не собрана: без подложки и рамки, во всю
-   ширину (знак | разделы | тема, призыв, меню). Стоит начать листать —
+   В самом верху страницы шапка не собрана: без подложки и рамки (знак |
+   разделы | тема, призыв, меню), а края её стоят ровно по краям
+   содержимого: на внутренних страницах — по сетке .wrap, на главной —
+   по полям текста на видео. Иначе знак и кнопка меню липнут к краям рамы. Стоит начать листать —
    края съезжаются, и она собирается в плавающую капсулу: матовая плашка
    в цветах темы, чуть уже и ниже. Открытое меню тоже собирает капсулу.
    Под разделами ездит мягкая подложка: за курсором, а в покое — под
    текущим разделом. */
 .hdr {
-  --bar-w: calc(100% - var(--frame) * 2 - 24px);
+  --bar-w: min(var(--wrap), 100% - var(--gutter) * 2);
   --logo-h: 44px;
   position: fixed; top: calc(var(--frame) + 12px); left: 0; right: 0; z-index: 50; pointer-events: none;
   transition: top .5s var(--ease);
 }
+.hdr--over { --bar-w: calc(100% - (var(--frame) + var(--hero-pad)) * 2); }
 .hdr.is-stuck, .hdr.is-open { --bar-w: min(var(--wrap) - 160px, 100% - 24px); --logo-h: 38px; }
 .hdr.is-stuck { top: 10px; }
 /* затемнение страницы под открытым меню */
@@ -158,7 +162,7 @@ h1, h2, h3 { font-weight: 400; }
 .hdr__bar {
   pointer-events: auto; position: relative;
   width: var(--bar-w); margin-inline: auto;
-  display: flex; align-items: center; gap: 20px; padding: 7px 0 7px 4px;
+  display: flex; align-items: center; gap: 20px; padding: 7px 0;
   border-radius: 999px; border: 1px solid transparent; color: var(--text);
   transition: width .55s var(--ease), padding .55s var(--ease), background-color .35s var(--ease),
     border-color .35s var(--ease), color .35s var(--ease), box-shadow .35s var(--ease);
@@ -290,7 +294,7 @@ html:not(.js) .nav a[aria-current] { background: color-mix(in srgb, currentColor
     linear-gradient(0deg, rgba(28,27,25,.88) 0%, rgba(28,27,25,.45) 46%, rgba(28,27,25,.12) 74%);
 }
 .hero__in {
-  position: absolute; inset: auto 0 0; padding: 0 48px 44px;
+  position: absolute; inset: auto 0 0; padding: 0 var(--hero-pad) 44px;
   display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 40px;
 }
 .hero .tag { color: #DDD7D0; }
@@ -564,15 +568,16 @@ html:not(.js) .nav a[aria-current] { background: color-mix(in srgb, currentColor
 @media (max-width: 900px) {
   .menu__grid { grid-template-columns: 1fr 1fr; }
   .grid-3 { grid-template-columns: 1fr 1fr; }
-  .hero__in { grid-template-columns: 1fr; gap: 24px; padding: 0 28px 32px; }
+  :root { --hero-pad: 28px; }
+  .hero__in { grid-template-columns: 1fr; gap: 24px; padding: 0 var(--hero-pad) 32px; }
   .proof { justify-self: start; }
 }
 @media (max-width: 620px) {
   :root { --gutter: 16px; --frame: 8px; --sec: 88px; }
-  .hdr { --bar-w: calc(100% - var(--frame) * 2 - 16px); --logo-h: 36px; top: calc(var(--frame) + 8px); }
+  .hdr { --logo-h: 36px; top: calc(var(--frame) + 8px); }
   .hdr.is-stuck, .hdr.is-open { --bar-w: calc(100% - 16px); --logo-h: 34px; }
   .hdr.is-stuck { top: 8px; }
-  .hdr__bar { gap: 12px; padding: 5px 0 5px 2px; }
+  .hdr__bar { gap: 12px; padding: 5px 0; }
   .hdr.is-stuck .hdr__bar, .hdr.is-open .hdr__bar { padding: 5px 5px 5px 14px; }
   .menu { margin-top: 6px; max-height: calc(100svh - 84px); }
   .menu__grid { grid-template-columns: 1fr; gap: 18px; }
@@ -580,7 +585,8 @@ html:not(.js) .nav a[aria-current] { background: color-mix(in srgb, currentColor
   .menu__col a { font-size: 20px; min-height: 44px; }
   .menu__foot .btn { width: 100%; }
   .hero { min-height: 640px; }
-  .hero__in { padding: 0 20px 22px; }
+  :root { --hero-pad: 20px; }
+  .hero__in { padding: 0 var(--hero-pad) 22px; }
   .hero h1 { margin-top: 16px; }
   .hero .lead { font-size: 16px; margin-top: 16px; }
   .hero__cta { margin-top: 24px; }
