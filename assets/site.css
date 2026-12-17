@@ -526,26 +526,15 @@ html:not(.js) .nav a[aria-current] { background: color-mix(in srgb, currentColor
 .ftr__bottom { display: flex; align-items: center; gap: 12px 28px; flex-wrap: wrap; padding-top: 24px; font-size: 13px; color: #A8A29C; }
 .ftr__bottom a { color: #A8A29C; }
 
-/* подпись студии: капсула справа, название — антиквой, стрелка «наружу» */
-.ftr__bottom .ftr__dev {
-  margin-left: auto; display: inline-flex; align-items: center; gap: 14px;
-  padding: 7px 8px 7px 18px; border-radius: 999px; border: 1px solid rgba(247,245,242,.14);
-  color: #F7F5F2; transition: background var(--t) var(--ease), border-color var(--t) var(--ease);
-}
-.ftr__dev-cap { white-space: nowrap; font-size: 11px; font-weight: 500; letter-spacing: .16em; text-transform: uppercase; color: #A8A29C; }
-.ftr__dev-name {
-  display: inline-flex; align-items: center; gap: 8px; padding: 6px 8px 6px 14px; border-radius: 999px;
-  background: rgba(247,245,242,.08); font-family: var(--display); font-size: 17px; line-height: 1; letter-spacing: .02em;
-}
-.ftr__dev-name svg {
-  width: 22px; height: 22px; padding: 5px; border-radius: 50%; background: #F7F5F2; color: var(--ink);
-  transition: transform .35s var(--ease);
+/* подпись студии: строка как соседние, логотип kreovolt — маской в цвет текста */
+.ftr__bottom .ftr__dev { margin-left: auto; display: inline-flex; align-items: center; gap: 10px; transition: color var(--t) var(--ease); }
+.ftr__dev-logo {
+  display: inline-block; height: 15px; aspect-ratio: 2721.43 / 506.5; background: currentColor;
+  -webkit-mask: url('/site47/assets/kreovolt.svg') no-repeat center / contain; mask: url('/site47/assets/kreovolt.svg') no-repeat center / contain;
 }
 @media (hover: hover) and (pointer: fine) {
-  .ftr__bottom .ftr__dev:hover { opacity: 1; background: rgba(247,245,242,.06); border-color: rgba(247,245,242,.3); }
-  .ftr__dev:hover .ftr__dev-name svg { transform: rotate(45deg); }
+  .ftr__bottom .ftr__dev:hover { opacity: 1; color: #F7F5F2; }
 }
-.ftr__dev:focus-visible { outline: 2px solid #F7F5F2; outline-offset: 3px; }
 
 .totop {
   position: fixed; right: 24px; bottom: 24px; z-index: 40; width: 48px; height: 48px; border-radius: 50%;
