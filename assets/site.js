@@ -61,10 +61,35 @@
   });
   hdr.querySelectorAll('.menu a').forEach((a) => a.addEventListener('click', closeMenu));
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeMenu(); });
-  // клик мимо меню закрывает его — но только с мышью: на телефоне меню
-  // занимает почти весь экран, и случайное касание его бы схлопывало
-  if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
-    document.addEventListener('click', (e) => { if (hdr.classList.contains('is-open') && !hdr.contains(e.target)) closeMenu(); });
+  // клик по затемнению под меню закрывает его. Затемнение — ::after
+  // самой шапки, поэтому цель клика — сама шапка, а не что-то внутри
+  hdr.addEventListener('click', (e) => { if (e.target === hdr) closeMenu(); });
+
+  // подложка под разделами: едет за курсором, в покое стоит под текущим
+  // разделом, а если текущего в капсуле нет — прячется
+  const nav = hdr.querySelector('.nav');
+  if (nav) {
+    const links = [...nav.querySelectorAll('a')];
+    const cur = nav.querySelector('a[aria-current]');
+    const put = (a) => {
+      links.forEach((l) => l.classList.toggle('is-hot', l === a));
+      if (!a) { nav.classList.remove('has-pill'); return; }
+      nav.style.setProperty('--px', a.offsetLeft + 'px');
+      nav.style.setProperty('--pw', a.offsetWidth + 'px');
+      nav.classList.add('has-pill');
+    };
+    // первая расстановка — без анимации, иначе подложка выезжает из угла;
+    // после шрифтов ширины слов меняются — ставим ещё раз
+    put(cur);
+    document.fonts?.ready.then(() => put(cur));
+    requestAnimationFrame(() => requestAnimationFrame(() => nav.classList.add('is-ready')));
+    links.forEach((a) => {
+      a.addEventListener('pointerenter', () => put(a));
+      a.addEventListener('focus', () => put(a));
+    });
+    nav.addEventListener('pointerleave', () => put(cur));
+    nav.addEventListener('focusout', (e) => { if (!nav.contains(e.relatedTarget)) put(cur); });
+    addEventListener('resize', () => put(cur), { passive: true });
   }
 
   /* --- видео на главной: пауза по кнопке ---------------------------------
