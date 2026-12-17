@@ -15,6 +15,33 @@
     try { localStorage.setItem(KEY, next); } catch (_) {}
   });
 
+  /* --- заставка при входе -------------------------------------------------
+     Показывать ли, решила строчка в <head> (класс html.intro-on). Здесь —
+     пропуск и уборка. Пропускается любым действием: клик, клавиша,
+     колесо, касание — заставка не должна держать того, кто торопится. */
+  const intro = document.getElementById('intro');
+  let introDone;
+  const whenIntroGone = new Promise((r) => { introDone = r; });
+  if (intro && root.classList.contains('intro-on')) {
+    const skip = () => {
+      if (!root.classList.contains('intro-on') || root.classList.contains('intro-skip')) return;
+      root.classList.add('intro-skip');
+      introDone();
+    };
+    ['pointerdown', 'keydown', 'wheel', 'touchstart'].forEach((t) => addEventListener(t, skip, { once: true, passive: true }));
+    // шторка пошла вверх — пора проявлять первый экран
+    intro.addEventListener('animationstart', (e) => { if (e.target === intro) introDone(); });
+    intro.addEventListener('animationend', (e) => {
+      if (e.target !== intro) return;
+      intro.remove();
+      // классы снимаем, когда доиграет и «приближение» страницы
+      setTimeout(() => root.classList.remove('intro-on', 'intro-skip'), 1300);
+    });
+  } else {
+    intro?.remove();
+    introDone();
+  }
+
   /* --- шапка, меню, наверх ------------------------------------------------ */
   const hdr = document.getElementById('hdr');
   const totop = document.getElementById('totop');
@@ -88,7 +115,8 @@
     e.target.querySelectorAll('[data-count]').forEach(count);
     io.unobserve(e.target);
   }), { rootMargin: '0px 0px -8% 0px' });
-  document.querySelectorAll('.rv').forEach((el) => io.observe(el));
+  // под заставкой появление не запускаем: оно отыграло бы невидимым
+  whenIntroGone.then(() => document.querySelectorAll('.rv').forEach((el) => io.observe(el)));
 
   /* --- вопросы ------------------------------------------------------------- */
   document.querySelectorAll('.faq__item').forEach((item) => {
