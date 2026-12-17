@@ -231,16 +231,20 @@ html:not(.js) .nav a[aria-current] { background: color-mix(in srgb, currentColor
 .hdr--over:not(.is-stuck):not(.is-open) .btn--primary { background: #F7F5F2; color: #1C1B19; }
 
 /* меню: две линии сходятся в крест; кнопка залита, пока меню открыто */
+/* линии — целые пиксели: толщина 2, шаг 8. Шаг 8 при масштабе Windows
+   100/125/150/200 % даёт целое число точек экрана, и обе линии ложатся
+   на пиксели одинаково. С толщиной 1,5 и шагом 6,5 одна выходила тоньше
+   и бледнее другой. Крест — сдвигом transform, без дробного top. */
 .menu-btn__ico { position: relative; width: 16px; height: 10px; }
 .menu-btn__ico i {
-  position: absolute; left: 0; width: 100%; height: 1.5px; border-radius: 2px; background: currentColor;
-  transition: transform .4s var(--ease), top .4s var(--ease);
+  position: absolute; left: 0; width: 100%; height: 2px; border-radius: 2px; background: currentColor;
+  transition: transform .4s var(--ease);
 }
-.menu-btn__ico i:first-child { top: 1px; }
-.menu-btn__ico i:last-child { top: 7.5px; }
+.menu-btn__ico i:first-child { top: 0; }
+.menu-btn__ico i:last-child { top: 8px; }
 .hdr.is-open .menu-btn { background: var(--text); color: var(--bg); border-color: var(--text); }
-.hdr.is-open .menu-btn__ico i:first-child { top: 4.25px; transform: rotate(45deg); }
-.hdr.is-open .menu-btn__ico i:last-child { top: 4.25px; transform: rotate(-45deg); }
+.hdr.is-open .menu-btn__ico i:first-child { transform: translateY(4px) rotate(45deg); }
+.hdr.is-open .menu-btn__ico i:last-child { transform: translateY(-4px) rotate(-45deg); }
 
 /* полное меню — карточка, выпадает из капсулы */
 .menu {
