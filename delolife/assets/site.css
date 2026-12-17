@@ -2,12 +2,13 @@
    «Деловая Жизнь» — стили всего сайта.
    Мягкие скругления, карточки вместо газетных линеек, метка с точкой у
    заголовков, плавающая шапка, светлая и тёмная тема. Цвета и шрифты —
-   клуба: палитра из цветоваяпалитрадж.txt, ST Rome и Gilroy.
+   клуба: палитра из цветоваяпалитрадж.txt, Gilroy. Заголовки — Delovaya
+   Antiqua: свой шрифт клуба на основе Forum (OFL), подогнанный под ST Rome
+   (tools/font/build-font.py).
    Прежняя газетная версия — в git: ветка old-design, метка v1-newspaper.
    ========================================================================== */
 
-@font-face { font-family: 'ST Rome'; src: url('/assets/fonts/STRome-Light.otf') format('opentype'); font-weight: 300; font-display: swap; }
-@font-face { font-family: 'ST Rome'; src: url('/assets/fonts/STRome-Regular.otf') format('opentype'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'Delovaya Antiqua'; src: url('/assets/fonts/DelovayaAntiqua-Regular.woff2') format('woff2'); font-weight: 400; font-display: swap; }
 @font-face { font-family: 'Gilroy'; src: url('/assets/fonts/gilroy-regular.ttf') format('truetype'); font-weight: 400; font-display: swap; }
 @font-face { font-family: 'Gilroy'; src: url('/assets/fonts/gilroy-medium.ttf') format('truetype'); font-weight: 500; font-display: swap; }
 @font-face { font-family: 'Gilroy'; src: url('/assets/fonts/gilroy-semibold.ttf') format('truetype'); font-weight: 600; font-display: swap; }
@@ -33,7 +34,7 @@
   --on-deep-muted: #DDD7D0;
   --on-deep-line: rgba(247, 245, 242, .16);
 
-  --display: 'ST Rome', 'Didot', 'Times New Roman', serif;
+  --display: 'Delovaya Antiqua', 'Times New Roman', serif;
   --text-font: 'Gilroy', system-ui, -apple-system, 'Segoe UI', sans-serif;
 
   --wrap: 1240px;
@@ -83,7 +84,7 @@ h1, h2, h3, p, figure, blockquote { margin: 0; }
 h1, h2, h3 { font-weight: 400; }
 .wrap { width: min(var(--wrap), 100% - var(--gutter) * 2); margin-inline: auto; }
 
-/* ST Rome — одни прописные. Разрядку держим около нуля: зажатые
+/* Заголовки — только прописными. Разрядку держим около нуля: зажатые
    прописные антиквы слипаются, а разреженные теряют вес. */
 .display {
   font-family: var(--display); font-weight: 400; text-transform: uppercase;

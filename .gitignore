@@ -13,3 +13,7 @@ clubfirst/
 
 # Локальные разрешения инструмента — машинные, у каждого свои
 .claude/settings.local.json
+
+# Промежуточный TTF сборки шрифта — на сайт идёт woff2 из build-font.py
+tools/font/src/DelovayaAntiqua-*.ttf
+tools/font/src/_scaled.ttf
