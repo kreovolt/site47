@@ -108,10 +108,6 @@ export function home() {
     <div class="hero__frame">
       <video id="hero-video" src="/assets/video/dj-hero-wide.mp4" poster="/assets/video/dj-hero-wide-poster.jpg" autoplay loop muted playsinline></video>
       <div class="hero__scrim"></div>
-      <button class="vid-btn" id="vid-btn" type="button" aria-label="Остановить видео">
-        ${svg('<path d="M4 2v8M8 2v8"/>', '0 0 12 12', 1.8).replace('<svg ', '<svg class="i-pause" ')}
-        ${svg('<path d="M3 1.5v9l7.5-4.5z" fill="currentColor"/>', '0 0 12 12', 0).replace('<svg ', '<svg class="i-play" ')}
-      </button>
       <div class="hero__in">
         <div>
           <p class="tag rv">Бизнес-клуб · предпринимательская экосистема</p>

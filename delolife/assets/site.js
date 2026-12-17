@@ -93,22 +93,11 @@
     addEventListener('resize', () => put(cur), { passive: true });
   }
 
-  /* --- видео на главной: пауза по кнопке ---------------------------------
-     Видео идёт само и бесконечно — значит, нужна возможность его
-     остановить. При «меньше движения» в системе стартует на паузе. */
+  /* --- видео на главной ---------------------------------------------------
+     Кнопку паузы убрали по просьбе заказчика (17.12.2026). При «меньше
+     движения» в системе видео стоит на первом кадре. */
   const video = document.getElementById('hero-video');
-  const vidBtn = document.getElementById('vid-btn');
-  if (video && vidBtn) {
-    const sync = () => {
-      vidBtn.classList.toggle('is-paused', video.paused);
-      vidBtn.setAttribute('aria-label', video.paused ? 'Включить видео' : 'Остановить видео');
-    };
-    if (reduce) video.pause();
-    vidBtn.addEventListener('click', () => { video.paused ? video.play() : video.pause(); });
-    video.addEventListener('play', sync);
-    video.addEventListener('pause', sync);
-    sync();
-  }
+  if (video && reduce) video.pause();
 
   /* --- счётчики ---------------------------------------------------------- */
   const fmt = (n) => String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ' ');

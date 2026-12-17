@@ -327,16 +327,6 @@ html:not(.js) .nav a[aria-current] { background: color-mix(in srgb, currentColor
    задевало и ряд аватаров, и они вставали столбиком */
 .proof__txt b { display: block; font-family: var(--display); font-weight: 400; font-size: 28px; line-height: 1; }
 .proof__txt small { display: block; font-size: 13px; color: #DDD7D0; margin-top: 5px; }
-.vid-btn {
-  position: absolute; right: 20px; top: 96px;
-  width: 40px; height: 40px; border-radius: 50%; border: 1px solid rgba(247,245,242,.3);
-  background: rgba(28,27,25,.3); color: #F7F5F2; display: grid; place-items: center; cursor: pointer;
-  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
-}
-.vid-btn svg { width: 12px; height: 12px; }
-.vid-btn .i-play { display: none; }
-.vid-btn.is-paused .i-play { display: block; }
-.vid-btn.is-paused .i-pause { display: none; }
 
 /* --- цифры: бенто ---------------------------------------------------------- */
 .bento { display: grid; grid-template-columns: repeat(4, 1fr); grid-auto-rows: minmax(200px, auto); gap: 12px; }
@@ -602,7 +592,6 @@ html:not(.js) .nav a[aria-current] { background: color-mix(in srgb, currentColor
   .hero__cta { margin-top: 24px; }
   .hero__cta .btn { flex: 1 1 100%; }
   .proof { justify-self: stretch; }
-  .vid-btn { top: 76px; right: 16px; }
   .head { grid-template-columns: 1fr; margin-bottom: 30px; }
   .head__act { grid-column: 1; grid-row: auto; justify-self: start; }
   .bento { grid-auto-rows: minmax(150px, auto); gap: 8px; }
