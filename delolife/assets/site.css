@@ -1034,11 +1034,6 @@ html.intro-on.intro-skip .intro { animation: intro-skip .75s cubic-bezier(.76, 0
   color: #C7B5A9; text-align: center; padding: 0 20px;
   opacity: 0; transform: translateY(8px); animation: intro-word .8s var(--ease) 1.78s forwards;
 }
-.intro__skip {
-  position: absolute; bottom: max(28px, env(safe-area-inset-bottom)); left: 0; right: 0; text-align: center;
-  font: 500 11px/1 var(--text-font); letter-spacing: .2em; text-transform: uppercase; color: rgba(247,245,242,.62);
-  opacity: 0; animation: intro-word .6s var(--ease) 1s forwards;
-}
 
 /* страница под заставкой: пока та уходит, шапка и первый экран чуть
    «приближаются» — переход читается как вход, а не как смена картинки */

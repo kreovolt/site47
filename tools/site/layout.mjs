@@ -138,7 +138,6 @@ function intro() {
     <span class="intro__line"></span>
     <p class="intro__cap">Пермь · предпринимательская экосистема</p>
   </div>
-  <span class="intro__skip">Нажмите, чтобы пропустить</span>
 </div>`;
 }
 
