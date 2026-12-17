@@ -146,8 +146,11 @@ h1, h2, h3 { font-weight: 400; }
 .hdr {
   --bar-w: min(var(--wrap), 100% - var(--gutter) * 2);
   --logo-h: 44px;
+  /* сборка в капсулу — плавно, ровной кривой «разгон-торможение»:
+     общая --ease резко дёргает в начале, и шапка «щёлкала» */
+  --hdr-t: .9s; --hdr-ease: cubic-bezier(.65, 0, .35, 1);
   position: fixed; top: calc(var(--frame) + 12px); left: 0; right: 0; z-index: 50; pointer-events: none;
-  transition: top .5s var(--ease);
+  transition: top var(--hdr-t) var(--hdr-ease);
 }
 .hdr--over { --bar-w: calc(100% - (var(--frame) + var(--hero-pad)) * 2); }
 .hdr.is-stuck, .hdr.is-open { --bar-w: min(var(--wrap) - 160px, 100% - 24px); --logo-h: 38px; }
@@ -164,8 +167,9 @@ h1, h2, h3 { font-weight: 400; }
   width: var(--bar-w); margin-inline: auto;
   display: flex; align-items: center; gap: 20px; padding: 7px 0;
   border-radius: 999px; border: 1px solid transparent; color: var(--text);
-  transition: width .55s var(--ease), padding .55s var(--ease), background-color .35s var(--ease),
-    border-color .35s var(--ease), color .35s var(--ease), box-shadow .35s var(--ease);
+  transition: width var(--hdr-t) var(--hdr-ease), padding var(--hdr-t) var(--hdr-ease),
+    background-color .7s var(--hdr-ease), border-color .7s var(--hdr-ease), color .5s var(--hdr-ease),
+    box-shadow .7s var(--hdr-ease), -webkit-backdrop-filter .7s var(--hdr-ease), backdrop-filter .7s var(--hdr-ease);
 }
 /* собранная капсула */
 .hdr.is-stuck .hdr__bar, .hdr.is-open .hdr__bar {
@@ -186,7 +190,7 @@ h1, h2, h3 { font-weight: 400; }
 .logo__mark {
   display: block; height: var(--logo-h); width: calc(var(--logo-h) * 1.14); background: currentColor;
   -webkit-mask: url('/assets/logo.png') no-repeat center / contain; mask: url('/assets/logo.png') no-repeat center / contain;
-  transition: height .45s var(--ease), width .45s var(--ease);
+  transition: height var(--hdr-t) var(--hdr-ease), width var(--hdr-t) var(--hdr-ease);
 }
 
 /* разделы и подложка под ними. Подложку двигает site.js; без JS
@@ -246,11 +250,11 @@ html:not(.js) .nav a[aria-current] { background: color-mix(in srgb, currentColor
   box-shadow: 0 30px 60px -30px rgba(28,27,25,.55);
   max-height: calc(100svh - 110px); overflow-y: auto; overscroll-behavior: contain;
   visibility: hidden; opacity: 0; transform: translateY(-10px) scale(.985); transform-origin: 50% 0;
-  transition: opacity .3s var(--ease), transform .45s var(--ease), visibility 0s .45s, width .55s var(--ease);
+  transition: opacity .3s var(--ease), transform .45s var(--ease), visibility 0s .45s, width var(--hdr-t) var(--hdr-ease);
 }
 .hdr.is-open .menu {
   visibility: visible; opacity: 1; transform: none;
-  transition: opacity .3s var(--ease), transform .5s var(--ease), visibility 0s, width .55s var(--ease);
+  transition: opacity .3s var(--ease), transform .5s var(--ease), visibility 0s, width var(--hdr-t) var(--hdr-ease);
 }
 .menu__in { padding: 30px 32px 24px; }
 .menu__grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px 40px; }
