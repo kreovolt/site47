@@ -49,7 +49,7 @@ PowerShell и cmd подмены нет.
 
 ```bash
 git rm -rq .
-git ls-tree --name-only HEAD assets/ | grep -E 'site\.[0-9a-f]{8}\.(css|js)$' \
+git ls-tree --name-only HEAD assets/ | grep -E '(site|site-v1|glass)\.[0-9a-f]{8}\.(css|js)$' \
   | xargs -r git checkout HEAD --
 cp -r ../delovaya/_site/. . && touch .nojekyll && git add -A
 ```
