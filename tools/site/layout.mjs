@@ -155,7 +155,7 @@ function footer() {
     <div class="ftr__top">
       <div class="ftr__about">
         <span class="logo__mark" role="img" aria-label="Бизнес-клуб «Деловая Жизнь»"></span>
-        <p>Предпринимательская экосистема, где сильное окружение становится конкурентным преимуществом вашего бизнеса.</p>
+        <p>«Деловая жизнь» — клуб предпринимателей Перми.</p>
         <div class="ftr__contacts">
           <a href="tel:+73422919593">+7 (342) 291-95-93</a>
           <a href="mailto:club@delolife.club">club@delolife.club</a>
