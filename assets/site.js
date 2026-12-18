@@ -139,6 +139,38 @@
   // под заставкой появление не запускаем: оно отыграло бы невидимым
   whenIntroGone.then(() => document.querySelectorAll('.rv').forEach((el) => io.observe(el)));
 
+  /* --- ровные карточки ------------------------------------------------------
+     В одном ряду заголовок одной карточки бывает в строку, соседней — в две,
+     и описания под ними начинаются вразнобой. Заголовкам ряда ставим высоту
+     самого высокого. Сколько строк займёт заголовок, зависит от ширины,
+     поэтому считаем при каждом изменении размера окна. */
+  const СЕТКИ = '.grid-3, .grid-4, .cards, .posts, .steps, .residents, .team, .tiers';
+  const ЗАГОЛОВОК = 'h3, .res__name, .team__n';
+  const ровнять = () => document.querySelectorAll(СЕТКИ).forEach((сетка) => {
+    const ряды = new Map();
+    [...сетка.children].forEach((карточка) => {
+      const з = карточка.querySelector(ЗАГОЛОВОК);
+      if (!з) return;
+      з.style.minHeight = '';
+      if (карточка.hidden || !карточка.offsetParent) return;
+      // offsetTop, а не getBoundingClientRect: на него не влияет сдвиг
+      // анимации появления, у карточек ряда он разный
+      const верх = карточка.offsetTop;
+      if (!ряды.has(верх)) ряды.set(верх, []);
+      ряды.get(верх).push(з);
+    });
+    ряды.forEach((ряд) => {
+      if (ряд.length < 2) return;
+      const max = Math.max(...ряд.map((з) => з.offsetHeight));
+      ряд.forEach((з) => { if (з.offsetHeight < max) з.style.minHeight = `${max}px`; });
+    });
+  });
+  let кадр = 0;
+  const ровнятьПотом = () => { cancelAnimationFrame(кадр); кадр = requestAnimationFrame(ровнять); };
+  ровнять();
+  addEventListener('resize', ровнятьПотом);
+  if (document.fonts) document.fonts.ready.then(ровнятьПотом);
+
   /* --- вопросы ------------------------------------------------------------- */
   document.querySelectorAll('.faq__item').forEach((item) => {
     const q = item.querySelector('.faq__q');
@@ -176,6 +208,7 @@
       const осталось = список.length - показано;
       more.hidden = осталось <= 0;
       if (осталось > 0) more.firstChild.textContent = `Показать ещё ${Math.min(осталось, ПОРЦИЯ)} `;
+      ровнятьПотом();
     };
     more.addEventListener('click', () => {
       показано += ПОРЦИЯ;
@@ -186,14 +219,40 @@
       if (новая) { новая.setAttribute('tabindex', '-1'); новая.focus({ preventScroll: true }); }
     });
     if (filters) {
-      filters.addEventListener('click', (e) => {
-        const chip = e.target.closest('.chip');
-        if (!chip) return;
-        filters.querySelectorAll('.chip').forEach((c) => c.classList.toggle('is-on', c === chip));
+      // на телефоне кнопки — лента с прокруткой: выбранную держим на виду
+      const наВиду = (chip, плавно) => {
+        const сдвиг = chip.getBoundingClientRect().left - filters.getBoundingClientRect().left;
+        filters.scrollTo({ left: filters.scrollLeft + сдвиг - (filters.clientWidth - chip.offsetWidth) / 2, behavior: плавно ? 'smooth' : 'instant' });
+      };
+      const включить = (chip, плавно = true) => {
+        filters.querySelectorAll('.chip').forEach((c) => {
+          c.classList.toggle('is-on', c === chip);
+          c.setAttribute('aria-pressed', String(c === chip));
+        });
+        наВиду(chip, плавно);
         фильтр = chip.dataset.f;
         показано = ПОРЦИЯ;   // новая отрасль — снова с начала
         перерисовать();
+      };
+      filters.addEventListener('click', (e) => {
+        const chip = e.target.closest('.chip');
+        if (!chip) return;
+        включить(chip);
+        // адрес запоминает отрасль: ссылкой можно поделиться, «назад» вернёт сюда
+        const адрес = new URL(location.href);
+        if (chip.dataset.f === 'all') адрес.searchParams.delete('f'); else адрес.searchParams.set('f', chip.dataset.f);
+        history.replaceState(null, '', адрес);
       });
+      // пришли с главной по кнопке отрасли: /residents/?f=med#filters
+      const изАдреса = new URLSearchParams(location.search).get('f');
+      const chip = изАдреса && filters.querySelector(`.chip[data-f="${CSS.escape(изАдреса)}"]`);
+      // плавную прокрутку ленты перебил бы переход страницы к #filters
+      // и переход к якорю после загрузки сбрасывает ленту в начало — повторяем
+      if (chip) {
+        включить(chip, false);
+        chip.focus({ preventScroll: true });
+        addEventListener('load', () => requestAnimationFrame(() => наВиду(chip, false)), { once: true });
+      }
     }
     перерисовать();
   }
