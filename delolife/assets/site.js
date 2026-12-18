@@ -11,8 +11,23 @@
   const KEY = 'dj-theme';
   document.getElementById('theme').addEventListener('click', () => {
     const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
-    root.dataset.theme = next;
     try { localStorage.setItem(KEY, next); } catch (_) {}
+    // цвета меняются разом, без своих переходов: иначе стекло шапки уже
+    // тёмное, а слова на нём ещё тёмные и на миг пропадают. Плавность
+    // даёт сам браузер, переводя один готовый кадр в другой
+    const swap = () => {
+      root.classList.add('theme-swap');
+      root.dataset.theme = next;
+      return new Promise((r) => {
+        const done = () => { root.classList.remove('theme-swap'); r(); };
+        const t = setTimeout(done, 160);
+        requestAnimationFrame(() => requestAnimationFrame(() => { clearTimeout(t); done(); }));
+      });
+    };
+    if (document.startViewTransition && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const vt = document.startViewTransition(swap);
+      [vt.ready, vt.finished, vt.updateCallbackDone].forEach((p) => p.catch(() => {}));
+    } else swap();
   });
 
   /* --- заставка при входе -------------------------------------------------

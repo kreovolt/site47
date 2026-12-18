@@ -5,6 +5,7 @@
  * общий каркас из layout.mjs, здесь — только содержимое.
  */
 import { RESIDENTS, INDUSTRIES } from './industries.mjs';
+import { kidsBlock } from './kids.mjs';
 import { icon } from './icons.mjs';
 
 const P = '/assets/photo/';
@@ -175,6 +176,8 @@ export function home() {
       </div>
     </div>
   </section>
+
+  <!-- Дети Деловой Жизни -->${kidsBlock(ARR)}
 
   <!-- 5. Карта компетенций -->
   <section class="sec">

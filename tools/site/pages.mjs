@@ -4,6 +4,7 @@
  */
 
 import { pageHead, cta } from './layout.mjs';
+import { kidsPage } from './kids.mjs';
 import { RESIDENTS, INDUSTRIES } from './industries.mjs';
 
 export { RESIDENTS };
@@ -133,6 +134,8 @@ export function buildPages() {
   });
 
   /* -------------------------------------------------- 2а. Экосистема --- */
+  pages.push(kidsPage({ pageHead, section, head, cta }));
+
   pages.push({
     url: '/eco/',
     title: 'Экосистема клуба — Деловая Жизнь',

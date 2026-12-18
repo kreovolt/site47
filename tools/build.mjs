@@ -64,7 +64,7 @@ const pages = [
    site.css — старая разметка с новыми стилями выглядит сломанной. С
    версией в имени старая страница берёт свой старый файл; прежние версии
    при выкладке остаются в ветке gh-pages (см. README, «Публикация»). */
-const STAMPED = /\/assets\/(site)\.(css|js)\?v=([0-9a-f]{8})/g;
+const STAMPED = /\/assets\/(site|glass)\.(css|js)\?v=([0-9a-f]{8})/g;
 
 const stampedRefs = new Map();
 let written = 0;
@@ -91,6 +91,8 @@ if (OUT !== SRC) {
   await fsp.cp(from, to, { recursive: true });
   for (const f of await fsp.readdir(to)) {
     if (!/\.(css|js)$/.test(f)) continue;
+    // в готовой сборке стекла адресов сайта нет, а строки '/' в коде есть
+    if (f.startsWith('glass.')) continue;
     const p = path.join(to, f);
     const t = await fsp.readFile(p, 'utf8');
     await fsp.writeFile(p, rebase(t, f.endsWith('.css') ? 'css' : 'js'), 'utf8');
