@@ -1,0 +1,19 @@
+/* Вариант v1: коричневые цвета и круглые кнопки, как в tools/site/v1.css */
+:root{
+  --bg:#F0EFEE; --stage:#DDD7D0; --surface:#F7F5F2; --surface-2:#E9E3DB; --line:#DDD7D0; --line-strong:#C7B5A9; --edge:#DDD7D0;
+  --text:#1C1B19; --muted:#63605E; --accent:#5B4836; --accent-ink:#F7F5F2;
+  --deep:#5B4836; --on-deep:#F7F5F2; --on-deep-muted:#DDD7D0; --on-deep-line:rgba(247,245,242,.2);
+  --bad:#A23B2A; --off:#B3A395; --white:#F7F5F2; --black:#1C1B19; --black-rgb:28,27,25; --lg:#FBFAF8;
+  --r-btn:999px; --r-tag:999px; --r-ico:50%; --r-seg:999px; --r-sign:50%; --r-bar:999px; --r-tab:999px; --r-nb:999px; --r-dot:50%; --dot:6px; --r-ava:50%;
+}
+:root[data-theme="dark"]{
+  --bg:#1C1B19; --stage:#121110;
+  --surface:color-mix(in srgb,#1C1B19 86%,#5B4836); --surface-2:color-mix(in srgb,#1C1B19 70%,#5B4836);
+  --line:color-mix(in srgb,#1C1B19 78%,#9C8773); --line-strong:color-mix(in srgb,#1C1B19 55%,#9C8773); --edge:color-mix(in srgb,#1C1B19 78%,#9C8773);
+  --text:#F7F5F2; --muted:#A8A29C; --accent:#F7F5F2; --accent-ink:#1C1B19; --ghost:transparent;
+  --deep:color-mix(in srgb,#1C1B19 45%,#5B4836); --bad:#F0B8A8; --off:#6B5F53; --lg:#24211E;
+}
+.eyebrow::before{background:#9C8773}
+.card .eyebrow::before,.pill .dot{background:#C7B5A9}
+.pill.light .dot,ul.plain li::before{background:#9C8773}
+.gchip{padding-inline:16px}

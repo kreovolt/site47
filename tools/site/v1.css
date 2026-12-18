@@ -1,0 +1,51 @@
+
+/* ==========================================================================
+   ВАРИАНТ /v1/: прежние коричневые цвета клуба и круглые кнопки.
+   Дописывается в конец site.css при сборке (tools/build.mjs). Здесь только
+   отличия: разметка, тексты и вёрстка у обоих вариантов общие.
+   ========================================================================== */
+:root {
+  --bg: #F0EFEE; --surface: #F7F5F2; --surface-2: #E9E3DB;
+  --line: #DDD7D0; --line-strong: #C7B5A9; --edge: var(--line);
+  --text: #1C1B19; --muted: #63605E; --mark: #9C8773;
+  --accent: #5B4836; --accent-ink: #F7F5F2;
+  --deep: #5B4836; --deep-2: color-mix(in srgb, #5B4836 74%, #1C1B19); --ink: #1C1B19;
+  --on-deep: #F7F5F2; --on-deep-muted: #DDD7D0; --on-deep-line: rgba(247,245,242,.16);
+  --ghost: transparent; --bad: #A23B2A;
+  --white: #F7F5F2; --white-rgb: 247,245,242;
+  --black: #1C1B19; --black-rgb: 28,27,25;
+  --soft: #DDD7D0; --dim: #A8A29C; --dot: #C7B5A9;
+  --avatar-edge: #3A332C; --final-glow: rgba(91,72,54,.4);
+  --intro-logo: #E2D5C8; --intro-line: #9C8773; --glow: 91,72,54;
+  --r-btn: 999px; --r-tag: 999px; --r-hdr: 999px; --r-nav: 999px;
+  --r-ico: 50%; --r-up: 50%; --r-check: 50%; --r-dot: 50%; --dot-s: 6px;
+  --lg-color: #FBFAF8; --lg-tint: 66%;
+}
+:root[data-theme="dark"] {
+  --bg: #1C1B19;
+  --surface: color-mix(in srgb, #1C1B19 86%, #5B4836);
+  --surface-2: color-mix(in srgb, #1C1B19 74%, #5B4836);
+  --line: color-mix(in srgb, #1C1B19 78%, #9C8773);
+  --line-strong: color-mix(in srgb, #1C1B19 55%, #9C8773);
+  --text: #F7F5F2; --muted: #A8A29C; --mark: #C7B5A9;
+  --accent: #F7F5F2; --accent-ink: #1C1B19;
+  --deep: color-mix(in srgb, #1C1B19 55%, #5B4836);
+  --deep-2: color-mix(in srgb, #1C1B19 80%, #5B4836);
+  --ink: color-mix(in srgb, #1C1B19 90%, #5B4836);
+  --ghost: transparent; --bad: #F0B8A8;
+  --lg-color: #24211E; --lg-rim: 247,245,242;
+}
+.ico-btn { border-color: color-mix(in srgb, currentColor 26%, transparent); background: transparent; }
+.nav__pill { background: color-mix(in srgb, currentColor 7%, transparent); }
+.step__n { color: var(--mark); }
+@media (hover: hover) and (pointer: fine) {
+  .ico-btn:hover { border-color: currentColor; background: transparent; }
+  .btn--ghost:hover { border-color: var(--line-strong); background: var(--surface); }
+}
+.hdr.is-open .menu-btn { background: var(--text); border-color: var(--text); }
+:root[data-theme="dark"] ul.incl li::before {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%231C1B19' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m3 8.5 3.2 3.2L13 5'/%3E%3C/svg%3E");
+}
+.geo img { filter: grayscale(.6) sepia(.22) contrast(.95) brightness(1.02); }
+:root[data-theme="dark"] .geo img { filter: invert(.9) hue-rotate(180deg) grayscale(.55) sepia(.25) brightness(.82) contrast(.95); }
+.intro__logo { filter: drop-shadow(0 0 28px rgba(199,181,169,.22)); }

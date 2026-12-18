@@ -11,11 +11,17 @@
  * поэтому без префикса там не нашлось бы ни стилей, ни страниц. Сборка
  * с префиксом идёт в отдельный каталог и копирует туда же ассеты —
  * delolife/ остаётся версией для боевого домена, где префикс не нужен.
+ *
+ * В отдельный каталог кладутся и остальные части выкладки:
+ *   /v1/        — тот же сайт в коричневых цветах (tools/site/v1.css);
+ *   /maket/     — макет приложения «Мой клуб», /v1/maket/ — он же в v1.
+ * Снимки, видео и скрипты у обоих вариантов общие, из /assets/.
  */
 
 import fs from 'node:fs';
 import fsp from 'node:fs/promises';
 import path from 'node:path';
+import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { page } from './site/layout.mjs';
 import { buildPages } from './site/pages.mjs';
@@ -66,6 +72,23 @@ const pages = [
    при выкладке остаются в ветке gh-pages (см. README, «Публикация»). */
 const STAMPED = /\/assets\/(site|glass)\.(css|js)\?v=([0-9a-f]{8})/g;
 
+/** Второй вариант оформления: те же страницы, другой файл стилей. */
+async function buildV1(assets) {
+  const css = await fsp.readFile(path.join(assets, 'site.css'), 'utf8') + await fsp.readFile(path.join(ROOT, 'tools/site/v1.css'), 'utf8');
+  const name = `site-v1.${crypto.createHash('md5').update(css).digest('hex').slice(0, 8)}.css`;
+  await fsp.writeFile(path.join(assets, name), css, 'utf8');
+  for (const p of pages) {
+    const file = path.join(OUT, 'v1', ...p.url.split('/').filter(Boolean), 'index.html');
+    await fsp.mkdir(path.dirname(file), { recursive: true });
+    const html = typo(page(p))
+      .replace(/(href|src|poster|data-thanks)="\/(?!\/)(assets\/)?/g, (_, a, as) => `${a}="${BASE}/${as || 'v1/'}`)
+      .replace(STAMPED, (_, n, ext, hash) => `/assets/${n === 'site' && ext === 'css' ? name : `${n}.${hash}.${ext}`}`)
+      .replace('</title>', '</title>\n<meta name="robots" content="noindex">');
+    await fsp.writeFile(file, html, 'utf8');
+  }
+  console.log(`\nВариант ${BASE}/v1/: страниц ${pages.length}, стили ${name}`);
+}
+
 const stampedRefs = new Map();
 let written = 0;
 for (const p of pages) {
@@ -100,6 +123,11 @@ if (OUT !== SRC) {
   // копии с версией в имени — на них ссылаются страницы сборки
   for (const [, name, ext, hash] of stampedRefs.values()) {
     await fsp.copyFile(path.join(to, `${name}.${ext}`), path.join(to, `${name}.${hash}.${ext}`));
+  }
+  await buildV1(to);
+  for (const [file, dir] of [['index.html', 'maket'], ['v1.html', 'v1/maket']]) {
+    await fsp.mkdir(path.join(OUT, dir), { recursive: true });
+    await fsp.copyFile(path.join(ROOT, 'maket', file), path.join(OUT, dir, 'index.html'));
   }
   // Pages без этого файла прогонит вывод через Jekyll
   await fsp.writeFile(path.join(OUT, '.nojekyll'), '', 'utf8');
