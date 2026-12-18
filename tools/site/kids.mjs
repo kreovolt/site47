@@ -22,7 +22,7 @@ const GETS = [
   ['smile', 'Новые знакомства и дружбу'],
 ];
 
-const photo = (anim) => `<div class="split__img kids__img"${anim}>
+const photo = (anim) => `<div class="split__img duo__img"${anim}>
         <img src="${PHOTO}" alt="Дети резидентов на турнире в VR-арене" loading="lazy">
         <p class="plate">${MONTHLY}</p>
       </div>`;
@@ -31,7 +31,7 @@ const photo = (anim) => `<div class="split__img kids__img"${anim}>
 export const kidsBlock = (arrow) => `
   <section class="sec" id="kids">
     <div class="wrap">
-      <div class="split kids rv">
+      <div class="split duo rv">
         <div>
           <p class="tag">Дети Деловой Жизни</p>
           <h2 class="display">Вы выбираете окружение для себя. А кто выбирает его для ваших детей?</h2>
@@ -55,7 +55,7 @@ export const kidsPage = ({ pageHead, section, head, cta }) => ({
       lead: 'В бизнес-клубе «Деловая Жизнь» мы создаём возможности для развития всей&nbsp;семьи.',
       crumbs: [['Главная', '/'], ['Дети Деловой Жизни']],
     }) +
-    section(`    <div class="split kids" data-anim>
+    section(`    <div class="split duo" data-anim>
       <div>
         <h2>В каком окружении растут ваши дети?</h2>
         <p class="lead">Мы знаем, насколько важно для предпринимателя сильное окружение. Детям оно нужно не меньше.</p>

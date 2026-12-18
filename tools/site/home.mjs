@@ -6,6 +6,7 @@
  */
 import { RESIDENTS, INDUSTRIES } from './industries.mjs';
 import { kidsBlock } from './kids.mjs';
+import { menBlock } from './men.mjs';
 import { icon } from './icons.mjs';
 
 const P = '/assets/photo/';
@@ -176,6 +177,8 @@ export function home() {
       </div>
     </div>
   </section>
+
+  <!-- Мужской круг -->${menBlock(ARR)}
 
   <!-- Дети Деловой Жизни -->${kidsBlock(ARR)}
 

@@ -5,6 +5,7 @@
 
 import { pageHead, cta } from './layout.mjs';
 import { kidsPage } from './kids.mjs';
+import { menPage } from './men.mjs';
 import { RESIDENTS, INDUSTRIES } from './industries.mjs';
 
 export { RESIDENTS };
@@ -134,6 +135,7 @@ export function buildPages() {
   });
 
   /* -------------------------------------------------- 2а. Экосистема --- */
+  pages.push(menPage({ pageHead, section, head, cta }));
   pages.push(kidsPage({ pageHead, section, head, cta }));
 
   pages.push({
