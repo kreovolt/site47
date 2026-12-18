@@ -12,9 +12,8 @@
  * с префиксом идёт в отдельный каталог и копирует туда же ассеты —
  * delolife/ остаётся версией для боевого домена, где префикс не нужен.
  *
- * В отдельный каталог кладутся и остальные части выкладки:
- *   /v1/        — тот же сайт в коричневых цветах (tools/site/v1.css);
- *   /maket/     — макет приложения «Мой клуб», /v1/maket/ — он же в v1.
+ * В отдельный каталог кладётся и второй вариант сайта, /v1/: те же
+ * страницы в коричневых цветах (tools/site/v1.css).
  * Снимки, видео и скрипты у обоих вариантов общие, из /assets/.
  */
 
@@ -125,10 +124,6 @@ if (OUT !== SRC) {
     await fsp.copyFile(path.join(to, `${name}.${ext}`), path.join(to, `${name}.${hash}.${ext}`));
   }
   await buildV1(to);
-  for (const [file, dir] of [['index.html', 'maket'], ['v1.html', 'v1/maket']]) {
-    await fsp.mkdir(path.join(OUT, dir), { recursive: true });
-    await fsp.copyFile(path.join(ROOT, 'maket', file), path.join(OUT, dir, 'index.html'));
-  }
   // Pages без этого файла прогонит вывод через Jekyll
   await fsp.writeFile(path.join(OUT, '.nojekyll'), '', 'utf8');
   console.log(`\nАссеты и .nojekyll скопированы в ${path.relative(ROOT, OUT)}/`);
