@@ -4,7 +4,7 @@
  * видео клуба в скруглённой раме, тёмная тема. Шапку и подвал ставит
  * общий каркас из layout.mjs, здесь — только содержимое.
  */
-import { RESIDENTS } from './residents-data.mjs';
+import { RESIDENTS, INDUSTRIES } from './industries.mjs';
 import { icon } from './icons.mjs';
 
 const P = '/assets/photo/';
@@ -36,9 +36,6 @@ const ECO = [
 
 /* Отрасли — без чисел. На прошлой главной у каждой стояло количество
    резидентов, но настоящей разбивки клуб не давал: числа были примером. */
-const INDUSTRIES = ['Производство', 'Строительство и девелопмент', 'Торговля и дистрибуция', 'IT и digital',
-  'Профессиональные услуги', 'Медицина и здоровье', 'Логистика и транспорт', 'HoReCa', 'Образование',
-  'Финансы и право', 'Недвижимость', 'Реклама и медиа'];
 
 const QUOTES = [
   { t: 'Пришёл за окружением. Нашёл партнёра. Открыли новое направление бизнеса.', a: 'Резидент клуба · производство' },
@@ -105,7 +102,7 @@ export function home() {
       <div class="hero__in">
         <div>
           <p class="tag rv">Бизнес-клуб · предпринимательская экосистема</p>
-          <h1 class="display rv"${d(1, 80)}>Сильное окружение — ваше конкурентное преимущество</h1>
+          <h1 class="display rv"${d(1, 80)}>Сильное окружение<br> ваше конкурентное преимущество</h1>
           <p class="lead rv"${d(2, 80)}>140 предпринимателей Пермского края, которые помогают друг другу находить клиентов, партнёров, принимать сильные решения и масштабировать бизнес.</p>
           <div class="hero__cta rv"${d(3, 80)}>
             <a class="btn btn--light" href="#quiz">Стать гостем клуба ${ARR}</a>
@@ -169,7 +166,7 @@ export function home() {
         <a class="res rv" href="/residents/${r.slug}/"${d(i % 4)}>
           <div class="res__img"><img src="${P}${r.photo}" alt="${esc(r.name)}" width="640" height="854" loading="lazy"></div>
           <div class="res__body">
-            <span class="res__cat">${r.tier === 'head' ? 'Президент клуба' : txt(r.catName)}</span>
+            <span class="res__cat">${r.tier === 'head' ? 'Президент клуба' : txt(r.catShort)}</span>
             <h3>${txt(r.name)}</h3>
             <p>${txt(r.role)}</p>
             <span class="res__more">Подробнее ${ARR}</span>
@@ -186,7 +183,7 @@ export function home() {
         tag: 'Карта компетенций', h2: 'Какие отрасли представлены в клубе',
         lead: 'Внутри сообщества почти всегда есть тот, кто уже решал вашу задачу.',
       })}
-        <div class="pills">${INDUSTRIES.map((x, i) => `<span class="pill${i < 4 ? ' pill--lg' : ''}">${x}</span>`).join('')}</div>
+        <div class="pills">${INDUSTRIES.filter((x) => RESIDENTS.some((r) => r.cat === x.id)).map((x, i) => `<a class="pill${i < 4 ? ' pill--lg' : ''}" href="/residents/?f=${x.id}#filters">${x.name}</a>`).join('')}</div>
       </div>
     </div>
   </section>

@@ -4,7 +4,7 @@
  */
 
 import { pageHead, cta } from './layout.mjs';
-import { RESIDENTS } from './residents-data.mjs';
+import { RESIDENTS, INDUSTRIES } from './industries.mjs';
 
 export { RESIDENTS };
 
@@ -74,7 +74,7 @@ const TEAM = PRESIDIUM.map((r) => ({
 function resCard(r, i = 0) {
   const тело = `          <div class="res__img"><img src="${P}${r.photo}" alt="${r.name}" loading="lazy" width="640" height="854"></div>
           <div class="res__name">${r.name}</div>
-          <div class="res__co">${r.catName}</div>
+          <div class="res__co">${r.catShort}</div>
           <p class="res__use">${r.role}</p>`;
   // Ссылка только у президиума: у остальных отдельной страницы нет,
   // и карточка не должна обещать переход в никуда.
@@ -433,13 +433,8 @@ ${faqItems.map(([q, a], i) => `      <div class="faq__item">
         crumbs: [['Главная', '/'], ['Резиденты']],
       }) +
       section(`    <div class="filters" data-anim id="filters">
-      <button class="chip is-on" data-f="all">Все отрасли</button>
-      <button class="chip" data-f="prod">Производство</button>
-      <button class="chip" data-f="build">Строительство</button>
-      <button class="chip" data-f="it">IT и digital</button>
-      <button class="chip" data-f="retail">Торговля</button>
-      <button class="chip" data-f="serv">Услуги</button>
-      <button class="chip" data-f="med">Медицина</button>
+      <button class="chip is-on" data-f="all" type="button">Все отрасли</button>
+${INDUSTRIES.filter((x) => RESIDENTS.some((r) => r.cat === x.id)).map((x) => `      <button class="chip" data-f="${x.id}" type="button">${x.name}</button>`).join('\n')}
     </div>
     <div class="residents" id="residents-grid">
 ${RESIDENTS.map(resCard).join('\n')}

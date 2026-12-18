@@ -3,11 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Резиденты клуба — Деловая Жизнь</title>
+<title>Резиденты клуба — Деловая Жизнь</title>
 <meta name="description" content="111 предпринимателей клуба: отрасли, компании и чем они могут быть полезны.">
 <script>try{var t=localStorage.getItem('dj-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 <script>try{if(!sessionStorage.getItem('dj-intro')&&!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('intro-on');sessionStorage.setItem('dj-intro','1')}}catch(e){}</script>
-<link rel="stylesheet" href="/assets/site.css?v=a04aed64">
+<link rel="stylesheet" href="/assets/site.css?v=89436cdd">
 </head>
 <body>
 
@@ -93,19 +93,25 @@
       <nav class="crumbs" aria-label="Вы здесь"><a href="/">Главная</a><i aria-hidden="true">/</i><span aria-current="page">Резиденты</span></nav>
       <p class="tag" data-anim>Кто уже развивает бизнес вместе с нами</p>
       <h1 class="display" data-anim data-delay="60"><span class="underlined">Резиденты</span> клуба</h1>
-      <p class="lead" data-anim data-delay="120">Найдите нужную отрасль — и человека, который в ней разбирается.</p>
+      <p class="lead" data-anim data-delay="120">Найдите нужную отрасль — и человека, который в ней разбирается.</p>
     </div>
   </div>
 </section><section>
   <div class="wrap">
     <div class="filters" data-anim id="filters">
-      <button class="chip is-on" data-f="all">Все отрасли</button>
-      <button class="chip" data-f="prod">Производство</button>
-      <button class="chip" data-f="build">Строительство</button>
-      <button class="chip" data-f="it">IT и digital</button>
-      <button class="chip" data-f="retail">Торговля</button>
-      <button class="chip" data-f="serv">Услуги</button>
-      <button class="chip" data-f="med">Медицина</button>
+      <button class="chip is-on" data-f="all" type="button">Все отрасли</button>
+      <button class="chip" data-f="prod" type="button">Производство</button>
+      <button class="chip" data-f="build" type="button">Строительство и девелопмент</button>
+      <button class="chip" data-f="retail" type="button">Торговля и дистрибуция</button>
+      <button class="chip" data-f="it" type="button">IT и digital</button>
+      <button class="chip" data-f="serv" type="button">Профессиональные услуги</button>
+      <button class="chip" data-f="med" type="button">Медицина и здоровье</button>
+      <button class="chip" data-f="logist" type="button">Логистика и транспорт</button>
+      <button class="chip" data-f="horeca" type="button">HoReCa</button>
+      <button class="chip" data-f="edu" type="button">Образование</button>
+      <button class="chip" data-f="fin" type="button">Финансы и право</button>
+      <button class="chip" data-f="realty" type="button">Недвижимость</button>
+      <button class="chip" data-f="media" type="button">Реклама и медиа</button>
     </div>
     <div class="residents" id="residents-grid">
       <article class="res" data-cat="prod" data-anim>
@@ -135,29 +141,29 @@
           <span class="res__more">Подробнее <span class="arr" aria-hidden="true"></span></span>
         </a>
       </article>
-      <article class="res" data-cat="build" data-anim data-delay="180">
+      <article class="res" data-cat="realty" data-anim data-delay="180">
         <a href="/residents/lejli-dolya/">
           <div class="res__img"><img src="/assets/photo/residents/lejli-dolya.webp" alt="Лейли Доля" loading="lazy" width="640" height="854"></div>
           <div class="res__name">Лейли Доля</div>
-          <div class="res__co">Строительство</div>
+          <div class="res__co">Недвижимость</div>
           <p class="res__use">Собственник агентства недвижимости «RedHome»</p>
           <span class="res__more">Подробнее <span class="arr" aria-hidden="true"></span></span>
         </a>
       </article>
-      <article class="res" data-cat="serv" data-anim>
+      <article class="res" data-cat="med" data-anim>
         <a href="/residents/marina-mosina/">
           <div class="res__img"><img src="/assets/photo/residents/marina-mosina.webp" alt="Марина Мосина" loading="lazy" width="640" height="854"></div>
           <div class="res__name">Марина Мосина</div>
-          <div class="res__co">Услуги</div>
+          <div class="res__co">Медицина</div>
           <p class="res__use">Генеральный директор, основатель и идейный вдохновитель «Mosina Clinic» и «Mosina Academy».</p>
           <span class="res__more">Подробнее <span class="arr" aria-hidden="true"></span></span>
         </a>
       </article>
-      <article class="res" data-cat="serv" data-anim data-delay="60">
+      <article class="res" data-cat="fin" data-anim data-delay="60">
         <a href="/residents/olga-shlyakova/">
           <div class="res__img"><img src="/assets/photo/residents/olga-shlyakova.webp" alt="Ольга Шлякова" loading="lazy" width="640" height="854"></div>
           <div class="res__name">Ольга Шлякова</div>
-          <div class="res__co">Услуги</div>
+          <div class="res__co">Финансы и право</div>
           <p class="res__use">Директор в Инвестиционном банке «Синара»</p>
           <span class="res__more">Подробнее <span class="arr" aria-hidden="true"></span></span>
         </a>
@@ -180,11 +186,11 @@
           <span class="res__more">Подробнее <span class="arr" aria-hidden="true"></span></span>
         </a>
       </article>
-      <article class="res" data-cat="retail" data-anim>
+      <article class="res" data-cat="horeca" data-anim>
         <a href="/residents/olga-sozinova/">
           <div class="res__img"><img src="/assets/photo/residents/olga-sozinova.webp" alt="Ольга Созинова" loading="lazy" width="640" height="854"></div>
           <div class="res__name">Ольга Созинова</div>
-          <div class="res__co">Торговля</div>
+          <div class="res__co">HoReCa</div>
           <p class="res__use">Владелец сети кондитерских «Виолет»</p>
           <span class="res__more">Подробнее <span class="arr" aria-hidden="true"></span></span>
         </a>
@@ -207,20 +213,20 @@
           <span class="res__more">Подробнее <span class="arr" aria-hidden="true"></span></span>
         </a>
       </article>
-      <article class="res" data-cat="serv" data-anim data-delay="180">
+      <article class="res" data-cat="it" data-anim data-delay="180">
         <a href="/residents/sergej-medvedev/">
           <div class="res__img"><img src="/assets/photo/residents/sergej-medvedev.webp" alt="Сергей Медведев" loading="lazy" width="640" height="854"></div>
           <div class="res__name">Сергей Медведев</div>
-          <div class="res__co">Услуги</div>
+          <div class="res__co">IT и digital</div>
           <p class="res__use">Руководитель Пермского филиала кампании UDS групп</p>
           <span class="res__more">Подробнее <span class="arr" aria-hidden="true"></span></span>
         </a>
       </article>
-      <article class="res" data-cat="serv" data-anim>
+      <article class="res" data-cat="it" data-anim>
         <a href="/residents/marina-belyaeva/">
           <div class="res__img"><img src="/assets/photo/residents/marina-belyaeva.webp" alt="Марина Беляева" loading="lazy" width="640" height="854"></div>
           <div class="res__name">Марина Беляева</div>
-          <div class="res__co">Услуги</div>
+          <div class="res__co">IT и digital</div>
           <p class="res__use">Заместитель руководителя Пермского филиала кампании UDS групп</p>
           <span class="res__more">Подробнее <span class="arr" aria-hidden="true"></span></span>
         </a>
@@ -255,23 +261,23 @@
           <div class="res__co">Медицина</div>
           <p class="res__use">Руководитель и совладелец ООО «ТМ» (Техника медицины)</p>
       </article>
-      <article class="res" data-cat="serv" data-anim data-delay="120">
+      <article class="res" data-cat="prod" data-anim data-delay="120">
                   <div class="res__img"><img src="/assets/photo/residents/evgenij-ragozin.webp" alt="Евгений Рагозин" loading="lazy" width="640" height="854"></div>
           <div class="res__name">Евгений Рагозин</div>
-          <div class="res__co">Услуги</div>
+          <div class="res__co">Производство</div>
           <p class="res__use">Собственник «ПОТОЛОК ЦЕНТР»</p>
       </article>
-      <article class="res" data-cat="build" data-anim data-delay="180">
+      <article class="res" data-cat="realty" data-anim data-delay="180">
                   <div class="res__img"><img src="/assets/photo/residents/ivan-sokolov.webp" alt="Иван Соколов" loading="lazy" width="640" height="854"></div>
           <div class="res__name">Иван Соколов</div>
-          <div class="res__co">Строительство</div>
-          <p class="res__use">Владелец компании ООО «Магнат59» — агентство недвижимости в г. Пермь</p>
+          <div class="res__co">Недвижимость</div>
+          <p class="res__use">Владелец компании ООО «Магнат59» — агентство недвижимости в г. Пермь</p>
       </article>
       <article class="res" data-cat="prod" data-anim>
                   <div class="res__img"><img src="/assets/photo/residents/vitalij-oshev.webp" alt="Виталий Ошев" loading="lazy" width="640" height="854"></div>
           <div class="res__name">Виталий Ошев</div>
           <div class="res__co">Производство</div>
-          <p class="res__use">Владелец «ARATTA» — производство и продажа современного интерьерного декора по РФ</p>
+          <p class="res__use">Владелец «ARATTA» — производство и продажа современного интерьерного декора по РФ</p>
       </article>
       <article class="res" data-cat="serv" data-anim data-delay="60">
                   <div class="res__img"><img src="/assets/photo/residents/evgenij-patrakov.webp" alt="Евгений Патраков" loading="lazy" width="640" height="854"></div>
@@ -291,16 +297,16 @@
           <div class="res__co">Услуги</div>
           <p class="res__use">Основатель ООО «ТЕХНО-Д», ООО «Моби-⁠Кейс»</p>
       </article>
-      <article class="res" data-cat="serv" data-anim>
+      <article class="res" data-cat="prod" data-anim>
                   <div class="res__img"><img src="/assets/photo/residents/vladimir-lipnyagov.webp" alt="Владимир Липнягов" loading="lazy" width="640" height="854"></div>
           <div class="res__name">Владимир Липнягов</div>
-          <div class="res__co">Услуги</div>
+          <div class="res__co">Производство</div>
           <p class="res__use">Владелец компании ПК «Урал Полимер»</p>
       </article>
-      <article class="res" data-cat="serv" data-anim data-delay="60">
+      <article class="res" data-cat="retail" data-anim data-delay="60">
                   <div class="res__img"><img src="/assets/photo/residents/matvej-makarov.webp" alt="Матвей Макаров" loading="lazy" width="640" height="854"></div>
           <div class="res__name">Матвей Макаров</div>
-          <div class="res__co">Услуги</div>
+          <div class="res__co">Торговля</div>
           <p class="res__use">Владелец ювелирной студии «MakaroVgold»</p>
       </article>
       <article class="res" data-cat="build" data-anim data-delay="120">
@@ -321,16 +327,16 @@
           <div class="res__co">Услуги</div>
           <p class="res__use">Предприниматель, капитан хоккейной команды «КХК»</p>
       </article>
-      <article class="res" data-cat="serv" data-anim data-delay="60">
+      <article class="res" data-cat="build" data-anim data-delay="60">
                   <div class="res__img"><img src="/assets/photo/residents/danil-yakushev.webp" alt="Данил Якушев" loading="lazy" width="640" height="854"></div>
           <div class="res__name">Данил Якушев</div>
-          <div class="res__co">Услуги</div>
+          <div class="res__co">Строительство</div>
           <p class="res__use">Владелец компаний ООО «Дедал», ООО «Основания и Фундаменты»</p>
       </article>
-      <article class="res" data-cat="serv" data-anim data-delay="120">
+      <article class="res" data-cat="prod" data-anim data-delay="120">
                   <div class="res__img"><img src="/assets/photo/residents/maksim-vinogradov.webp" alt="Максим Виноградов" loading="lazy" width="640" height="854"></div>
           <div class="res__name">Максим Виноградов</div>
-          <div class="res__co">Услуги</div>
+          <div class="res__co">Производство</div>
           <p class="res__use">Основатель компании MOLLIS</p>
       </article>
       <article class="res" data-cat="prod" data-anim data-delay="180">
@@ -339,22 +345,22 @@
           <div class="res__co">Производство</div>
           <p class="res__use">Собственник: ООО «НОВОСТОК», ООО «Антей-⁠Технология», Учредитель кулинарной студии «Тайны Шефов»</p>
       </article>
-      <article class="res" data-cat="serv" data-anim>
+      <article class="res" data-cat="fin" data-anim>
                   <div class="res__img"><img src="/assets/photo/residents/sergej-volok.webp" alt="Сергей Волок" loading="lazy" width="640" height="854"></div>
           <div class="res__name">Сергей Волок</div>
-          <div class="res__co">Услуги</div>
+          <div class="res__co">Финансы и право</div>
           <p class="res__use">Дипломированный юрист Руководитель Юридических проектов междунородного бренда ZETTER</p>
       </article>
-      <article class="res" data-cat="serv" data-anim data-delay="60">
+      <article class="res" data-cat="media" data-anim data-delay="60">
                   <div class="res__img"><img src="/assets/photo/residents/nikolaj-gilev.webp" alt="Николай Гилев" loading="lazy" width="640" height="854"></div>
           <div class="res__name">Николай Гилев</div>
-          <div class="res__co">Услуги</div>
+          <div class="res__co">Реклама и медиа</div>
           <p class="res__use">Совладелец и идейный вдохновитель бюро дизайна «НЕАРТ».</p>
       </article>
-      <article class="res" data-cat="serv" data-anim data-delay="120">
+      <article class="res" data-cat="horeca" data-anim data-delay="120">
                   <div class="res__img"><img src="/assets/photo/residents/dmitrij-tihonov.webp" alt="Дмитрий Тихонов" loading="lazy" width="640" height="854"></div>
           <div class="res__name">Дмитрий Тихонов</div>
-          <div class="res__co">Услуги</div>
+          <div class="res__co">HoReCa</div>
           <p class="res__use">Директор по развитию компании «Виолет».</p>
       </article>
       <article class="res" data-cat="serv" data-anim data-delay="180">
@@ -369,16 +375,16 @@
           <div class="res__co">Услуги</div>
           <p class="res__use">Собственник ООО «Инновация»</p>
       </article>
-      <article class="res" data-cat="serv" data-anim data-delay="60">
+      <article class="res" data-cat="edu" data-anim data-delay="60">
                   <div class="res__img"><img src="/assets/photo/residents/evgenij-luchnikov.webp" alt="Евгений Лучников" loading="lazy" width="640" height="854"></div>
           <div class="res__name">Евгений Лучников</div>
-          <div class="res__co">Услуги</div>
+          <div class="res__co">Образование</div>
           <p class="res__use">Собственник детского патриотического, спортивного, приключенческого лагеря «Гроза»</p>
       </article>
-      <article class="res" data-cat="serv" data-anim data-delay="120">
+      <article class="res" data-cat="fin" data-anim data-delay="120">
                   <div class="res__img"><img src="/assets/photo/residents/aleksej-borcov.webp" alt="Алексей Борцов" loading="lazy" width="640" height="854"></div>
           <div class="res__name">Алексей Борцов</div>
-          <div class="res__co">Услуги</div>
+          <div class="res__co">Финансы и право</div>
           <p class="res__use">Собственник и генеральный директор ООО «Юридическая компания »ЛЕКСикс"</p>
       </article>
       <article class="res" data-cat="serv" data-anim data-delay="180">
@@ -393,34 +399,34 @@
           <div class="res__co">Торговля</div>
           <p class="res__use">Совладелица магазина пермских дизайнеров Polytope</p>
       </article>
-      <article class="res" data-cat="serv" data-anim data-delay="60">
+      <article class="res" data-cat="logist" data-anim data-delay="60">
                   <div class="res__img"><img src="/assets/photo/residents/erika-scherbinina.webp" alt="Эрика Щербинина" loading="lazy" width="640" height="854"></div>
           <div class="res__name">Эрика Щербинина</div>
-          <div class="res__co">Услуги</div>
+          <div class="res__co">Логистика</div>
           <p class="res__use">Владелица транспортной компании «Сфера»</p>
       </article>
-      <article class="res" data-cat="serv" data-anim data-delay="120">
+      <article class="res" data-cat="horeca" data-anim data-delay="120">
                   <div class="res__img"><img src="/assets/photo/residents/ekaterina-pavlina.webp" alt="Екатерина Павлина" loading="lazy" width="640" height="854"></div>
           <div class="res__name">Екатерина Павлина</div>
-          <div class="res__co">Услуги</div>
+          <div class="res__co">HoReCa</div>
           <p class="res__use">Владелица сети кафе быстрого питания «Шаурма 59»</p>
       </article>
-      <article class="res" data-cat="retail" data-anim data-delay="180">
+      <article class="res" data-cat="horeca" data-anim data-delay="180">
                   <div class="res__img"><img src="/assets/photo/residents/tatyana-bulycheva.webp" alt="Татьяна Булычева" loading="lazy" width="640" height="854"></div>
           <div class="res__name">Татьяна Булычева</div>
-          <div class="res__co">Торговля</div>
+          <div class="res__co">HoReCa</div>
           <p class="res__use">Основатель и руководитель сети кондитерских «СантОноре» и сети пекарен «Ешь, люби, пироги»</p>
       </article>
-      <article class="res" data-cat="retail" data-anim>
+      <article class="res" data-cat="horeca" data-anim>
                   <div class="res__img"><img src="/assets/photo/residents/ekaterina-chernobrovina.webp" alt="Екатерина Чернобровина" loading="lazy" width="640" height="854"></div>
           <div class="res__name">Екатерина Чернобровина</div>
-          <div class="res__co">Торговля</div>
+          <div class="res__co">HoReCa</div>
           <p class="res__use">Совладелица и директор сети кондитерских «СантОноре» и сети пекарен «Ешь, люби, пироги»</p>
       </article>
-      <article class="res" data-cat="serv" data-anim data-delay="60">
+      <article class="res" data-cat="retail" data-anim data-delay="60">
                   <div class="res__img"><img src="/assets/photo/residents/natalya-shvecova.webp" alt="Наталья Швецова" loading="lazy" width="640" height="854"></div>
           <div class="res__name">Наталья Швецова</div>
-          <div class="res__co">Услуги</div>
+          <div class="res__co">Торговля</div>
           <p class="res__use">Владелица ювелирной сети «Драгоценная орхидея»</p>
       </article>
       <article class="res" data-cat="med" data-anim data-delay="120">
@@ -435,17 +441,17 @@
           <div class="res__co">IT и digital</div>
           <p class="res__use">Руководитель и собственник IT компании «ИнфоЛинк»</p>
       </article>
-      <article class="res" data-cat="build" data-anim>
+      <article class="res" data-cat="realty" data-anim>
                   <div class="res__img"><img src="/assets/photo/residents/tatyana-loginova.webp" alt="Татьяна Логинова" loading="lazy" width="640" height="854"></div>
           <div class="res__name">Татьяна Логинова</div>
-          <div class="res__co">Строительство</div>
+          <div class="res__co">Недвижимость</div>
           <p class="res__use">Эксперт по недвижимости</p>
       </article>
       <article class="res" data-cat="retail" data-anim data-delay="60">
                   <div class="res__img"><img src="/assets/photo/residents/kristina-starikova.webp" alt="Кристина Старикова" loading="lazy" width="640" height="854"></div>
           <div class="res__name">Кристина Старикова</div>
           <div class="res__co">Торговля</div>
-          <p class="res__use">Совладелица ООО «Шинторг» — компания по продажам автомобильных шин и дисков в Перми</p>
+          <p class="res__use">Совладелица ООО «Шинторг» — компания по продажам автомобильных шин и дисков в Перми</p>
       </article>
       <article class="res" data-cat="prod" data-anim data-delay="120">
                   <div class="res__img"><img src="/assets/photo/residents/elena-vinogradova.webp" alt="Елена Виноградова" loading="lazy" width="640" height="854"></div>
@@ -453,16 +459,16 @@
           <div class="res__co">Производство</div>
           <p class="res__use">Владелец производства мягкой мебели «Mollis»</p>
       </article>
-      <article class="res" data-cat="serv" data-anim data-delay="180">
+      <article class="res" data-cat="horeca" data-anim data-delay="180">
                   <div class="res__img"><img src="/assets/photo/residents/irina-tarasova.webp" alt="Ирина Тарасова" loading="lazy" width="640" height="854"></div>
           <div class="res__name">Ирина Тарасова</div>
-          <div class="res__co">Услуги</div>
+          <div class="res__co">HoReCa</div>
           <p class="res__use">Владелица сети пекарен «Любимые пироги»</p>
       </article>
-      <article class="res" data-cat="build" data-anim>
+      <article class="res" data-cat="realty" data-anim>
                   <div class="res__img"><img src="/assets/photo/residents/elena-orlova.webp" alt="Елена Орлова" loading="lazy" width="640" height="854"></div>
           <div class="res__name">Елена Орлова</div>
-          <div class="res__co">Строительство</div>
+          <div class="res__co">Недвижимость</div>
           <p class="res__use">Партнер компании «Тенториум» в области розничных продаж. Сдача коммерческой недвижимости в аренду</p>
       </article>
       <article class="res" data-cat="med" data-anim data-delay="60">
@@ -471,65 +477,65 @@
           <div class="res__co">Медицина</div>
           <p class="res__use">Владелица бутика «Парик» и апартаментов «Глория», заместитель главного врача по экономическим вопросам в ГБУЗ ПК «Городская клиническая поликлиника 4”</p>
       </article>
-      <article class="res" data-cat="serv" data-anim data-delay="120">
+      <article class="res" data-cat="logist" data-anim data-delay="120">
                   <div class="res__img"><img src="/assets/photo/residents/evgeniya-chepkasova.webp" alt="Евгения Чепкасова" loading="lazy" width="640" height="854"></div>
           <div class="res__name">Евгения Чепкасова</div>
-          <div class="res__co">Услуги</div>
+          <div class="res__co">Логистика</div>
           <p class="res__use">Директор по развитию ООО «Базис» (полный комплекс услуг по доставке груза морским , железнодорожным и автомобильным видом транспорта из стран ЮВА)</p>
       </article>
-      <article class="res" data-cat="serv" data-anim data-delay="180">
+      <article class="res" data-cat="horeca" data-anim data-delay="180">
                   <div class="res__img"><img src="/assets/photo/residents/irina-smirnova.webp" alt="Ирина Смирнова" loading="lazy" width="640" height="854"></div>
           <div class="res__name">Ирина Смирнова</div>
-          <div class="res__co">Услуги</div>
+          <div class="res__co">HoReCa</div>
           <p class="res__use">Владелец Bento СУШИ</p>
       </article>
-      <article class="res" data-cat="serv" data-anim>
+      <article class="res" data-cat="fin" data-anim>
                   <div class="res__img"><img src="/assets/photo/residents/lyudmila-drobnich.webp" alt="Людмила Дробнич" loading="lazy" width="640" height="854"></div>
           <div class="res__name">Людмила Дробнич</div>
-          <div class="res__co">Услуги</div>
+          <div class="res__co">Финансы и право</div>
           <p class="res__use">Руководитель агентства «Бухгалтерский консалтинг»</p>
       </article>
       <article class="res" data-cat="it" data-anim data-delay="60">
                   <div class="res__img"><img src="/assets/photo/residents/irina-yavan.webp" alt="Ирина Яван" loading="lazy" width="640" height="854"></div>
           <div class="res__name">Ирина Яван</div>
           <div class="res__co">IT и digital</div>
-          <p class="res__use">Руководитель STAFFSKILLS.RU — Комплексные решения по автоматизации обучения и адаптации сотрудников</p>
+          <p class="res__use">Руководитель STAFFSKILLS.RU — Комплексные решения по автоматизации обучения и адаптации сотрудников</p>
       </article>
-      <article class="res" data-cat="serv" data-anim data-delay="120">
+      <article class="res" data-cat="fin" data-anim data-delay="120">
                   <div class="res__img"><img src="/assets/photo/residents/elena-babukova.webp" alt="Елена Бабукова" loading="lazy" width="640" height="854"></div>
           <div class="res__name">Елена Бабукова</div>
-          <div class="res__co">Услуги</div>
+          <div class="res__co">Финансы и право</div>
           <p class="res__use">Исполнительный Директор ООО «Югорское юридическое агентство»</p>
       </article>
-      <article class="res" data-cat="serv" data-anim data-delay="180">
+      <article class="res" data-cat="fin" data-anim data-delay="180">
                   <div class="res__img"><img src="/assets/photo/residents/irina-koksharova.webp" alt="Ирина Кокшарова" loading="lazy" width="640" height="854"></div>
           <div class="res__name">Ирина Кокшарова</div>
-          <div class="res__co">Услуги</div>
+          <div class="res__co">Финансы и право</div>
           <p class="res__use">ООО «ПРАВИЛА ФИНАНСОВ»</p>
       </article>
-      <article class="res" data-cat="serv" data-anim>
+      <article class="res" data-cat="prod" data-anim>
                   <div class="res__img"><img src="/assets/photo/residents/natalya-nikitina.webp" alt="Наталья Никитина" loading="lazy" width="640" height="854"></div>
           <div class="res__name">Наталья Никитина</div>
-          <div class="res__co">Услуги</div>
+          <div class="res__co">Производство</div>
           <p class="res__use">Владелица студии интерьерного текстиля TÜLLING</p>
       </article>
-      <article class="res" data-cat="serv" data-anim data-delay="60">
+      <article class="res" data-cat="fin" data-anim data-delay="60">
                   <div class="res__img"><img src="/assets/photo/residents/marina-boyarskih.webp" alt="Марина Боярских" loading="lazy" width="640" height="854"></div>
           <div class="res__name">Марина Боярских</div>
-          <div class="res__co">Услуги</div>
+          <div class="res__co">Финансы и право</div>
           <p class="res__use">Адвокат, эксперт в области арбитражных споров, налогового права, имущественных споров супругов</p>
       </article>
-      <article class="res" data-cat="serv" data-anim data-delay="120">
+      <article class="res" data-cat="horeca" data-anim data-delay="120">
                   <div class="res__img"><img src="/assets/photo/residents/lyubov-shumkova.webp" alt="Любовь Шумкова" loading="lazy" width="640" height="854"></div>
           <div class="res__name">Любовь Шумкова</div>
-          <div class="res__co">Услуги</div>
-          <p class="res__use">Совладелица Кафе «МамаЛюба» — кафе домашней кухни,кейтеринговой компании «МамаЛюба» и доставки одноименных событийных гастробоксов</p>
+          <div class="res__co">HoReCa</div>
+          <p class="res__use">Совладелица Кафе «МамаЛюба» — кафе домашней кухни,кейтеринговой компании «МамаЛюба» и доставки одноименных событийных гастробоксов</p>
       </article>
       <article class="res" data-cat="prod" data-anim data-delay="180">
                   <div class="res__img"><img src="/assets/photo/residents/irina-ragozina.webp" alt="Ирина Рагозина" loading="lazy" width="640" height="854"></div>
           <div class="res__name">Ирина Рагозина</div>
           <div class="res__co">Производство</div>
-          <p class="res__use">Совладелица «ПО-⁠ТО-⁠ЛОК.РФ» и «ПОТОЛОК ЦЕНТР» — производство, продажа и монтаж натяжных потолков</p>
+          <p class="res__use">Совладелица «ПО-⁠ТО-⁠ЛОК.РФ» и «ПОТОЛОК ЦЕНТР» — производство, продажа и монтаж натяжных потолков</p>
       </article>
       <article class="res" data-cat="serv" data-anim>
                   <div class="res__img"><img src="/assets/photo/residents/svetlana-tavabilova.webp" alt="Светлана Тавабилова" loading="lazy" width="640" height="854"></div>
@@ -537,10 +543,10 @@
           <div class="res__co">Услуги</div>
           <p class="res__use">Владелица «Консалтинг», директор и учредитель АНО «Клуб жизнелюбов», заместитель директора «Рыжий кот» по работе в проекте «Московское долголетие».</p>
       </article>
-      <article class="res" data-cat="serv" data-anim data-delay="60">
+      <article class="res" data-cat="edu" data-anim data-delay="60">
                   <div class="res__img"><img src="/assets/photo/residents/alena-pisareva.webp" alt="Алена Писарева" loading="lazy" width="640" height="854"></div>
           <div class="res__name">Алена Писарева</div>
-          <div class="res__co">Услуги</div>
+          <div class="res__co">Образование</div>
           <p class="res__use">Руководитель, создатель и соучредитель школы танцев «Dance Life»</p>
       </article>
       <article class="res" data-cat="serv" data-anim data-delay="120">
@@ -549,10 +555,10 @@
           <div class="res__co">Услуги</div>
           <p class="res__use">Совладелица «ПЕРМСПЕЦКОМ»</p>
       </article>
-      <article class="res" data-cat="serv" data-anim data-delay="180">
+      <article class="res" data-cat="fin" data-anim data-delay="180">
                   <div class="res__img"><img src="/assets/photo/residents/natalya-pischalnikova.webp" alt="Наталья Пищальникова" loading="lazy" width="640" height="854"></div>
           <div class="res__name">Наталья Пищальникова</div>
-          <div class="res__co">Услуги</div>
+          <div class="res__co">Финансы и право</div>
           <p class="res__use">Директор филиала СК «Согласие» в Пермском крае</p>
       </article>
       <article class="res" data-cat="prod" data-anim>
@@ -567,28 +573,28 @@
           <div class="res__co">Медицина</div>
           <p class="res__use">Собственник ООО «Центр стоматологии и имплантологии АСТРА-⁠МЕД»</p>
       </article>
-      <article class="res" data-cat="serv" data-anim data-delay="120">
+      <article class="res" data-cat="horeca" data-anim data-delay="120">
                   <div class="res__img"><img src="/assets/photo/residents/natalya-oborina.webp" alt="Наталья Оборина" loading="lazy" width="640" height="854"></div>
           <div class="res__name">Наталья Оборина</div>
-          <div class="res__co">Услуги</div>
+          <div class="res__co">HoReCa</div>
           <p class="res__use">Директор: «Уральский центр технического обучения», кафе «Паприка»</p>
       </article>
-      <article class="res" data-cat="serv" data-anim data-delay="180">
+      <article class="res" data-cat="edu" data-anim data-delay="180">
                   <div class="res__img"><img src="/assets/photo/residents/galina-schelchkova.webp" alt="Галина Щелчкова" loading="lazy" width="640" height="854"></div>
           <div class="res__name">Галина Щелчкова</div>
-          <div class="res__co">Услуги</div>
+          <div class="res__co">Образование</div>
           <p class="res__use">Собственник Академии «Стратег»</p>
       </article>
-      <article class="res" data-cat="it" data-anim>
+      <article class="res" data-cat="media" data-anim>
                   <div class="res__img"><img src="/assets/photo/residents/natalya-kalashnikova.webp" alt="Наталья Калашникова" loading="lazy" width="640" height="854"></div>
           <div class="res__name">Наталья Калашникова</div>
-          <div class="res__co">IT и digital</div>
+          <div class="res__co">Реклама и медиа</div>
           <p class="res__use">Собственник рекламно-⁠производственной компании «СМТ»</p>
       </article>
-      <article class="res" data-cat="serv" data-anim data-delay="60">
+      <article class="res" data-cat="fin" data-anim data-delay="60">
                   <div class="res__img"><img src="/assets/photo/residents/veronika-bushueva.webp" alt="Вероника Бушуева" loading="lazy" width="640" height="854"></div>
           <div class="res__name">Вероника Бушуева</div>
-          <div class="res__co">Услуги</div>
+          <div class="res__co">Финансы и право</div>
           <p class="res__use">Собственник и генеральный директор юридической компании ООО «Партнерское бюро»</p>
       </article>
       <article class="res" data-cat="med" data-anim data-delay="120">
@@ -609,22 +615,22 @@
           <div class="res__co">Торговля</div>
           <p class="res__use">Совладелец сети магазинов «Мясной от фермера»</p>
       </article>
-      <article class="res" data-cat="serv" data-anim data-delay="60">
+      <article class="res" data-cat="media" data-anim data-delay="60">
                   <div class="res__img"><img src="/assets/photo/residents/elena-teterleva.webp" alt="Елена Тетерлева" loading="lazy" width="640" height="854"></div>
           <div class="res__name">Елена Тетерлева</div>
-          <div class="res__co">Услуги</div>
+          <div class="res__co">Реклама и медиа</div>
           <p class="res__use">Собственник дизайн студии «Елены Тетерлевой»</p>
       </article>
-      <article class="res" data-cat="build" data-anim data-delay="120">
+      <article class="res" data-cat="realty" data-anim data-delay="120">
                   <div class="res__img"><img src="/assets/photo/residents/nadezhda-ahmetova.webp" alt="Надежда Ахметова" loading="lazy" width="640" height="854"></div>
           <div class="res__name">Надежда Ахметова</div>
-          <div class="res__co">Строительство</div>
+          <div class="res__co">Недвижимость</div>
           <p class="res__use">Генеральный директор магазина недвижимости «Бест-Н»</p>
       </article>
-      <article class="res" data-cat="serv" data-anim data-delay="180">
+      <article class="res" data-cat="fin" data-anim data-delay="180">
                   <div class="res__img"><img src="/assets/photo/residents/natalya-zykova.webp" alt="Наталья Зыкова" loading="lazy" width="640" height="854"></div>
           <div class="res__name">Наталья Зыкова</div>
-          <div class="res__co">Услуги</div>
+          <div class="res__co">Финансы и право</div>
           <p class="res__use">Территориальный директор по Пермскому краю «Капитал LIFE Страхование Жизни»</p>
       </article>
       <article class="res" data-cat="retail" data-anim>
@@ -633,10 +639,10 @@
           <div class="res__co">Торговля</div>
           <p class="res__use">Владелица натуральных армянских продуктов «НАШ ДВОР»</p>
       </article>
-      <article class="res" data-cat="serv" data-anim data-delay="60">
+      <article class="res" data-cat="media" data-anim data-delay="60">
                   <div class="res__img"><img src="/assets/photo/residents/kseniya-shumakova.webp" alt="Ксения Шумакова" loading="lazy" width="640" height="854"></div>
           <div class="res__name">Ксения Шумакова</div>
-          <div class="res__co">Услуги</div>
+          <div class="res__co">Реклама и медиа</div>
           <p class="res__use">Совладелица игровых шоу «Форд Боярд» и «Золотая лихорадка»</p>
       </article>
       <article class="res" data-cat="retail" data-anim data-delay="120">
@@ -645,22 +651,22 @@
           <div class="res__co">Торговля</div>
           <p class="res__use">Собственник магазинов и доставки морепродуктов «Cleverfish»</p>
       </article>
-      <article class="res" data-cat="serv" data-anim data-delay="180">
+      <article class="res" data-cat="fin" data-anim data-delay="180">
                   <div class="res__img"><img src="/assets/photo/residents/oksana-volozheninova.webp" alt="Оксана Воложенинова" loading="lazy" width="640" height="854"></div>
           <div class="res__name">Оксана Воложенинова</div>
-          <div class="res__co">Услуги</div>
+          <div class="res__co">Финансы и право</div>
           <p class="res__use">Руководитель юридической фирмы «Закон»</p>
       </article>
-      <article class="res" data-cat="serv" data-anim>
+      <article class="res" data-cat="edu" data-anim>
                   <div class="res__img"><img src="/assets/photo/residents/tatyana-berestova.webp" alt="Татьяна Берестова" loading="lazy" width="640" height="854"></div>
           <div class="res__name">Татьяна Берестова</div>
-          <div class="res__co">Услуги</div>
+          <div class="res__co">Образование</div>
           <p class="res__use">Основатель и директор «Международное образование»</p>
       </article>
-      <article class="res" data-cat="serv" data-anim data-delay="60">
+      <article class="res" data-cat="retail" data-anim data-delay="60">
                   <div class="res__img"><img src="/assets/photo/residents/irina-dyldina.webp" alt="Ирина Дылдина" loading="lazy" width="640" height="854"></div>
           <div class="res__name">Ирина Дылдина</div>
-          <div class="res__co">Услуги</div>
+          <div class="res__co">Торговля</div>
           <p class="res__use">Владелица салона цветов «Пион»</p>
       </article>
       <article class="res" data-cat="serv" data-anim data-delay="120">
@@ -669,10 +675,10 @@
           <div class="res__co">Услуги</div>
           <p class="res__use">Владелец и коммерческий директор «ИТЦ КРИС» и «АТОН СЕРВИС»</p>
       </article>
-      <article class="res" data-cat="serv" data-anim data-delay="180">
+      <article class="res" data-cat="retail" data-anim data-delay="180">
                   <div class="res__img"><img src="/assets/photo/residents/marina-petushkova.webp" alt="Марина Петушкова" loading="lazy" width="640" height="854"></div>
           <div class="res__name">Марина Петушкова</div>
-          <div class="res__co">Услуги</div>
+          <div class="res__co">Торговля</div>
           <p class="res__use">Собственник салона европейской сантехники «ALTALINE-M»</p>
       </article>
       <article class="res" data-cat="serv" data-anim>
@@ -681,10 +687,10 @@
           <div class="res__co">Услуги</div>
           <p class="res__use">Учредитель «Barbershop KONTORA», «Народный барбершоп КУЗЬМА», Народное пространство красоты «КЛАВА», Школа барберов «URAL BARBER SCHOOL»</p>
       </article>
-      <article class="res" data-cat="serv" data-anim data-delay="60">
+      <article class="res" data-cat="med" data-anim data-delay="60">
                   <div class="res__img"><img src="/assets/photo/residents/olga-lyadova.webp" alt="Ольга Лядова" loading="lazy" width="640" height="854"></div>
           <div class="res__name">Ольга Лядова</div>
-          <div class="res__co">Услуги</div>
+          <div class="res__co">Медицина</div>
           <p class="res__use">Владелица «Центр активации молодости Ольги Лядовой»</p>
       </article>
       <article class="res" data-cat="retail" data-anim data-delay="120">
@@ -693,10 +699,10 @@
           <div class="res__co">Торговля</div>
           <p class="res__use">Собственник магазина «Канцлеръ»</p>
       </article>
-      <article class="res" data-cat="serv" data-anim data-delay="180">
+      <article class="res" data-cat="build" data-anim data-delay="180">
                   <div class="res__img"><img src="/assets/photo/residents/lyudmila-dolgih.webp" alt="Людмила Долгих" loading="lazy" width="640" height="854"></div>
           <div class="res__name">Людмила Долгих</div>
-          <div class="res__co">Услуги</div>
+          <div class="res__co">Строительство</div>
           <p class="res__use">Собственник инженерного центра «Эксперт»</p>
       </article>
       <article class="res" data-cat="med" data-anim>
@@ -723,28 +729,28 @@
           <div class="res__co">Услуги</div>
           <p class="res__use">Директор благотворительного фонда «Берегиня»</p>
       </article>
-      <article class="res" data-cat="build" data-anim>
+      <article class="res" data-cat="fin" data-anim>
                   <div class="res__img"><img src="/assets/photo/residents/margarita-sokolova.webp" alt="Маргарита Соколова" loading="lazy" width="640" height="854"></div>
           <div class="res__name">Маргарита Соколова</div>
-          <div class="res__co">Строительство</div>
+          <div class="res__co">Финансы и право</div>
           <p class="res__use">Коммерческий директор «Полигарх-⁠Финам» (Финам), соучредитель «Магнат59». Работа с биржами, ВЭД, валютой и инвестициями в недвижимость.</p>
       </article>
-      <article class="res" data-cat="build" data-anim data-delay="60">
+      <article class="res" data-cat="realty" data-anim data-delay="60">
                   <div class="res__img"><img src="/assets/photo/residents/tatyana-ganeva.webp" alt="Татьяна Ганева" loading="lazy" width="640" height="854"></div>
           <div class="res__name">Татьяна Ганева</div>
-          <div class="res__co">Строительство</div>
+          <div class="res__co">Недвижимость</div>
           <p class="res__use">Инвестор, собственник агентства недвижимости «Социан».</p>
       </article>
-      <article class="res" data-cat="serv" data-anim data-delay="120">
+      <article class="res" data-cat="med" data-anim data-delay="120">
                   <div class="res__img"><img src="/assets/photo/residents/nadezhda-blank.webp" alt="Надежда Бланк" loading="lazy" width="640" height="854"></div>
           <div class="res__name">Надежда Бланк</div>
-          <div class="res__co">Услуги</div>
+          <div class="res__co">Медицина</div>
           <p class="res__use">Региональный директор холдинга «МедСервис»</p>
       </article>
-      <article class="res" data-cat="serv" data-anim data-delay="180">
+      <article class="res" data-cat="edu" data-anim data-delay="180">
                   <div class="res__img"><img src="/assets/photo/residents/elena-chernikova.webp" alt="Елена Черникова" loading="lazy" width="640" height="854"></div>
           <div class="res__name">Елена Черникова</div>
-          <div class="res__co">Услуги</div>
+          <div class="res__co">Образование</div>
           <p class="res__use">Собственник частного английского детского сада Sun School.</p>
       </article>
       <article class="res" data-cat="serv" data-anim>
@@ -757,7 +763,7 @@
                   <div class="res__img"><img src="/assets/photo/residents/ekaterina-moskaleva.webp" alt="Екатерина Москалева" loading="lazy" width="640" height="854"></div>
           <div class="res__name">Екатерина Москалева</div>
           <div class="res__co">Производство</div>
-          <p class="res__use">Директор компании «Промпак» — производство ПЭТ — бутылок. Дистрибьютор питьевой родниковой воды под собственным брендом « Жемчужина»</p>
+          <p class="res__use">Директор компании «Промпак» — производство ПЭТ — бутылок. Дистрибьютор питьевой родниковой воды под собственным брендом « Жемчужина»</p>
       </article>
       <article class="res" data-cat="it" data-anim data-delay="120">
                   <div class="res__img"><img src="/assets/photo/residents/evgeniya-tihonova.webp" alt="Евгения Тихонова" loading="lazy" width="640" height="854"></div>
@@ -765,10 +771,10 @@
           <div class="res__co">IT и digital</div>
           <p class="res__use">Предприниматель с 20-летним опытом, владелец 2-х ИТ-⁠компаний: разработка электроники и производство</p>
       </article>
-      <article class="res" data-cat="build" data-anim data-delay="180">
+      <article class="res" data-cat="realty" data-anim data-delay="180">
                   <div class="res__img"><img src="/assets/photo/residents/tatyana-zotova.webp" alt="Татьяна Зотова" loading="lazy" width="640" height="854"></div>
           <div class="res__name">Татьяна Зотова</div>
-          <div class="res__co">Строительство</div>
+          <div class="res__co">Недвижимость</div>
           <p class="res__use">Совладелец УК «Актив» – семейной компании, работающей в сфере коммерческой недвижимости</p>
       </article>
       <article class="res" data-cat="serv" data-anim>
@@ -787,24 +793,24 @@
                   <div class="res__img"><img src="/assets/photo/residents/tatyana-leonidova.webp" alt="Татьяна Леонидова" loading="lazy" width="640" height="854"></div>
           <div class="res__name">Татьяна Леонидова</div>
           <div class="res__co">Медицина</div>
-          <p class="res__use">Собственник медицинского центра «Клиника Леонидовых», кандидат медицинских наук, врач акушер — гинеколог, врач УЗИ. Научный руководитель проекта по ИИ в медицине (ВИКС.АИ)</p>
+          <p class="res__use">Собственник медицинского центра «Клиника Леонидовых», кандидат медицинских наук, врач акушер — гинеколог, врач УЗИ. Научный руководитель проекта по ИИ в медицине (ВИКС.АИ)</p>
       </article>
-      <article class="res" data-cat="serv" data-anim data-delay="180">
+      <article class="res" data-cat="prod" data-anim data-delay="180">
                   <div class="res__img"><img src="/assets/photo/residents/mariya-piotrovskaya.webp" alt="Мария Пиотровская" loading="lazy" width="640" height="854"></div>
           <div class="res__name">Мария Пиотровская</div>
-          <div class="res__co">Услуги</div>
+          <div class="res__co">Производство</div>
           <p class="res__use">Собственник ООО «Промсистема»</p>
       </article>
-      <article class="res" data-cat="serv" data-anim>
+      <article class="res" data-cat="fin" data-anim>
                   <div class="res__img"><img src="/assets/photo/residents/olga-zemcova.webp" alt="Ольга Земцова" loading="lazy" width="640" height="854"></div>
           <div class="res__name">Ольга Земцова</div>
-          <div class="res__co">Услуги</div>
+          <div class="res__co">Финансы и право</div>
           <p class="res__use">Заместитель директора Премиального офиса- Инвестиционного банка «Синара»</p>
       </article>
-      <article class="res" data-cat="serv" data-anim data-delay="60">
+      <article class="res" data-cat="fin" data-anim data-delay="60">
                   <div class="res__img"><img src="/assets/photo/residents/natalya-ivaschenko.webp" alt="Наталья Иващенко" loading="lazy" width="640" height="854"></div>
           <div class="res__name">Наталья Иващенко</div>
-          <div class="res__co">Услуги</div>
+          <div class="res__co">Финансы и право</div>
           <p class="res__use">Управляющий Пермским филиалом АКБ «ФОРА-⁠БАНК»</p>
       </article>
       <article class="res" data-cat="med" data-anim data-delay="120">
@@ -826,7 +832,7 @@
       <img src="/assets/photo/img_5964.webp" alt="" loading="lazy">
       <p class="tag">Гостевой визит</p>
       <h2 class="display">Возможно, ваше следующее партнёрство начинается именно здесь</h2>
-      <p class="lead">Деловая Жизнь — это место, где предприниматели становятся сильнее благодаря окружению.</p>
+      <p class="lead">Деловая Жизнь — это место, где предприниматели становятся сильнее благодаря окружению.</p>
       <div class="hero__cta"><a class="btn btn--light" href="/join/">Записаться на гостевой визит <span class="arr" aria-hidden="true"></span></a></div>
     </div>
   </div>
@@ -868,6 +874,6 @@
 
 <button class="totop" id="totop" type="button" aria-label="Наверх"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 13V3M4 7l4-4 4 4"/></svg></button>
 
-<script src="/assets/site.js?v=13f5fb08"></script>
+<script src="/assets/site.js?v=8c2aba35"></script>
 </body>
 </html>
