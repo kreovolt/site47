@@ -365,8 +365,10 @@ html:not(.js) .nav a[aria-current] { background: color-mix(in srgb, currentColor
 }
 .hero .tag { color: var(--soft); }
 .hero .tag::before { background: var(--dot); }
-.hero h1 { font-size: clamp(36px, 5.2vw, 78px); max-width: 13.5em; margin-top: 22px; }
-.hero .lead { color: rgba(var(--white-rgb),.84); max-width: 540px; margin-top: 24px; }
+.hero h1 { font-size: clamp(26px, 6vw, 92px); margin-top: 22px; white-space: nowrap; }
+/* вторая строка слогана: кегль подобран так, чтобы её ширина равнялась названию */
+.hero__sub { display: block; font-size: .55em; line-height: 1.2; margin-top: .22em; }
+.hero .lead { color: rgba(var(--white-rgb),.84); max-width: 540px; margin-top: 24px; text-wrap: balance; }
 .hero__cta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 32px; }
 /* «140 резидентов» с лицами президиума — доказательство в углу кадра */
 .proof {
@@ -1107,7 +1109,7 @@ article.prose, .prose--cols { border-radius: var(--r-xl); background: var(--surf
   /* Кегль — доля ширины экрана, подобранная под самый длинный неразрывный
      кусок. Типограф склеивает короткое слово со следующим, поэтому кусок —
      не «МЕРОПРИЯТИЯ,», а «НЕ МЕРОПРИЯТИЯ,»: 9.97em. Замерено на 320 и 375. */
-  .hero h1 { font-size: 8.6vw; }
+  .hero h1 { font-size: 8.2vw; }
   .phead h1 { font-size: 7vw; }
   .phead h1.h1--long { font-size: 5.4vw; }          /* «КОНФИДЕНЦИАЛЬНОСТИ» — 13.7em */
   .head h2, .section-head h2, .quiz h2, .final h2 { font-size: 7.6vw; }
