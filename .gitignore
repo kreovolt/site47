@@ -21,3 +21,7 @@ tools/maket/
 # Промежуточный TTF сборки шрифта — на сайт идёт woff2 из build-font.py
 tools/font/src/DelovayaAntiqua-*.ttf
 tools/font/src/_scaled.ttf
+
+# Дизайн-схема для передачи: только на компьютере
+Дизайн-схема*/
+*.zip
