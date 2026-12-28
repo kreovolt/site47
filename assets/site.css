@@ -750,6 +750,9 @@ html:not(.js) .nav a[aria-current] { background: color-mix(in srgb, currentColor
 .ico--heart { --i: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5'/%3E%3C/svg%3E"); }
 .ico--trophy { --i: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M10 14.66v1.626a2 2 0 0 1-.976 1.696A5 5 0 0 0 7 21.978'/%3E%3Cpath d='M14 14.66v1.626a2 2 0 0 0 .976 1.696A5 5 0 0 1 17 21.978'/%3E%3Cpath d='M18 9h1.5a1 1 0 0 0 0-5H18'/%3E%3Cpath d='M4 22h16'/%3E%3Cpath d='M6 9a6 6 0 0 0 12 0V3a1 1 0 0 0-1-1H7a1 1 0 0 0-1 1z'/%3E%3Cpath d='M6 9H4.5a1 1 0 0 1 0-5H6'/%3E%3C/svg%3E"); }
 .ico--map { --i: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z'/%3E%3Cpath d='M15 5.764v15'/%3E%3Cpath d='M9 3.236v15'/%3E%3C/svg%3E"); }
+.ico--sound { --i: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z'/%3E%3Cpath d='M16 9a5 5 0 0 1 0 6'/%3E%3Cpath d='M19.364 18.364a9 9 0 0 0 0-12.728'/%3E%3C/svg%3E"); }
+.ico--video { --i: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m16 13 5.223 3.482a.5.5 0 0 0 .777-.416V7.87a.5.5 0 0 0-.752-.432L16 10.5'/%3E%3Crect x='2' y='6' width='14' height='12' rx='2'/%3E%3C/svg%3E"); }
+.ico--coffee { --i: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M10 2v2'/%3E%3Cpath d='M14 2v2'/%3E%3Cpath d='M16 8a1 1 0 0 1 1 1v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1h14a4 4 0 1 1 0 8h-1'/%3E%3Cpath d='M6 2v2'/%3E%3C/svg%3E"); }
 .ico--smile { --i: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15 10V9'/%3E%3Cpath d='M16.472 15a6 6 0 0 1-8.943 0'/%3E%3Cpath d='M9 10V9'/%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3C/svg%3E"); }
 /* значки: конец */
 
@@ -1275,6 +1278,48 @@ html.intro-on main, html.intro-on .hdr { animation: intro-page 1.2s var(--ease) 
 html.intro-on.intro-skip main, html.intro-on.intro-skip .hdr { animation: intro-page-skip 1.1s var(--ease) .2s both; }
 @keyframes intro-page { from { transform: translateY(40px) scale(.985); opacity: .4; } }
 @keyframes intro-page-skip { from { transform: translateY(40px) scale(.985); opacity: .4; } }
+
+/* --- Бизнес-дом ------------------------------------------------------------ */
+.house-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+.house-list li { position: relative; padding-left: 20px; color: var(--muted); font-size: 16px; line-height: 1.55; }
+.house-list li::before { content: ''; position: absolute; left: 0; top: .62em; width: var(--dot-s); height: var(--dot-s); border-radius: var(--r-dot); background: var(--mark); }
+.duo .house-list li { font-size: 17px; }
+/* пять пунктов в три колонки: линия нужна и третьему, в первом ряду */
+@media (min-width: 1101px) { ul.incl--5 li:nth-child(3) { border-bottom: 1px solid var(--line); } }
+.house-made { margin: 20px 0 0; color: var(--muted); font-size: 15px; }
+.tech { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 48px; }
+.tech__i { display: flex; flex-direction: column; gap: 22px; border-radius: var(--r-lg); background: var(--surface); border: 1px solid var(--edge); padding: 26px 24px 28px; }
+.tech__head { display: flex; align-items: center; gap: 14px; }
+.tech__head h3, .zone h3 { font-family: var(--display); font-weight: 400; text-transform: uppercase; font-size: 21px; line-height: 1.15; }
+.tech__i .house-list li { font-size: 15px; }
+.tech__i--photo { padding-bottom: 10px; }
+.tech__img { flex: 1; min-height: 220px; margin: 0 -14px; border-radius: calc(var(--r-lg) - 10px); overflow: hidden; background: var(--surface-2); }
+.tech__img img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 12%; }
+.zones { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+.zone { display: flex; flex-direction: column; gap: 14px; border-radius: var(--r-lg); background: var(--surface); border: 1px solid var(--edge); padding: 30px 30px 32px; }
+.zone h3 { font-size: 26px; }
+.zone p { color: var(--muted); font-size: 15px; line-height: 1.6; }
+.zone__n { display: flex; gap: 36px; margin: 4px 0 8px; padding-bottom: 20px; border-bottom: 1px solid var(--line); }
+.zone__n div { display: flex; flex-direction: column-reverse; gap: 6px; }
+.zone__n dt { font-size: 12px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+.zone__n dd { margin: 0; font-family: var(--display); font-size: 46px; line-height: 1; }
+.zone__n small { font-size: .42em; }
+.house-bar { display: flex; align-items: center; gap: 20px; margin-top: 12px; padding: 24px 30px; border-radius: var(--r-lg); background: var(--deep); color: var(--on-deep); }
+.house-bar .ico { background: rgba(var(--white-rgb), .12); color: var(--on-deep); }
+.house-bar ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; font-size: 16px; }
+.house-bar li:last-child { color: var(--on-deep-muted); }
+@media (max-width: 1100px) {
+  .tech { grid-template-columns: 1fr 1fr; }
+  .tech__i--photo { grid-row: span 2; }
+}
+@media (max-width: 760px) {
+  .tech, .zones { grid-template-columns: 1fr; }
+  .tech__i--photo { grid-row: auto; }
+  .tech__img { min-height: 240px; }
+  .zone { padding: 24px 20px 26px; }
+  .zone__n dd { font-size: 40px; }
+  .house-bar { align-items: flex-start; padding: 22px 20px; }
+}
 
 /* --- «О клубе»: восемь опор и финальная фраза ---------------------------
    Карточки на subgrid: значки, заголовки и тексты встают в одну линию
