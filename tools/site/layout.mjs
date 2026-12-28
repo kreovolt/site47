@@ -42,6 +42,7 @@ const MENU = [
   ['Клуб', [
     ['/about/', 'О клубе'],
     ['/eco/', 'Экосистема'],
+    ['/biznes-dom/', 'Бизнес-дом'],
     ['/team/', 'Команда'],
     ['/founder/', 'О создательнице'],
     ['/residents/', 'Резиденты'],
@@ -63,7 +64,7 @@ const MENU = [
 ];
 
 const FOOTER_COLS = [
-  ['Клуб', [['/about/', 'О клубе'], ['/eco/', 'Экосистема'], ['/team/', 'О команде'], ['/founder/', 'О создательнице'], ['/residents/', 'Резиденты'], ['/men/', 'Мужской круг'], ['/kids/', 'Дети Деловой Жизни']]],
+  ['Клуб', [['/about/', 'О клубе'], ['/eco/', 'Экосистема'], ['/biznes-dom/', 'Бизнес-дом'], ['/team/', 'О команде'], ['/founder/', 'О создательнице'], ['/residents/', 'Резиденты'], ['/men/', 'Мужской круг'], ['/kids/', 'Дети Деловой Жизни']]],
   ['Участие', [['/join/', 'Гостевой визит'], ['/events/', 'Мероприятия'], ['/partnership/', 'Партнёрство'], ['/faq/', 'Вопросы']]],
   ['Ещё', [['/blog/', 'Блог'], ['/events/archive/', 'Архив событий'], ['/contacts/', 'Контакты'], ['/privacy/', 'Политика конфиденциальности']]],
 ];
@@ -236,15 +237,15 @@ export function pageHead({ eyebrow, h1, lead, crumbs }) {
 }
 
 /** Нижний призыв — повторяется на большинстве страниц. */
-export function cta(text = 'Возможно, ваше следующее партнёрство начинается именно здесь', { tag = 'Гостевой визит', btn = 'Записаться на гостевой визит' } = {}) {
+export function cta(text = 'Возможно, ваше следующее партнёрство начинается именно здесь', { tag = 'Гостевой визит', btn = 'Записаться на гостевой визит', href = '/join/', lead = 'Деловая Жизнь — это место, где предприниматели становятся сильнее благодаря окружению.' } = {}) {
   return `<section class="sec">
   <div class="wrap">
     <div class="final" data-anim>
       <img src="/assets/photo/img_5964.webp" alt="" loading="lazy">
       <p class="tag">${tag}</p>
       <h2 class="display">${text}</h2>
-      <p class="lead">Деловая Жизнь — это место, где предприниматели становятся сильнее благодаря окружению.</p>
-      <div class="hero__cta"><a class="btn btn--light" href="/join/">${btn} <span class="arr" aria-hidden="true"></span></a></div>
+      <p class="lead">${lead}</p>
+      <div class="hero__cta"><a class="btn btn--light" href="${href}">${btn} <span class="arr" aria-hidden="true"></span></a></div>
     </div>
   </div>
 </section>`;

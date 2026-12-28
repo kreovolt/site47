@@ -6,6 +6,7 @@
 import { pageHead, cta } from './layout.mjs';
 import { kidsPage } from './kids.mjs';
 import { menPage } from './men.mjs';
+import { housePage } from './house.mjs';
 import { RESIDENTS, INDUSTRIES } from './industries.mjs';
 import { icon } from './icons.mjs';
 
@@ -159,6 +160,7 @@ export function buildPages() {
   /* -------------------------------------------------- 2а. Экосистема --- */
   pages.push(menPage({ pageHead, section, head, cta }));
   pages.push(kidsPage({ pageHead, section, head, cta }));
+  pages.push(housePage({ pageHead, section, head, cta }));
 
   pages.push({
     url: '/eco/',
@@ -191,6 +193,7 @@ export function buildPages() {
         <p style="margin-top:18px">Здесь проходят форум-группы, бизнес-завтраки
         и закрытые встречи резидентов. Переговорные доступны участникам —
         это рабочий инструмент, а не представительский офис.</p>
+        <a class="btn btn--solid" href="/biznes-dom/" style="align-self:flex-start;margin-top:22px">О Бизнес-доме <span class="arr" aria-hidden="true"></span></a>
       </div>
       <div class="split__img"><img src="${P}img_8372.webp" alt="Бизнес-дом клуба" loading="lazy"></div>
     </div>`, 'stats') +
