@@ -7,6 +7,7 @@ import { pageHead, cta } from './layout.mjs';
 import { kidsPage } from './kids.mjs';
 import { menPage } from './men.mjs';
 import { housePage } from './house.mjs';
+import { grPage } from './gr.mjs';
 import { RESIDENTS, INDUSTRIES } from './industries.mjs';
 import { icon } from './icons.mjs';
 
@@ -161,6 +162,7 @@ export function buildPages() {
   pages.push(menPage({ pageHead, section, head, cta }));
   pages.push(kidsPage({ pageHead, section, head, cta }));
   pages.push(housePage({ pageHead, section, head, cta }));
+  pages.push(grPage({ pageHead, section, cta }));
 
   pages.push({
     url: '/eco/',
